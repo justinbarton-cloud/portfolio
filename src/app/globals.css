@@ -33,6 +33,19 @@ html {
   -webkit-text-size-adjust: 100%;
   transition: background-color 400ms ease, color 400ms ease;
 }
+/* Dark mode is lit, never a void. A wide, soft light falls from above the
+   page and fades into the theme's charcoal by mid-screen, so text and
+   pictures sit in a room rather than on black. Paper skips it: e-paper
+   has no glow, and its grain does the same work. */
+html[data-mode="dark"]:not([data-theme="paper"]) {
+  background-image: radial-gradient(
+    120% 75% at 50% -12%,
+    color-mix(in oklab, var(--ink) 7%, var(--surface)) 0%,
+    color-mix(in oklab, var(--ink) 2.5%, var(--surface)) 38%,
+    var(--surface) 72%
+  );
+  background-attachment: fixed;
+}
 body {
   font-family: var(--ff-sans), system-ui, sans-serif;
   font-size: 18px;

@@ -27,6 +27,12 @@ and a dark mode, and components only ask for the semantic name. The build
 checks every text color against its page, so a new theme that fails contrast
 fails `npm run check`.
 
+Every theme starts in dark mode. A dark page is never near-black: each
+theme's dark surface sits near Paper's charcoal (`#242422`), in its own tint,
+and every theme but Paper gets a soft light falling from the top of the page
+(the dark-mode lighting rule in `src/app/globals.css`). Paper has grain
+instead, because e-paper doesn't glow.
+
 Showroom (after Tesla), Field (after Teenage Engineering's OP-1 field) and
 Paper (after reMarkable) borrow a feeling from a product, never a logo or an
 asset. They come from the looks in the POS design system's Lab, but the

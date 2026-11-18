@@ -67,7 +67,13 @@ export type Theme = {
   mood: string
   /** The product the look borrows from, if it borrows from one. */
   inspiredBy?: string
-  /** The mode a first-time visitor gets in this theme, unless their system says otherwise. */
+  /**
+   * The mode a first-time visitor gets in this theme. Every theme starts dark
+   * (Justin, 2026-11-18); a visitor's own choice in the mode toggle or
+   * Customize wins after that. A dark page is never near-black: each sits
+   * near Paper's charcoal, and all but Paper get a soft light from above
+   * (see the dark-mode lighting in globals.css).
+   */
   defaultMode: Mode
   color: Record<Mode, ColorTokens>
   type: {
@@ -93,7 +99,7 @@ export const themes: Theme[] = [
     id: 'studio',
     name: 'Studio',
     mood: 'Cobalt on warm white, and nothing else. The default.',
-    defaultMode: 'light',
+    defaultMode: 'dark',
     color: {
       light: {
         surface: '#f1f0eb',
@@ -109,12 +115,12 @@ export const themes: Theme[] = [
         onAction: '#f1f0eb',
       },
       dark: {
-        surface: '#0d0e11',
-        raised: '#17181c',
+        surface: '#1f2127',
+        raised: '#282a31',
         ink: '#f1f1ee',
-        inkMuted: '#b7b9c0',
-        inkSubtle: '#878b95',
-        line: '#2a2c32',
+        inkMuted: '#bcbec5',
+        inkSubtle: '#8f939d',
+        line: '#3a3d45',
         accent: '#93a3ff',
         accentAlt: '#93a3ff',
         onAccent: '#0d0e11',
@@ -132,7 +138,7 @@ export const themes: Theme[] = [
     name: 'Showroom',
     mood: 'A gallery, not a dashboard. White space, square corners, one blue for the next step.',
     inspiredBy: 'Tesla',
-    defaultMode: 'light',
+    defaultMode: 'dark',
     color: {
       light: {
         surface: '#ffffff',
@@ -148,12 +154,12 @@ export const themes: Theme[] = [
         onAction: '#ffffff',
       },
       dark: {
-        surface: '#000000',
-        raised: '#111214',
+        surface: '#1e2023',
+        raised: '#27292d',
         ink: '#f4f4f4',
         inkMuted: '#c9cacc',
-        inkSubtle: '#8e9094',
-        line: '#2a2c31',
+        inkSubtle: '#94969a',
+        line: '#393b40',
         accent: '#7d9bf0',
         accentAlt: '#5a83f0',
         onAccent: '#000000',
@@ -171,7 +177,7 @@ export const themes: Theme[] = [
     name: 'Field',
     mood: 'An instrument, not an app. Brushed gray panels, mono labels, one orange key.',
     inspiredBy: 'Teenage Engineering OP-1 field',
-    defaultMode: 'light',
+    defaultMode: 'dark',
     color: {
       light: {
         surface: '#e3e3e0',
@@ -187,12 +193,12 @@ export const themes: Theme[] = [
         onAction: '#101010',
       },
       dark: {
-        surface: '#0a0a0a',
-        raised: '#151515',
+        surface: '#232322',
+        raised: '#2d2d2b',
         ink: '#f2f2ef',
-        inkMuted: '#a8a8a3',
-        inkSubtle: '#7a7a76',
-        line: '#2c2c2c',
+        inkMuted: '#b4b4ae',
+        inkSubtle: '#8a8a84',
+        line: '#3f3f3c',
         accent: '#ff8a45',
         accentAlt: '#6f93ec',
         onAccent: '#101010',
@@ -210,7 +216,7 @@ export const themes: Theme[] = [
     name: 'Paper',
     mood: 'E-paper: warm stock, black ink lines, a book face, and no glow at all.',
     inspiredBy: 'reMarkable',
-    defaultMode: 'light',
+    defaultMode: 'dark',
     color: {
       light: {
         surface: '#f5f4ef',
@@ -248,7 +254,7 @@ export const themes: Theme[] = [
     id: 'fall',
     name: 'Fall',
     mood: 'Rust and moss, and a few leaves on their way down.',
-    defaultMode: 'light',
+    defaultMode: 'dark',
     color: {
       light: {
         surface: '#f3e9da',
@@ -264,12 +270,12 @@ export const themes: Theme[] = [
         onAction: '#f3e9da',
       },
       dark: {
-        surface: '#1b1410',
-        raised: '#251c16',
+        surface: '#2a211b',
+        raised: '#342a22',
         ink: '#f4e8d8',
-        inkMuted: '#cdb9a2',
-        inkSubtle: '#9c8670',
-        line: '#3a2d23',
+        inkMuted: '#d2bea7',
+        inkSubtle: '#a38d77',
+        line: '#4a3c30',
         accent: '#ec8a59',
         accentAlt: '#a9b86b',
         onAccent: '#1b1410',
@@ -302,12 +308,12 @@ export const themes: Theme[] = [
         onAction: '#f6f5fa',
       },
       dark: {
-        surface: '#0b0b0c',
-        raised: '#161618',
+        surface: '#201f25',
+        raised: '#29282f',
         ink: '#f4f2ee',
-        inkMuted: '#bdb9b2',
-        inkSubtle: '#8c8881',
-        line: '#2a2a2d',
+        inkMuted: '#c2beb7',
+        inkSubtle: '#938f88',
+        line: '#3b3a42',
         accent: '#a78bfa',
         accentAlt: '#f59e5b',
         onAccent: '#0b0b0c',
@@ -348,7 +354,7 @@ const pressCss: Record<Press, string> = {
   invert: 'filter:invert(1)',
 }
 
-/** Every theme, in both modes, as one stylesheet. Studio light is also the fallback. */
+/** Every theme, in both modes, as one stylesheet. Studio in its default mode is also the fallback. */
 export function themeCss() {
   const block = (t: Theme, m: Mode) => {
     const c = t.color[m]
@@ -370,7 +376,7 @@ export function themeCss() {
   }
   const studio = themeById[DEFAULT_THEME]
   return [
-    `:root{${block(studio, 'light')}}`,
+    `:root{${block(studio, studio.defaultMode)}}`,
     ...themes.flatMap((t) =>
       (['light', 'dark'] as const).map((m) => `html[data-theme="${t.id}"][data-mode="${m}"]{${block(t, m)}}`),
     ),

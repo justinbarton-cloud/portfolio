@@ -4,7 +4,9 @@ import { DEFAULT_THEME, themeCss, themes } from '../../content/themes'
  * The tokens as a stylesheet, and the few lines that pick a theme and a mode
  * before the first paint, so a dark page never flashes light. A shared link
  * (?theme=, ?mode=) wins, then this browser's last choice, then the defaults.
- * Mode "auto" follows the system, except in a theme that's dark by nature.
+ * Mode "auto" follows the system, except in a theme that's dark by default,
+ * which is every theme since 2026-11-18. So a first visit is dark, and a
+ * visitor who picks light keeps light.
  * It only ever sets data-theme and data-mode on <html>.
  */
 export const THEME_KEY = 'jb-portfolio:theme'
