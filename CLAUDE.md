@@ -28,14 +28,15 @@ name. The build checks every text color against its page, so a new theme
 that fails contrast fails `npm run check`.
 
 Every theme starts in dark mode. A dark page is never near-black, and no two
-themes share a palette: Studio is navy and cobalt, Showroom colorless
-graphite, Field dark petrol, Paper charcoal, Fall walnut and Deck aubergine,
+themes share a palette: Studio is navy and cobalt, Showroom blue
+steel graphite, Field dark petrol, Paper charcoal, Fall walnut and Deck aubergine,
 with light modes just as distinct. A new theme needs its own hue, not
 another tint of one already here.
 
 Each theme lights its page its own way (the `light` token, in its `glow`
 color, drawn in the lights section of `src/app/globals.css`): Studio a
-softbox, Showroom ceiling strips in one point perspective, Field a 16 step
+softbox, Showroom a 3D room of ceiling fixtures that scrolling walks you
+through (CSS scroll-driven animation, static where unsupported), Field a 16 step
 sequencer, Paper window light, Fall a low sun through leaves, Deck two stage
 beams. Light stays faint where the words are, dims in light mode, and stops
 moving under reduced motion. Paper's window is light and shade, never a

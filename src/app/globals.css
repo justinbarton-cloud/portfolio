@@ -295,45 +295,130 @@ html[data-theme="studio"] .light::after {
     linear-gradient(to top, color-mix(in oklab, var(--accent) calc(var(--k) * 10%), transparent), transparent);
 }
 
-/* Showroom: strip lights running away across the ceiling to a vanishing
-   point, and their reflection in a polished floor. One point perspective,
-   so the page reads as a long, bright room. Lines of light, never a glow. */
+/* Showroom: a long, bright room in real perspective. Linear fixtures hang
+   in rows across the ceiling, each a hot panel that gets smaller as it
+   recedes, and the polished floor reflects them. Three sources, three
+   temperatures: cool fixtures overhead, warm wall washers on the far wall,
+   and the blue of the one button bouncing off the floor. Scrolling walks
+   you forward under the lights, and your eye line settles as you go. */
+@property --eye {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 38vh;
+}
 html[data-theme="showroom"] .light {
-  --vp: 50% 54vh;
-  --strip: color-mix(in oklab, var(--glow) calc(var(--k) * 46%), transparent);
+  --fixture: color-mix(in oklab, var(--glow) calc(var(--k) * 40%), transparent);
+  --halo: color-mix(in oklab, var(--glow) calc(var(--k) * 14%), transparent);
+  --reflect: color-mix(in oklab, var(--glow) calc(var(--k) * 11%), transparent);
+  --eye: 38vh;
+  perspective: 900px;
+  perspective-origin: 50% var(--eye);
+  background:
+    radial-gradient(46% 16% at 50% var(--eye), color-mix(in oklab, var(--accent-alt) calc(var(--k) * 15%), transparent), transparent),
+    linear-gradient(to top, color-mix(in oklab, var(--action) calc(var(--k) * 13%), transparent), transparent 34vh),
+    linear-gradient(to bottom, color-mix(in oklab, var(--glow) calc(var(--k) * 5%), transparent), transparent 30vh);
 }
+/* By day the ceiling is white too, so a fixture shows as its housing. */
 html[data-mode="light"][data-theme="showroom"] .light {
-  --strip: color-mix(in oklab, var(--ink) 9%, transparent);
+  --fixture: color-mix(in oklab, var(--ink) 8%, transparent);
+  --halo: color-mix(in oklab, var(--ink) 2.5%, transparent);
+  --reflect: color-mix(in oklab, var(--ink) 4%, transparent);
 }
-html[data-theme="showroom"] .light::before,
-html[data-theme="showroom"] .light::after {
+/* The ceiling and the floor: two planes, turned flat, running away from you. */
+html[data-theme="showroom"] .light i:nth-child(1),
+html[data-theme="showroom"] .light i:nth-child(2) {
   display: block;
-  inset: 0;
-  background: repeating-conic-gradient(
-    from 3deg at var(--vp),
-    transparent 0deg,
-    var(--strip) 0.5deg 1.1deg,
-    transparent 1.6deg 13deg
-  );
+  left: -70vw;
+  width: 240vw;
+  height: 2400px;
+  transform-origin: 50% 0;
+  -webkit-mask: linear-gradient(to bottom, rgb(0 0 0 / 0.08) 0, rgb(0 0 0 / 0.3) 30%, #000 52%, rgb(0 0 0 / 0.5) 70%, transparent 88%);
+  mask: linear-gradient(to bottom, rgb(0 0 0 / 0.08) 0, rgb(0 0 0 / 0.3) 30%, #000 52%, rgb(0 0 0 / 0.5) 70%, transparent 88%);
 }
-html[data-theme="showroom"] .light::before {
-  -webkit-mask: linear-gradient(to bottom, #000 0, rgb(0 0 0 / 0.35) 11vh, transparent 24vh);
-  mask: linear-gradient(to bottom, #000 0, rgb(0 0 0 / 0.35) 11vh, transparent 24vh);
-  filter: blur(1.5px) drop-shadow(0 0 8px var(--strip));
-}
-html[data-theme="showroom"] .light::after {
-  -webkit-mask: linear-gradient(to top, rgb(0 0 0 / 0.5) 0, transparent 24vh);
-  mask: linear-gradient(to top, rgb(0 0 0 / 0.5) 0, transparent 24vh);
-  filter: blur(5px);
-}
-/* The horizon, where the floor meets the far wall, catching the light. */
 html[data-theme="showroom"] .light i:nth-child(1) {
-  display: block;
+  top: 0;
+  transform: rotateX(-90deg);
+}
+html[data-theme="showroom"] .light i:nth-child(2) {
+  top: 100vh;
+  transform: rotateX(-90deg);
+}
+/* Rows of fixtures, cut into panels with gaps between them. */
+html[data-theme="showroom"] .light i:nth-child(1)::before,
+html[data-theme="showroom"] .light i:nth-child(2)::before {
+  content: "";
+  position: absolute;
   left: 0;
   right: 0;
-  top: calc(54vh - 18vh);
-  height: 36vh;
-  background: radial-gradient(50% 50% at 50% 50%, color-mix(in oklab, var(--glow) calc(var(--k) * 7%), transparent), transparent);
+  top: 0;
+  height: calc(100% + 1440px);
+  -webkit-mask: repeating-linear-gradient(90deg, transparent 0, #000 30px, #000 410px, transparent 440px, transparent 560px);
+  mask: repeating-linear-gradient(90deg, transparent 0, #000 30px, #000 410px, transparent 440px, transparent 560px);
+}
+html[data-theme="showroom"] .light i:nth-child(1)::before {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 268px,
+    var(--halo) 290px,
+    var(--fixture) 304px 330px,
+    var(--halo) 344px,
+    transparent 360px
+  );
+}
+/* The floor shows each fixture again, stretched and softened by the polish. */
+html[data-theme="showroom"] .light i:nth-child(2)::before {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 150px,
+    var(--reflect) 270px 300px,
+    transparent 352px
+  );
+  -webkit-mask: repeating-linear-gradient(90deg, transparent 0, #000 90px, #000 350px, transparent 440px, transparent 560px);
+  mask: repeating-linear-gradient(90deg, transparent 0, #000 90px, #000 350px, transparent 440px, transparent 560px);
+}
+/* Warm wall washers on the far wall: a row of scallops at eye level. */
+html[data-theme="showroom"] .light i:nth-child(3) {
+  display: block;
+  left: 20vw;
+  right: 20vw;
+  top: calc(var(--eye) - 12vh);
+  height: 20vh;
+  background: radial-gradient(26px 78px at 50% 34%, color-mix(in oklab, var(--accent-alt) calc(var(--k) * 26%), transparent), transparent) 0 0 / 110px 100% repeat-x;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent), linear-gradient(transparent, #000 30%, #000 60%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent) intersect, linear-gradient(transparent, #000 30%, #000 60%, transparent);
+  transform-origin: 50% 40%;
+}
+/* Walking in. Where the browser can tie animation to scroll, the fixtures
+   pass overhead, the far wall comes closer and the eye line drops. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-theme="showroom"] .light {
+      animation: eye-line linear both;
+      animation-timeline: scroll(root);
+    }
+    html[data-theme="showroom"] .light i:nth-child(1)::before,
+    html[data-theme="showroom"] .light i:nth-child(2)::before {
+      animation: walk linear both;
+      animation-timeline: scroll(root);
+    }
+    html[data-theme="showroom"] .light i:nth-child(3) {
+      animation: approach linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes walk {
+  to { transform: translateY(-1440px); }
+}
+@keyframes eye-line {
+  to { --eye: 30vh; }
+}
+@keyframes approach {
+  to { transform: scale(1.35); }
+}
+@media (max-width: 700px) {
+  html[data-theme="showroom"] .light i { display: none !important; }
 }
 
 /* Field: a 16 step sequencer in the left margin, facing the encoders in

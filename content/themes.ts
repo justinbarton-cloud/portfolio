@@ -67,7 +67,8 @@ export type Press = 'lift' | 'dim' | 'sink' | 'invert'
  * colour, drawn in src/app/globals.css. Light falls on the page and never on
  * the reading column's text: it stays faint where the words are.
  *   softbox    a photographer's softbox above left, a warm fill and a curved backdrop
- *   strips     ceiling light strips in perspective, reflected in a polished floor
+ *   strips     a real 3D room: rows of linear fixtures on the ceiling, a polished
+ *              floor, warm wall washers, and scrolling walks you in under them
  *   sequencer  a 16 step LED row, one step lit at a time, at 120 bpm
  *   window     daylight through a four pane window, moving with the sun. No glow
  *   low-sun    a low sun from the right, and light dappled through leaves
@@ -155,37 +156,37 @@ export const themes: Theme[] = [
   {
     id: 'showroom',
     name: 'Showroom',
-    mood: 'A gallery, not a dashboard. No colour but the one button, under strip lights on a polished floor.',
+    mood: 'A gallery, not a dashboard. Cool light overhead, warm light on the far wall, and one blue button.',
     inspiredBy: 'Tesla',
     defaultMode: 'dark',
     color: {
       light: {
-        surface: '#ffffff',
-        raised: '#f4f4f4',
+        surface: '#f7f8fa',
+        raised: '#ffffff',
         ink: '#171a20',
         inkMuted: '#393c41',
         inkSubtle: '#5c5e62',
-        line: '#e2e3e3',
+        line: '#e1e3e7',
         accent: '#393c41',
-        accentAlt: '#3e6ae1',
+        accentAlt: '#a65d17',
         onAccent: '#ffffff',
         action: '#3e6ae1',
         onAction: '#ffffff',
         glow: '#ffffff',
       },
       dark: {
-        surface: '#222428',
-        raised: '#2b2d32',
-        ink: '#f4f4f4',
-        inkMuted: '#c9cacc',
-        inkSubtle: '#96989c',
-        line: '#3a3c41',
-        accent: '#d4d5d7',
-        accentAlt: '#6b8ff2',
+        surface: '#1b2029',
+        raised: '#242a35',
+        ink: '#f3f5f8',
+        inkMuted: '#c3c8d1',
+        inkSubtle: '#8f96a3',
+        line: '#343b48',
+        accent: '#d3d8e0',
+        accentAlt: '#ffc58a',
         onAccent: '#171a20',
         action: '#3e6ae1',
         onAction: '#ffffff',
-        glow: '#eef3ff',
+        glow: '#eaf1ff',
       },
     },
     type: { display: 'jost', displayWeight: 500, displayTracking: '-0.01em', displayScale: 0.92, displayLeading: 1.06, label: 'jost', labelCaps: true },
