@@ -47,6 +47,31 @@ const work: Case = {
       kind: 'p',
       text: 'Contracts raised the stakes too. A government customer, for example, needed a full accessibility audit before it would sign. So compliance wasn’t a someday problem for us. It decided deals.',
     },
+    { kind: 'h', text: 'One European customer wanted every service in one workspace, and its data in Germany' },
+    {
+      kind: 'p',
+      text: 'I spent a full day in May 2024 with a global manufacturer that runs hundreds of plants, most of them in Europe. Product and engineering leads from across GreenLake came too. The customer ran networking, private cloud and observability on our platform. They wanted all of it in one place.',
+    },
+    {
+      kind: 'p',
+      text: 'We heard three plain asks. One view of everything. One workspace: “We don’t want multiple workspaces!” And all of their data kept in Frankfurt, under the strictest reading of GDPR. That last one is what most of our European customers asked for.',
+    },
+    {
+      kind: 'p',
+      text: 'We could answer the data question that day. We walked them through provisioning a service into the region of their choice, and that settled it. By the end they’d agreed to move everything into a single workspace, with each service in the region its data needed.',
+    },
+    {
+      kind: 'p',
+      text: 'I saw two gaps in that walkthrough. Nothing told you why you’d pick one region over another. And a new service sat empty for a day, with nothing saying it was still collecting data.',
+    },
+    {
+      kind: 'p',
+      text: 'We already had work underway on most of the rest: one shell that every product plugs into, OpsRamp included, and one place to set your preferences. The question they kept coming back to was which tool to open, and when. Their engineers lived in Aruba Central and their admins in OpsRamp. That was the North Star dashboard I’d shown our team the day before, and I argued it deserved a place on the roadmap. It looks small. To a customer running several of our products, it’s the product.',
+    },
+    {
+      kind: 'p',
+      text: 'I explained the work differently after that day. Language and accessibility were the floor. Going international also meant knowing where a customer’s data lives, and organizing the platform around how they actually run their business.',
+    },
     { kind: 'h', text: 'We fixed it once, in the design system' },
     {
       kind: 'p',

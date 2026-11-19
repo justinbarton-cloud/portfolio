@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { allReels, reelById } from '../../../../content/site'
+import { allReels, reelById, talkData } from '../../../../content/site'
 import { ReelPlayer } from '../../../components/reel/ReelPlayer'
 
 export const dynamicParams = false
@@ -10,9 +10,10 @@ export async function generateMetadata({ params }: PageProps<'/reel/[id]'>): Pro
   return { title: reelById[id].title, robots: { index: false, follow: false } }
 }
 
-/** One reel, playing. */
-export default async function ReelPage({ params }: PageProps<'/reel/[id]'>) {
+/** One talk, playing: this browser's arrangement of it, or the talk as saved. */
+export default async function TalkPage({ params }: PageProps<'/reel/[id]'>) {
   const { id } = await params
   const r = reelById[id]
-  return <ReelPlayer id={r.id} title={r.title} slides={r.slides} back={r.fromCase ? `/work/${r.fromCase}/` : '/reel/'} />
+  const home = r.fromCase ?? r.case
+  return <ReelPlayer id={r.id} title={r.title} {...talkData(r.id)} back={home ? `/work/${home}/` : '/reel/'} arrange={`/reel/${r.id}/arrange/`} />
 }

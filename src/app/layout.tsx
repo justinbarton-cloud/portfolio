@@ -5,6 +5,7 @@ import { pageHref } from '../../content/base'
 import { validate } from '../../content/validate'
 import { SiteNav } from '../components/SiteNav'
 import { ThemeScript } from '../components/ThemeScript'
+import { Backdrop } from '../components/Backdrop'
 import { customizeThemes } from '../components/customizeData'
 import './globals.css'
 
@@ -48,16 +49,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <ThemeScript />
       </head>
       <body className="min-h-screen text-ink">
-        <div aria-hidden className="light">
-          {Array.from({ length: 3 }, (_, i) => (
-            <i key={i} />
-          ))}
-        </div>
-        <div aria-hidden className="motif">
-          {Array.from({ length: 9 }, (_, i) => (
-            <i key={i} />
-          ))}
-        </div>
+        <Backdrop />
         <SiteNav themes={customizeThemes()} />
         {children}
         <footer className="mx-auto mt-32 max-w-[1240px] px-6 text-[16px] text-ink-faint sm:px-10">

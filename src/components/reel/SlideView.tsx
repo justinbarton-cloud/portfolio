@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { Slide } from '../../../content/slides'
+import { Embed } from '../Embed'
 import { Pic } from '../Pic'
 import { Stage } from '../Stage'
 
@@ -9,7 +10,8 @@ import { Stage } from '../Stage'
  * A slide, laid out once on a 1600 by 900 canvas and scaled to whatever holds
  * it: the full screen, the presenter's previews, or a thumbnail in the
  * sorter. Everything is drawn from the theme's tokens, so a talk changes look
- * with the site.
+ * with the site. On stage the slide is see-through, so the theme's light and
+ * motif show behind it; a thumbnail gets the page colour instead.
  */
 export const W = 1600
 export const H = 900
@@ -47,7 +49,7 @@ const Eyebrow = ({ children }: { children?: React.ReactNode }) =>
 /** One slide at canvas size. `still` turns off anything interactive, for previews. */
 export function SlideView({ s, still }: { s: Slide; still?: boolean }) {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-paper text-ink" style={{ padding: 96 }}>
+    <div className={`relative h-full w-full overflow-hidden text-ink ${still ? 'bg-paper' : ''}`} style={{ padding: 96 }}>
       {render(s, still)}
     </div>
   )
@@ -133,6 +135,25 @@ function render(s: Slide, still?: boolean) {
           <div className={`mx-auto w-[980px] ${still ? 'pointer-events-none' : ''}`}>
             {s.walkthrough ? <Stage w={s.walkthrough} label={s.headline ?? 'Walkthrough'} /> : null}
           </div>
+        </div>
+      )
+    case 'embed':
+      return (
+        <div className="absolute inset-[40px] flex items-center justify-center">
+          {still || !s.embed ? (
+            s.picture ? (
+              <div className="relative h-full w-full overflow-hidden rounded-[var(--radius)] bg-raised">
+                <Pic p={s.picture} sizes="400px" className="absolute inset-0 h-full object-contain" />
+                <span className="absolute top-4 left-4 rounded-full bg-action px-4 py-1.5 text-[22px] font-semibold text-on-action">Live</span>
+              </div>
+            ) : (
+              <p className="text-[40px] text-ink-soft">{s.embed?.title}</p>
+            )
+          ) : (
+            <div className="h-full max-w-full" style={{ aspectRatio: `${s.embed.w} / ${s.embed.h}` }}>
+              <Embed src={s.embed.src} w={s.embed.w} h={s.embed.h} title={s.embed.title} className="w-full rounded-[var(--radius)] ring-1 ring-rule" />
+            </div>
+          )}
         </div>
       )
     case 'team':

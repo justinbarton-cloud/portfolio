@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { allCases, caseById, nextCase, tagLabels } from '../../../../content/site'
+import { allCases, caseById, nextCase, tagLabels, talksFor } from '../../../../content/site'
 import { CaseBody } from '../../../components/CaseBody'
 import { Pic } from '../../../components/Pic'
 import { Stage } from '../../../components/Stage'
@@ -41,12 +41,23 @@ export default async function CasePage({ params }: PageProps<'/work/[id]'>) {
             </div>
           ))}
         </dl>
-        <Link
-          href={`/reel/case-${c.id}/`}
-          className="rise rise-4 mt-8 inline-flex items-center gap-2 text-[16px] text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-accent"
-        >
-          Present this case <span aria-hidden>→</span>
-        </Link>
+        <div className="rise rise-4 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          {talksFor(c.id).map((t) => (
+            <Link
+              key={t.id}
+              href={`/reel/${t.id}/`}
+              className="press inline-flex items-center gap-2 rounded-full bg-action px-5 py-2.5 text-[16px] font-semibold text-on-action"
+            >
+              Present: {t.title} <span aria-hidden>→</span>
+            </Link>
+          ))}
+          <Link
+            href={`/reel/case-${c.id}/`}
+            className="inline-flex items-center gap-2 text-[16px] text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-accent"
+          >
+            {talksFor(c.id).length ? 'Or the whole case, slide by slide' : 'Present this case'} <span aria-hidden>→</span>
+          </Link>
+        </div>
       </header>
 
       {c.walkthrough ? (

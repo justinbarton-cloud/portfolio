@@ -2,23 +2,47 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { themes, type Mode } from '../../../content/themes'
 import type { Slide } from '../../../content/slides'
+import { Backdrop } from '../Backdrop'
+import { apply, useHtml, type Pref } from '../Customize'
+import { MODE_KEY, THEME_KEY } from '../ThemeScript'
+import { playing, saveArrangement, useArrangement } from './arrangement'
 import { Fit, SlideView } from './SlideView'
 
 /*
- * The reel: one slide at a time, scaled to fill the screen. Arrows, Page Up
- * and Down and Space step through it, Home and End jump, F goes full screen
- * and P opens the presenter view in a second window: this slide, the next
- * one, the notes and a timer. The two windows stay in step over a
- * BroadcastChannel, and the slide number lives in the address, so a reload
- * or a shared link lands on the same slide.
+ * A talk: one slide at a time, scaled to fill the screen, standing in the
+ * theme's own lit room. It plays this browser's arrangement of the talk if
+ * there is one, otherwise the talk as saved. Arrows, Page Up and Down and
+ * Space step through it, Home and End jump, F goes full screen, P opens the
+ * presenter view in a second window, T changes the theme and M the mode.
+ * The two windows stay in step over a BroadcastChannel, and the slide
+ * number lives in the address, so a reload or a shared link lands on the
+ * same slide.
  */
-export function ReelPlayer({ id, title, slides, back }: { id: string; title: string; slides: Slide[]; back: string }) {
+type Props = {
+  id: string
+  title: string
+  /** The talk as saved: its slide keys in order. */
+  official: string[]
+  /** Every slide on this build, by key. */
+  byKey: Record<string, Slide>
+  back: string
+  arrange: string
+}
+
+const looks = themes as unknown as Parameters<typeof apply>[0]
+
+export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props) {
+  const { order, custom, fromLink } = useArrangement(id, official)
+  const slides = playing(order, byKey)
   const [index, setIndex] = useState(0)
   const [presenter, setPresenter] = useState(false)
+  const [themeId, mode, pref] = useHtml()
   const channel = useRef<BroadcastChannel | null>(null)
   const shell = useRef<HTMLDivElement>(null)
   const last = slides.length - 1
+  const at = Math.max(0, Math.min(index, last))
 
   const show = useCallback(
     (n: number, tell = true) => {
@@ -33,31 +57,49 @@ export function ReelPlayer({ id, title, slides, back }: { id: string; title: str
   useEffect(() => {
     setPresenter(new URLSearchParams(location.search).has('presenter'))
     const n = parseInt(location.hash.slice(1), 10)
-    if (n > 0) setIndex(Math.min(last, n - 1))
+    if (n > 0) setIndex(n - 1)
     if (typeof BroadcastChannel === 'undefined') return
     const ch = new BroadcastChannel(`reel:${id}`)
     ch.onmessage = (e) => typeof e.data?.index === 'number' && show(e.data.index, false)
     channel.current = ch
     return () => ch.close()
-  }, [id, last, show])
+  }, [id, show])
+
+  // A theme or mode chosen in either window shows in both.
+  useEffect(() => {
+    const follow = (e: StorageEvent) => {
+      if (e.key !== THEME_KEY && e.key !== MODE_KEY) return
+      apply(looks, localStorage.getItem(THEME_KEY) ?? themeId, (localStorage.getItem(MODE_KEY) as Pref) ?? 'auto')
+    }
+    window.addEventListener('storage', follow)
+    return () => window.removeEventListener('storage', follow)
+  }, [themeId])
+
+  const nextTheme = () => {
+    const i = themes.findIndex((t) => t.id === themeId)
+    apply(looks, themes[(i + 1) % themes.length].id, pref)
+  }
+  const flipMode = () => apply(looks, themeId, (mode === 'dark' ? 'light' : 'dark') as Mode)
 
   const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : shell.current?.requestFullscreen())
   const openPresenter = () => {
     const q = new URLSearchParams(location.search)
     q.set('presenter', '')
-    window.open(`${location.pathname}?${q}#${index + 1}`, `reel-presenter-${id}`, 'width=1280,height=800')
+    window.open(`${location.pathname}?${q}#${at + 1}`, `reel-presenter-${id}`, 'width=1280,height=800')
   }
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.metaKey || e.ctrlKey) return
       const key = e.key
-      if (key === 'ArrowRight' || key === 'PageDown' || (key === ' ' && !e.shiftKey)) show(index + 1)
-      else if (key === 'ArrowLeft' || key === 'PageUp' || (key === ' ' && e.shiftKey)) show(index - 1)
+      if (key === 'ArrowRight' || key === 'PageDown' || (key === ' ' && !e.shiftKey)) show(at + 1)
+      else if (key === 'ArrowLeft' || key === 'PageUp' || (key === ' ' && e.shiftKey)) show(at - 1)
       else if (key === 'Home') show(0)
       else if (key === 'End') show(last)
       else if ((key === 'f' || key === 'F') && !presenter) fullscreen()
       else if ((key === 'p' || key === 'P') && !presenter) openPresenter()
+      else if (key === 't' || key === 'T') nextTheme()
+      else if (key === 'm' || key === 'M') flipMode()
       else return
       e.preventDefault()
     }
@@ -65,19 +107,38 @@ export function ReelPlayer({ id, title, slides, back }: { id: string; title: str
     return () => window.removeEventListener('keydown', k)
   })
 
-  if (!slides.length) return <p className="p-10 text-ink-soft">This reel has no slides on this build.</p>
-  if (presenter) return <Presenter slides={slides} index={index} show={show} title={title} />
+  if (!slides.length)
+    return (
+      <div className="fixed inset-0 z-40 grid place-items-center bg-paper p-10 text-center">
+        <div>
+          <p className="text-[20px] text-ink-soft">Every slide in this talk is hidden or isn&rsquo;t on this build.</p>
+          <Link href={arrange} className="mt-4 inline-block text-accent underline">
+            Arrange it
+          </Link>
+        </div>
+      </div>
+    )
+  if (presenter) return <Presenter slides={slides} index={at} show={show} title={title} />
 
   return (
-    <div ref={shell} className="fixed inset-0 z-40 flex flex-col bg-paper">
+    <div ref={shell} className="fixed inset-0 z-40 isolate flex flex-col bg-paper">
+      <Backdrop />
       <Fit className="min-h-0 flex-1">
-        <SlideView s={slides[index]} />
+        <SlideView s={slides[at]} />
       </Fit>
       <Chrome
         title={title}
-        index={index}
+        index={at}
         count={slides.length}
         back={back}
+        arrange={arrange}
+        custom={custom && !fromLink}
+        shared={fromLink}
+        reset={() => saveArrangement(id, null)}
+        theme={themes.find((t) => t.id === themeId)?.name ?? ''}
+        mode={mode}
+        nextTheme={nextTheme}
+        flipMode={flipMode}
         show={show}
         fullscreen={fullscreen}
         openPresenter={openPresenter}
@@ -92,6 +153,14 @@ function Chrome({
   index,
   count,
   back,
+  arrange,
+  custom,
+  shared,
+  reset,
+  theme,
+  mode,
+  nextTheme,
+  flipMode,
   show,
   fullscreen,
   openPresenter,
@@ -100,6 +169,14 @@ function Chrome({
   index: number
   count: number
   back: string
+  arrange: string
+  custom: boolean
+  shared: boolean
+  reset: () => void
+  theme: string
+  mode: Mode
+  nextTheme: () => void
+  flipMode: () => void
   show: (n: number) => void
   fullscreen: () => void
   openPresenter: () => void
@@ -129,6 +206,19 @@ function Chrome({
         ← Back
       </Link>
       <span className="mx-2 truncate text-[14px] text-ink-faint">{title}</span>
+      {custom ? (
+        <span className="flex shrink-0 items-center gap-1 rounded-full bg-raised px-3 py-1 text-[13px] text-ink-soft">
+          Your arrangement
+          <button type="button" onClick={reset} className="underline hover:text-ink">
+            Reset
+          </button>
+        </span>
+      ) : shared ? (
+        <span className="shrink-0 rounded-full bg-raised px-3 py-1 text-[13px] text-ink-soft">A shared order</span>
+      ) : null}
+      <Link href={arrange} className={btn}>
+        Arrange
+      </Link>
       <span className="ml-auto text-[14px] text-ink-faint tabular-nums">
         {index + 1} / {count}
       </span>
@@ -140,6 +230,12 @@ function Chrome({
       </button>
       <button type="button" onClick={openPresenter} className={btn}>
         Presenter view <span className="text-ink-faint">P</span>
+      </button>
+      <button type="button" onClick={nextTheme} className={btn} title="Change the theme (T)">
+        {theme} <span className="text-ink-faint">T</span>
+      </button>
+      <button type="button" onClick={flipMode} className={btn} title="Light or dark (M)">
+        {mode === 'dark' ? 'Dark' : 'Light'} <span className="text-ink-faint">M</span>
       </button>
       <button type="button" onClick={fullscreen} className={btn}>
         Full screen <span className="text-ink-faint">F</span>

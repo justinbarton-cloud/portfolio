@@ -13,7 +13,7 @@
 // format in the browser; change both together.
 import { createInterface } from 'node:readline'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { extname, join, resolve } from 'node:path'
+import { dirname, extname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const ITER = 600_000
@@ -86,10 +86,28 @@ const sealPic = async (c, p) => {
   return { ...p, src: `vault:${await seal(readFileSync(path))}:${mime}` }
 }
 
+// A prototype seals as one page: its own stylesheets and scripts are written
+// into it, so the vault can run it from memory without any other file.
+const sealEmbed = async (c, b) => {
+  const path = join(drafts, b.src)
+  if (!existsSync(path)) die(`cases/${c.id}.ts: the prototype ${b.src} isn't in the drafts repo.`)
+  const dir = dirname(path)
+  const local = (href) => !/^(https?:)?\/\//.test(href) && existsSync(join(dir, href))
+  let html = readFileSync(path, 'utf8')
+    .replace(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>/g, (m, href) => (local(href) ? `<style>${readFileSync(join(dir, href), 'utf8')}</style>` : m))
+    .replace(/<script\b([^>]*)\bsrc="([^"]+)"([^>]*)><\/script>/g, (m, pre, src, post) => (local(src) ? `<script${pre}${post}>${readFileSync(join(dir, src), 'utf8').replace(/<\/script/gi, '<\\/script')}</script>` : m))
+  const left = [...html.matchAll(/\b(?:href|src)="([^"#:]+\.(?:css|js|json))"/g)].map((m) => m[1])
+  if (left.length) die(`cases/${c.id}.ts: the prototype still loads ${left.join(', ')}, which the vault can't follow. Nothing was sealed.`)
+  return { ...b, src: `vault:${await seal(new TextEncoder().encode(html))}:text/html`, poster: await sealPic(c, b.poster) }
+}
+
 const manifest = { sealed: new Date().toISOString().slice(0, 10), cases: [] }
 for (const c of cases) {
   const sealed = { ...c, cover: await sealPic(c, c.cover) }
-  if (c.body) sealed.body = await Promise.all(c.body.map(async (b) => (b.kind === 'figure' ? { ...b, picture: await sealPic(c, b.picture) } : b)))
+  if (c.body)
+    sealed.body = await Promise.all(
+      c.body.map(async (b) => (b.kind === 'figure' ? { ...b, picture: await sealPic(c, b.picture) } : b.kind === 'embed' ? await sealEmbed(c, b) : b)),
+    )
   if (c.walkthrough)
     sealed.walkthrough = {
       ...c.walkthrough,

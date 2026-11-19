@@ -34,7 +34,13 @@ export function validate() {
         fail(where, `walkthrough step ${i + 1}'s hotspot runs off the screen`)
       if (!h && i < c.walkthrough!.steps.length - 1) fail(where, `walkthrough step ${i + 1} needs a hotspot to reach the next step`)
     })
-    c.body?.forEach((b) => b.kind === 'figure' && pic(where, b.picture))
+    c.body?.forEach((b) => {
+      if (b.kind === 'figure') pic(where, b.picture)
+      if (b.kind === 'embed') {
+        if (!existsSync(join(process.cwd(), 'public', b.src))) fail(where, `the prototype ${b.src} is not in public/`)
+        pic(`${where} prototype poster`, b.poster)
+      }
+    })
     c.impact?.forEach((i) => i.kind === 'measured' && !i.source && fail(where, 'a measured impact needs its source'))
   }
   pic('content/about.ts photo', about.photo)

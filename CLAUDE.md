@@ -85,25 +85,37 @@ password he didn't type.
 `npm run check` (registry, build, types, dashes), then `npm run build:public`
 (the Pages build plus the leak check), and look at it with `npm run dev`.
 
-## Presenting (the reel)
+## Talks
 
-Every case is also a talk at `/reel/case-<id>/`, and "Present this case" on
-a case page opens it. `content/slides.ts` turns a case into slides (cover,
-walkthrough, one per section, figure, list and quote, then team and what
-changed), and a section's paragraphs become its presenter notes, so editing
-the case edits the talk.
+Every case is also a talk at `/reel/case-<id>/`, and every talk is listed,
+grouped, at `/reel/` (Talks in the nav). `content/slides.ts` turns a case
+into slides (cover, walkthrough, one per section, figure, list, quote and
+live prototype, then team and what changed), and a section's paragraphs
+become its presenter notes, so editing the case edits the talk.
 
-A reel file (`content/reels/<id>.ts`, or `reels/` in the drafts repo for a
+A talk file (`content/reels/<id>.ts`, or `reels/` in the drafts repo for a
 talk built on drafts) picks slides by key, `<case id>/<part>`, and can add
 its own title and context slides. Keys name a heading or a picture, never a
-position, and the build fails if a reel points at a slide its case no longer
-has.
+position, and the build fails if a talk points at a slide its case no
+longer has. A talk that sets `case` is offered first on that case's page.
 
-In the player: arrows, Space or a clicker move; F is full screen; P opens
-the presenter view (current and next slide, notes, a timer) in a second
-window, kept in step over a BroadcastChannel. `/reel/sort/` arranges a
-running order from every slide there is, plays it, and copies it as code to
-paste back into a reel file.
+A talk plays in the chosen theme: slides sit on the theme's own light and
+motif, and T and M change theme and mode live, in both windows. Arrows,
+Space or a clicker move; F is full screen; P opens the presenter view.
+Arrange (`/reel/<id>/arrange/`) reorders, hides (H) and removes slides and
+adds any slide from the library. Changes save in the browser and the talk
+plays them as "your arrangement" until Reset; Copy as code gives the talk
+file, which makes an arrangement the saved talk for everyone.
+
+## Live prototypes
+
+A case can run a prototype live with an `embed` block: a self-contained web
+page beside the case's pictures, at its own size, scaled to fit, with a
+poster for thumbnails. A draft's prototype lives in the drafts repo's media
+folder, so it's exactly as private as the draft, and `npm run seal` writes
+its stylesheets and scripts into one encrypted page for the vault. Built for
+busy runs this way in the design systems case. It sits on Toast's CDS, so it
+never goes in this repo.
 
 ## Previewing drafts
 

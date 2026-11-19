@@ -50,15 +50,58 @@ export const pool = buildPool(
   reelFiles.map((r) => r.reel),
 )
 
+/** A talk that can play here: its saved order of slide keys, and the slides it can draw on. */
+export type Talk = {
+  id: string
+  title: string
+  /** The slides as saved, in order. */
+  slides: Slide[]
+  /** Set on a saved talk that presents one case. */
+  case?: string
+  /** Set on the talk every case gets from its own slides. */
+  fromCase?: string
+}
+
 /**
- * The reels that can play here: each saved reel with at least one slide on
- * this build (so a reel built from drafts never shows on the public site),
+ * The talks that can play here: each saved talk with at least one slide on
+ * this build (so a talk built from drafts never shows on the public site),
  * then one for every case, made from the case itself.
  */
-export const allReels: { id: string; title: string; slides: Slide[]; fromCase?: string }[] = [
+export const allReels: Talk[] = [
   ...reelFiles
-    .map(({ reel }: { reel: Reel }) => ({ id: reel.id, title: reel.title, slides: resolveReel(reel, pool.byKey) }))
+    .map(({ reel }: { reel: Reel }) => ({
+      id: reel.id,
+      title: reel.title,
+      slides: resolveReel(reel, pool.byKey),
+      ...(reel.case && caseById[reel.case] ? { case: reel.case } : {}),
+    }))
     .filter((r) => r.slides.some((s) => s.caseId)),
   ...allCases.map((c) => ({ id: `case-${c.id}`, title: c.title, slides: slidesOf(c), fromCase: c.id })),
 ]
-export const reelById = Object.fromEntries(allReels.map((r) => [r.id, r]))
+export const reelById: Record<string, Talk> = Object.fromEntries(allReels.map((r) => [r.id, r]))
+
+/** The saved talks that present a case, for its page. */
+export const talksFor = (caseId: string) => allReels.filter((r) => r.case === caseId)
+
+/**
+ * Everything a talk's player and sorter need: its saved order, and every
+ * slide on this build by key, with this talk's own notes in place of a
+ * case's where the talk file wrote its own.
+ */
+export function talkData(id: string) {
+  const r = reelById[id]
+  const byKey: Record<string, Slide> = { ...pool.byKey }
+  for (const s of r?.slides ?? []) byKey[s.key] = s
+  return { official: (r?.slides ?? []).map((s) => s.key), byKey }
+}
+
+/** The sorter's library (every slide, by case) and the talks it can start from. */
+export function talkLibrary() {
+  const custom = pool.slides.filter((s) => s.custom).map((s) => s.key)
+  const library = [
+    ...allCases.map((c) => ({ id: c.id, title: c.title, keys: slidesOf(c).map((s) => s.key) })),
+    ...(custom.length ? [{ id: 'custom', title: 'Title and context slides from saved talks', keys: custom }] : []),
+  ]
+  const starts = allReels.map((r) => ({ id: r.id, title: r.fromCase ? `Case: ${r.title}` : `Talk: ${r.title}`, keys: r.slides.map((s) => s.key) }))
+  return { library, starts }
+}

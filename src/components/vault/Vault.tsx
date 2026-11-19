@@ -195,7 +195,15 @@ async function openCase(k: CryptoKey, file: string) {
   const pic = async (p?: Picture) => (p ? { ...p, src: await openPicture(k, p.src) } : p)
   const [cover, body, steps] = await Promise.all([
     pic(c.cover),
-    Promise.all((c.body ?? []).map(async (b) => (b.kind === 'figure' ? { ...b, picture: (await pic(b.picture))! } : b))),
+    Promise.all(
+      (c.body ?? []).map(async (b) =>
+        b.kind === 'figure'
+          ? { ...b, picture: (await pic(b.picture))! }
+          : b.kind === 'embed'
+            ? { ...b, src: await openPicture(k, b.src), poster: await pic(b.poster) }
+            : b,
+      ),
+    ),
     Promise.all((c.walkthrough?.steps ?? []).map(async (s) => ({ ...s, screen: (await pic(s.screen))! }))),
   ])
   return { ...c, cover, body, walkthrough: c.walkthrough ? { ...c.walkthrough, steps } : undefined } as Case

@@ -1,7 +1,7 @@
 /**
  * Cases as slides. Every case already reads top to bottom as a talk, so it
  * becomes one: a cover, a slide per section, a slide per picture, list and
- * quote, the walkthrough playing live, then the team and what changed. A
+ * quote, the walkthrough and any prototype playing live, then the team and what changed. A
  * section's own paragraphs become the presenter's notes for it, so the case
  * text and the talk never drift apart.
  *
@@ -12,7 +12,7 @@
  */
 import type { Case, Impact, Picture, Reel, ReelSlide, Walkthrough } from './types'
 
-export type SlideKind = 'cover' | 'section' | 'figure' | 'list' | 'quote' | 'stage' | 'team' | 'impact' | 'title' | 'context'
+export type SlideKind = 'cover' | 'section' | 'figure' | 'list' | 'quote' | 'stage' | 'embed' | 'team' | 'impact' | 'title' | 'context'
 
 export type Slide = {
   key: string
@@ -28,6 +28,8 @@ export type Slide = {
   meta?: [string, string][]
   picture?: Picture
   walkthrough?: Walkthrough
+  /** A working prototype, live on stage. */
+  embed?: { src: string; w: number; h: number; title: string }
   quote?: { text: string; attribution: string }
   team?: NonNullable<Case['team']>
   impact?: Impact[]
@@ -64,7 +66,7 @@ export function slidesOf(c: Case): Slide[] {
   const cover = add({
     key: `${c.id}/cover`,
     kind: 'cover',
-    label: 'Cover',
+    label: `Cover: ${c.title}`,
     eyebrow: c.company,
     headline: c.title,
     lede: c.summary,
@@ -79,7 +81,7 @@ export function slidesOf(c: Case): Slide[] {
     add({
       key: `${c.id}/stage`,
       kind: 'stage',
-      label: 'Walkthrough',
+      label: `Walkthrough: ${c.title}`,
       eyebrow: c.company,
       headline: c.title,
       walkthrough: c.walkthrough,
@@ -104,6 +106,16 @@ export function slidesOf(c: Case): Slide[] {
         picture: b.picture,
         lede: b.picture.caption,
         notes: b.picture.caption ?? b.picture.alt,
+      })
+    } else if (b.kind === 'embed') {
+      add({
+        key: `${c.id}/embed:${slug(b.title)}`,
+        kind: 'embed',
+        label: `Live: ${b.title}`,
+        embed: { src: b.src, w: b.w, h: b.h, title: b.title },
+        picture: b.poster,
+        lede: b.caption,
+        notes: `Live demo. ${b.caption ?? b.title}`,
       })
     } else if (b.kind === 'list') {
       add({

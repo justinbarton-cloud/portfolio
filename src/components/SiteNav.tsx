@@ -51,6 +51,7 @@ export function SiteNav({ themes }: { themes: CustomizeTheme[] }) {
           Justin Barton
         </Link>
         {item('/work/', 'Work')}
+        {item('/reel/', 'Talks')}
         {item('/about/', 'About')}
         <button
           type="button"

@@ -23,3 +23,6 @@ export const pageHref = (path: string) => {
   const [, p, rest] = path.match(/^([^?#]*)(.*)$/) ?? ['', path, '']
   return withBase(p.endsWith('/') ? p : `${p}/`) + rest
 }
+
+/** A prototype's address: a file in public/ gets the base; a blob or a full URL passes through. */
+export const embedSrc = (src: string) => (/^(blob:|https?:)/.test(src) ? src : withBase(src))

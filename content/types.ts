@@ -78,6 +78,13 @@ export type Block =
   | { kind: 'list'; ordered?: true; items: { lead?: string; text: string }[] }
   | { kind: 'figure'; picture: Picture }
   | { kind: 'quote'; text: string; attribution: string }
+  /**
+   * A working prototype, live in the page: a self-contained web page that
+   * runs at w by h and is scaled to fit. The poster stands in for it in
+   * thumbnails. It lives beside the case's pictures, so a draft's prototype
+   * stays as private as the draft.
+   */
+  | { kind: 'embed'; src: string; w: number; h: number; title: string; caption?: string; poster?: Picture }
 
 export type Case = {
   id: string
@@ -130,5 +137,7 @@ export type Reel = {
   id: string
   /** What the talk is for, shown in the list of reels. */
   title: string
+  /** The case this talk presents. Its page offers the talk first, ahead of the case's own slides. */
+  case?: string
   slides: ReelSlide[]
 }
