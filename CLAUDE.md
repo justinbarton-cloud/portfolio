@@ -22,16 +22,24 @@ https://justinbarton-cloud.github.io/portfolio/ on every push to main.
 
 `content/themes.ts` holds the design tokens. Every theme answers the same
 semantic questions (color, the main button, headline face and weight, label
-style, corner radius, what a press does, and a background motif) in a light
-and a dark mode, and components only ask for the semantic name. The build
-checks every text color against its page, so a new theme that fails contrast
-fails `npm run check`.
+style, corner radius, what a press does, a background motif, and how the page
+is lit) in a light and a dark mode, and components only ask for the semantic
+name. The build checks every text color against its page, so a new theme
+that fails contrast fails `npm run check`.
 
-Every theme starts in dark mode. A dark page is never near-black: each
-theme's dark surface sits near Paper's charcoal (`#242422`), in its own tint,
-and every theme but Paper gets a soft light falling from the top of the page
-(the dark-mode lighting rule in `src/app/globals.css`). Paper has grain
-instead, because e-paper doesn't glow.
+Every theme starts in dark mode. A dark page is never near-black, and no two
+themes share a palette: Studio is navy and cobalt, Showroom colorless
+graphite, Field dark petrol, Paper charcoal, Fall walnut and Deck aubergine,
+with light modes just as distinct. A new theme needs its own hue, not
+another tint of one already here.
+
+Each theme lights its page its own way (the `light` token, in its `glow`
+color, drawn in the lights section of `src/app/globals.css`): Studio a
+softbox, Showroom ceiling strips in one point perspective, Field a 16 step
+sequencer, Paper window light, Fall a low sun through leaves, Deck two stage
+beams. Light stays faint where the words are, dims in light mode, and stops
+moving under reduced motion. Paper's window is light and shade, never a
+glow, because e-paper doesn't glow.
 
 Showroom (after Tesla), Field (after Teenage Engineering's OP-1 field) and
 Paper (after reMarkable) borrow a feeling from a product, never a logo or an

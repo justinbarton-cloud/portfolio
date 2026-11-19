@@ -87,6 +87,7 @@ const COLOR_ROWS: [keyof ColorTokens, string][] = [
   ['onAccent', 'color.on-accent'],
   ['action', 'color.action'],
   ['onAction', 'color.on-action'],
+  ['glow', 'color.glow'],
 ]
 
 export function Customize({ themes, open, onClose }: { themes: CustomizeTheme[]; open: boolean; onClose: () => void }) {
@@ -116,6 +117,7 @@ export function Customize({ themes, open, onClose }: { themes: CustomizeTheme[];
     ['shape.radius', t.shape.radius],
     ['interaction.press', t.press],
     ['motif', t.motif],
+    ['light', t.light],
   ]
 
   const copy = async () => {

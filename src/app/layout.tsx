@@ -48,6 +48,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <ThemeScript />
       </head>
       <body className="min-h-screen text-ink">
+        <div aria-hidden className="light">
+          {Array.from({ length: 3 }, (_, i) => (
+            <i key={i} />
+          ))}
+        </div>
         <div aria-hidden className="motif">
           {Array.from({ length: 9 }, (_, i) => (
             <i key={i} />

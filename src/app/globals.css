@@ -33,19 +33,8 @@ html {
   -webkit-text-size-adjust: 100%;
   transition: background-color 400ms ease, color 400ms ease;
 }
-/* Dark mode is lit, never a void. A wide, soft light falls from above the
-   page and fades into the theme's charcoal by mid-screen, so text and
-   pictures sit in a room rather than on black. Paper skips it: e-paper
-   has no glow, and its grain does the same work. */
-html[data-mode="dark"]:not([data-theme="paper"]) {
-  background-image: radial-gradient(
-    120% 75% at 50% -12%,
-    color-mix(in oklab, var(--ink) 7%, var(--surface)) 0%,
-    color-mix(in oklab, var(--ink) 2.5%, var(--surface)) 38%,
-    var(--surface) 72%
-  );
-  background-attachment: fixed;
-}
+/* Dark mode is lit, never a void: every theme lights its own page (the
+   lights section below), so there's no shared glow here. */
 body {
   font-family: var(--ff-sans), system-ui, sans-serif;
   font-size: 18px;
@@ -241,12 +230,310 @@ html[data-theme="fall"] .motif i:nth-child(9) { left: 97%; animation-delay: -9s;
   100% { transform: translate3d(0, 108vh, 0) rotate(340deg); }
 }
 
+/* ------------------------------------------------------------------ lights
+ * How each theme lights its page (the `light` token in content/themes.ts),
+ * in its --glow colour. One fixed layer behind the motif. Every light keeps
+ * its brightest part out of the reading column, and dims in light mode,
+ * where the page is already lit and light shows up as shade.
+ */
+.light {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  --k: 1;
+}
+html[data-mode="light"] .light { --k: 0.55; }
+.light::before,
+.light::after,
+.light i {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Studio: a big softbox above left, a warm fill from the right, and the
+   curved backdrop of a photo studio where the wall turns into the floor. */
+html[data-theme="studio"] .light::before {
+  display: block;
+  top: -16vh;
+  left: -8vw;
+  width: 52vw;
+  height: 44vh;
+  border-radius: 6vw;
+  background:
+    radial-gradient(62% 66% at 50% 46%, color-mix(in oklab, var(--glow) calc(var(--k) * 42%), transparent), color-mix(in oklab, var(--glow) calc(var(--k) * 18%), transparent) 70%, transparent 100%),
+    transparent;
+  filter: blur(56px);
+  transform: rotate(-11deg);
+}
+/* The softbox's spill: where its light lands, falling off down and right. */
+html[data-theme="studio"] .light i:nth-child(2) {
+  display: block;
+  top: -30vh;
+  left: -30vw;
+  width: 120vw;
+  height: 130vh;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) calc(var(--k) * 10%), transparent), transparent);
+}
+html[data-theme="studio"] .light i:nth-child(1) {
+  display: block;
+  top: 18vh;
+  right: -18vw;
+  width: 44vw;
+  height: 70vh;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent-alt) calc(var(--k) * 12%), transparent), transparent);
+}
+html[data-theme="studio"] .light::after {
+  display: block;
+  inset: auto 0 0 0;
+  height: 42vh;
+  background:
+    radial-gradient(70% 60% at 50% 100%, color-mix(in oklab, var(--glow) calc(var(--k) * 11%), transparent), transparent 70%),
+    linear-gradient(to top, color-mix(in oklab, var(--accent) calc(var(--k) * 10%), transparent), transparent);
+}
+
+/* Showroom: strip lights running away across the ceiling to a vanishing
+   point, and their reflection in a polished floor. One point perspective,
+   so the page reads as a long, bright room. Lines of light, never a glow. */
+html[data-theme="showroom"] .light {
+  --vp: 50% 54vh;
+  --strip: color-mix(in oklab, var(--glow) calc(var(--k) * 46%), transparent);
+}
+html[data-mode="light"][data-theme="showroom"] .light {
+  --strip: color-mix(in oklab, var(--ink) 9%, transparent);
+}
+html[data-theme="showroom"] .light::before,
+html[data-theme="showroom"] .light::after {
+  display: block;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 3deg at var(--vp),
+    transparent 0deg,
+    var(--strip) 0.5deg 1.1deg,
+    transparent 1.6deg 13deg
+  );
+}
+html[data-theme="showroom"] .light::before {
+  -webkit-mask: linear-gradient(to bottom, #000 0, rgb(0 0 0 / 0.35) 11vh, transparent 24vh);
+  mask: linear-gradient(to bottom, #000 0, rgb(0 0 0 / 0.35) 11vh, transparent 24vh);
+  filter: blur(1.5px) drop-shadow(0 0 8px var(--strip));
+}
+html[data-theme="showroom"] .light::after {
+  -webkit-mask: linear-gradient(to top, rgb(0 0 0 / 0.5) 0, transparent 24vh);
+  mask: linear-gradient(to top, rgb(0 0 0 / 0.5) 0, transparent 24vh);
+  filter: blur(5px);
+}
+/* The horizon, where the floor meets the far wall, catching the light. */
+html[data-theme="showroom"] .light i:nth-child(1) {
+  display: block;
+  left: 0;
+  right: 0;
+  top: calc(54vh - 18vh);
+  height: 36vh;
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in oklab, var(--glow) calc(var(--k) * 7%), transparent), transparent);
+}
+
+/* Field: a 16 step sequencer in the left margin, facing the encoders in
+   the right one. The four on-beat steps are programmed in green, and the
+   playhead climbs one step every eighth note at 120 bpm, glowing orange. */
+html[data-theme="field"] .light::before,
+html[data-theme="field"] .light::after,
+html[data-theme="field"] .light i:nth-child(1) {
+  display: block;
+  left: 36px;
+  bottom: 28px;
+  width: 14px;
+}
+html[data-theme="field"] .light::before {
+  height: 448px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--ink) 18%, transparent) 3.5px, transparent 4.5px) 50% 0 / 14px 28px repeat-y;
+}
+html[data-theme="field"] .light i:nth-child(1) {
+  height: 448px;
+  background: radial-gradient(circle, var(--accent-alt) 3.5px, transparent 4.5px) 50% 84px / 14px 112px repeat-y;
+  filter: drop-shadow(0 0 5px var(--accent-alt));
+}
+html[data-theme="field"] .light::after {
+  height: 28px;
+  background: radial-gradient(circle, var(--glow) 4.5px, transparent 5.5px);
+  filter: drop-shadow(0 0 4px var(--glow)) drop-shadow(0 0 16px var(--glow));
+  animation: step 4s steps(16) infinite;
+}
+/* A backlit display, somewhere off the top right of the panel. */
+html[data-theme="field"] .light i:nth-child(2) {
+  display: block;
+  top: -30vh;
+  right: -20vw;
+  width: 70vw;
+  height: 70vh;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent-alt) calc(var(--k) * 13%), transparent), transparent);
+}
+@keyframes step {
+  to { transform: translateY(-448px); }
+}
+/* Like the encoders, the sequencer lives in the margin, so it goes where there isn't one. */
+@media (max-width: 1360px) {
+  html[data-theme="field"] .light::before,
+  html[data-theme="field"] .light::after,
+  html[data-theme="field"] .light i:nth-child(1) { display: none; }
+}
+
+/* Paper: daylight through a four pane window, falling across the page and
+   moving with the sun. Paper only shows light that lands on it, so this is
+   light and shade, not a glow. */
+html[data-mode="light"][data-theme="paper"] .light {
+  background: color-mix(in oklab, var(--ink) 3%, transparent);
+}
+html[data-theme="paper"] .light::before {
+  display: block;
+  top: -14vh;
+  right: -6vw;
+  width: 54vw;
+  height: 86vh;
+  background: color-mix(in oklab, var(--glow) 9%, transparent);
+  -webkit-mask:
+    linear-gradient(90deg, #000 46.5%, transparent 46.5% 53.5%, #000 53.5%),
+    linear-gradient(#000 47%, transparent 47% 53%, #000 53%);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(90deg, #000 46.5%, transparent 46.5% 53.5%, #000 53.5%) intersect,
+    linear-gradient(#000 47%, transparent 47% 53%, #000 53%);
+  filter: blur(16px);
+  transform: skewX(-26deg) rotate(-7deg);
+  animation: sun 90s ease-in-out infinite alternate;
+}
+html[data-mode="light"][data-theme="paper"] .light::before {
+  background: var(--glow);
+  opacity: 0.85;
+}
+@keyframes sun {
+  to { transform: skewX(-20deg) rotate(-4deg) translate3d(-7vw, 5vh, 0); }
+}
+
+/* Fall: a low sun off the right edge, and light dappled through leaves
+   that shimmers as the branches move. */
+html[data-theme="fall"] .light::before {
+  display: block;
+  inset: 0;
+  background: radial-gradient(90% 80% at 108% 92%, color-mix(in oklab, var(--glow) calc(var(--k) * 38%), transparent), transparent 64%);
+}
+html[data-theme="fall"] .light::after {
+  display: block;
+  top: -6vh;
+  right: -4vw;
+  width: 62vw;
+  height: 72vh;
+  background:
+    radial-gradient(4.5vw 3.2vw at 18% 30%, color-mix(in oklab, var(--glow) calc(var(--k) * 16%), transparent), transparent),
+    radial-gradient(3vw 2.4vw at 34% 52%, color-mix(in oklab, var(--glow) calc(var(--k) * 13%), transparent), transparent),
+    radial-gradient(6vw 4vw at 58% 24%, color-mix(in oklab, var(--glow) calc(var(--k) * 15%), transparent), transparent),
+    radial-gradient(3.6vw 2.6vw at 72% 58%, color-mix(in oklab, var(--glow) calc(var(--k) * 14%), transparent), transparent),
+    radial-gradient(5vw 3.4vw at 86% 36%, color-mix(in oklab, var(--glow) calc(var(--k) * 16%), transparent), transparent),
+    radial-gradient(2.6vw 2vw at 46% 78%, color-mix(in oklab, var(--glow) calc(var(--k) * 12%), transparent), transparent),
+    radial-gradient(4vw 3vw at 92% 74%, color-mix(in oklab, var(--glow) calc(var(--k) * 14%), transparent), transparent);
+  filter: blur(6px);
+  animation: dapple 9s ease-in-out infinite alternate;
+}
+/* By day the same leaves show up as shade: the sun is the page, the leaves aren't. */
+html[data-mode="light"][data-theme="fall"] .light::after {
+  --glow: color-mix(in oklab, var(--accent-alt) 60%, var(--ink));
+  --k: 0.42;
+  filter: blur(9px);
+}
+@keyframes dapple {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  45% { opacity: 0.7; }
+  100% { transform: translate3d(-1.4vw, 0.8vw, 0) scale(1.03); opacity: 0.95; }
+}
+
+/* Deck: two stage beams in the deck's two colours, sweeping slowly from
+   above and landing as pools of light on the floor. The haze is the motif. */
+html[data-theme="deck"] .light::before,
+html[data-theme="deck"] .light::after {
+  display: block;
+  top: -6vh;
+  width: 120vmax;
+  height: 140vh;
+  margin-left: -60vmax;
+  transform-origin: 50% 0;
+  -webkit-mask: linear-gradient(to bottom, #000 10%, transparent 92%);
+  mask: linear-gradient(to bottom, #000 10%, transparent 92%);
+  mix-blend-mode: screen;
+}
+html[data-mode="light"][data-theme="deck"] .light::before,
+html[data-mode="light"][data-theme="deck"] .light::after { mix-blend-mode: multiply; }
+html[data-theme="deck"] .light::before {
+  left: 18vw;
+  background: conic-gradient(from 166deg at 50% 0, transparent 0deg, color-mix(in oklab, var(--accent) calc(var(--k) * 44%), transparent) 9deg 19deg, transparent 28deg);
+  animation: beam-a 13s ease-in-out infinite alternate;
+}
+html[data-theme="deck"] .light::after {
+  left: 80vw;
+  background: conic-gradient(from 168deg at 50% 0, transparent 0deg, color-mix(in oklab, var(--accent-alt) calc(var(--k) * 32%), transparent) 8deg 16deg, transparent 24deg);
+  animation: beam-b 17s ease-in-out infinite alternate;
+}
+html[data-theme="deck"] .light i:nth-child(1),
+html[data-theme="deck"] .light i:nth-child(2) {
+  display: block;
+  bottom: -10vh;
+  width: 50vw;
+  height: 26vh;
+  border-radius: 50%;
+}
+html[data-theme="deck"] .light i:nth-child(1) {
+  left: 8vw;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) calc(var(--k) * 22%), transparent), transparent);
+  animation: pool-a 13s ease-in-out infinite alternate;
+}
+html[data-theme="deck"] .light i:nth-child(2) {
+  right: -6vw;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent-alt) calc(var(--k) * 16%), transparent), transparent);
+  animation: pool-b 17s ease-in-out infinite alternate;
+}
+/* The fixtures the beams hang from, just above the page, hot at the lens. */
+html[data-theme="deck"] .light i:nth-child(3) {
+  display: block;
+  top: -5vh;
+  left: 0;
+  right: 0;
+  height: 14vh;
+  background:
+    radial-gradient(9vw 7vh at 18vw 0, color-mix(in oklab, var(--accent) calc(var(--k) * 55%), transparent), transparent),
+    radial-gradient(8vw 6vh at 80vw 0, color-mix(in oklab, var(--accent-alt) calc(var(--k) * 45%), transparent), transparent);
+  filter: blur(8px);
+  mix-blend-mode: screen;
+}
+html[data-mode="light"][data-theme="deck"] .light i:nth-child(3) { mix-blend-mode: multiply; }
+@keyframes beam-a {
+  from { transform: rotate(-16deg); }
+  to { transform: rotate(13deg); }
+}
+@keyframes beam-b {
+  from { transform: rotate(18deg); }
+  to { transform: rotate(-11deg); }
+}
+@keyframes pool-a {
+  from { transform: translateX(-12vw); }
+  to { transform: translateX(16vw); }
+}
+@keyframes pool-b {
+  from { transform: translateX(-18vw); }
+  to { transform: translateX(10vw); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="fall"] .motif i { animation: none; display: none; }
   html[data-theme="deck"] .motif::before,
   html[data-theme="deck"] .motif::after,
   html[data-theme="showroom"] .motif::after,
   html[data-theme="field"] .motif i { animation: none; }
+  .light::before,
+  .light::after,
+  .light i { animation: none !important; }
   html { transition: none; }
 }
 
