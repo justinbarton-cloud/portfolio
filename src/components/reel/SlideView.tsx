@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { Slide } from '../../../content/slides'
+import { embedSrc } from '../../../content/base'
 import { Embed } from '../Embed'
 import { Pic } from '../Pic'
 import { Stage } from '../Stage'
@@ -89,7 +90,72 @@ function render(s: Slide, still?: boolean) {
           ) : null}
         </div>
       )
-    case 'section':
+    case 'section': {
+      const pts = (s.points ?? []).slice(0, s.picture ? 4 : 6)
+      const Points = ({ size }: { size: number }) => (
+        <ol className={`mt-10 grid gap-x-12 gap-y-7 ${!s.picture && pts.length > 3 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+          {pts.map((p, i) => (
+            <li key={i} className="grid grid-cols-[auto_1fr] items-baseline gap-5">
+              {s.numbered || !s.picture ? (
+                <span className="display text-accent tabular-nums" style={{ fontSize: size * 1.5 }}>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              ) : (
+                <span aria-hidden className="size-3.5 translate-y-[-0.2em] rounded-full bg-accent" />
+              )}
+              <p className="line-clamp-3 leading-snug text-ink-soft" style={{ fontSize: size }}>
+                {p.lead ? (
+                  <>
+                    <span className="font-semibold text-ink">{p.lead}</span>
+                    {p.text.split(/\s+/).length <= 12 ? <span>. {p.text}</span> : null}
+                  </>
+                ) : (
+                  p.text
+                )}
+              </p>
+            </li>
+          ))}
+        </ol>
+      )
+      if (s.picture)
+        return (
+          <div className="grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-16">
+            <div>
+              <Eyebrow>{s.eyebrow}</Eyebrow>
+              <h2 className="display mt-5 text-[60px] leading-[1.05]">{s.headline}</h2>
+              {pts.length ? <Points size={30} /> : s.lede ? <p className="mt-8 text-[30px] leading-snug text-ink-soft">{s.lede}</p> : null}
+            </div>
+            <div
+              className="relative mx-auto max-h-[700px] w-full overflow-hidden rounded-[var(--radius)] bg-raised ring-1 ring-rule"
+              style={{ aspectRatio: `${s.picture.w} / ${s.picture.h}`, maxWidth: `calc(700px * ${s.picture.w / s.picture.h})` }}
+            >
+              <Pic p={s.picture} sizes={still ? '320px' : '900px'} className="absolute inset-0 h-full object-cover" />
+            </div>
+          </div>
+        )
+      if (s.stats)
+        return (
+          <div className="flex h-full flex-col justify-center">
+            <Eyebrow>{s.eyebrow}</Eyebrow>
+            <h2 className="display mt-5 max-w-[22ch] text-[68px] leading-[1.05]">{s.headline}</h2>
+            <dl className={`mt-16 grid gap-x-14 gap-y-10 ${s.stats.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+              {s.stats.map((st, i) => (
+                <div key={i} className="border-t-4 border-accent pt-6">
+                  <dd className="display text-[104px] leading-none">{st.value}</dd>
+                  <dt className="mt-4 text-[26px] leading-snug text-ink-soft">{st.label}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )
+      if (pts.length)
+        return (
+          <div className="flex h-full flex-col justify-center">
+            <Eyebrow>{s.eyebrow}</Eyebrow>
+            <h2 className="display mt-5 max-w-[24ch] text-[64px] leading-[1.05]">{s.headline}</h2>
+            <Points size={pts.length > 3 ? 24 : 28} />
+          </div>
+        )
       return (
         <div className="flex h-full flex-col justify-center">
           <Eyebrow>{s.eyebrow}</Eyebrow>
@@ -97,6 +163,7 @@ function render(s: Slide, still?: boolean) {
           {s.lede ? <p className="mt-10 max-w-[36ch] text-[38px] leading-snug text-ink-soft">{s.lede}</p> : null}
         </div>
       )
+    }
     case 'figure':
       return (
         <div className="absolute inset-[48px] flex flex-col">
@@ -153,6 +220,28 @@ function render(s: Slide, still?: boolean) {
             <div className="h-full max-w-full" style={{ aspectRatio: `${s.embed.w} / ${s.embed.h}` }}>
               <Embed src={s.embed.src} w={s.embed.w} h={s.embed.h} title={s.embed.title} className="w-full rounded-[var(--radius)] ring-1 ring-rule" />
             </div>
+          )}
+        </div>
+      )
+    case 'video':
+      return (
+        <div className="absolute inset-[40px] flex items-center justify-center">
+          {still || !s.video ? (
+            <div className="relative h-full w-full overflow-hidden rounded-[var(--radius)] bg-raised">
+              {s.picture ? <Pic p={s.picture} sizes="400px" className="absolute inset-0 h-full object-contain" /> : null}
+              <span className="absolute top-4 left-4 rounded-full bg-action px-4 py-1.5 text-[22px] font-semibold text-on-action">Film</span>
+            </div>
+          ) : (
+            <video
+              src={embedSrc(s.video.src)}
+              poster={s.picture ? embedSrc(s.picture.src) : undefined}
+              controls
+              playsInline
+              preload="auto"
+              aria-label={s.video.title}
+              className="h-full max-w-full rounded-[var(--radius)] bg-raised ring-1 ring-rule"
+              style={{ aspectRatio: `${s.video.w} / ${s.video.h}` }}
+            />
           )}
         </div>
       )

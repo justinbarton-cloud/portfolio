@@ -36,6 +36,10 @@ export function validate() {
     })
     c.body?.forEach((b) => {
       if (b.kind === 'figure') pic(where, b.picture)
+      if (b.kind === 'video') {
+        if (!existsSync(join(process.cwd(), 'public', b.src))) fail(where, `the film ${b.src} is not in public/`)
+        pic(`${where} film poster`, b.poster)
+      }
       if (b.kind === 'embed') {
         if (!existsSync(join(process.cwd(), 'public', b.src))) fail(where, `the prototype ${b.src} is not in public/`)
         pic(`${where} prototype poster`, b.poster)

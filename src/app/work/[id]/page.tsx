@@ -18,13 +18,34 @@ export default async function CasePage({ params }: PageProps<'/work/[id]'>) {
   const { id } = await params
   const c = caseById[id]
   const next = nextCase(id)
+  const talks = talksFor(c.id)
   return (
     <main className="pt-16 sm:pt-24">
       <header className="mx-auto max-w-[1240px] px-6 sm:px-10">
-        <p className="kicker rise">
-          {c.share !== 'public' ? 'Draft, not public · ' : ''}
-          {c.tags.map((t) => tagLabels[t]).join(', ')}
-        </p>
+        <div className="rise flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <p className="kicker">
+            {c.share !== 'public' ? 'Draft, not public · ' : ''}
+            {c.tags.map((t) => tagLabels[t]).join(', ')}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {talks.length ? (
+              <Link
+                href={`/reel/case-${c.id}/`}
+                className="text-[15px] text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-accent"
+              >
+                Every slide in the case
+              </Link>
+            ) : null}
+            <Link
+              href={talks.length ? `/reel/${talks[0].id}/` : `/reel/case-${c.id}/`}
+              title={talks.length ? talks[0].title : 'This case as a talk'}
+              className="press inline-flex items-center gap-2.5 rounded-[min(var(--radius),999px)] bg-action px-5 py-2.5 text-[16px] font-semibold text-on-action shadow-sm"
+            >
+              <span aria-hidden className="inline-block size-0 border-y-[6px] border-l-[10px] border-y-transparent border-l-current" />
+              Present
+            </Link>
+          </div>
+        </div>
         <h1 className="display rise rise-2 mt-4 max-w-[20ch] text-[40px] text-ink sm:text-[56px] lg:text-[68px]">
           {c.title}
         </h1>
@@ -41,23 +62,6 @@ export default async function CasePage({ params }: PageProps<'/work/[id]'>) {
             </div>
           ))}
         </dl>
-        <div className="rise rise-4 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          {talksFor(c.id).map((t) => (
-            <Link
-              key={t.id}
-              href={`/reel/${t.id}/`}
-              className="press inline-flex items-center gap-2 rounded-full bg-action px-5 py-2.5 text-[16px] font-semibold text-on-action"
-            >
-              Present: {t.title} <span aria-hidden>→</span>
-            </Link>
-          ))}
-          <Link
-            href={`/reel/case-${c.id}/`}
-            className="inline-flex items-center gap-2 text-[16px] text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-accent"
-          >
-            {talksFor(c.id).length ? 'Or the whole case, slide by slide' : 'Present this case'} <span aria-hidden>→</span>
-          </Link>
-        </div>
       </header>
 
       {c.walkthrough ? (

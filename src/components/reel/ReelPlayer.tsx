@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { themes, type Mode } from '../../../content/themes'
 import type { Slide } from '../../../content/slides'
@@ -16,6 +17,7 @@ import { Fit, SlideView } from './SlideView'
  * there is one, otherwise the talk as saved. Arrows, Page Up and Down and
  * Space step through it, Home and End jump, F goes full screen, P opens the
  * presenter view in a second window, T changes the theme and M the mode.
+ * The X in the corner, or Escape, closes it.
  * The two windows stay in step over a BroadcastChannel, and the slide
  * number lives in the address, so a reload or a shared link lands on the
  * same slide.
@@ -41,6 +43,7 @@ export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props)
   const [themeId, mode, pref] = useHtml()
   const channel = useRef<BroadcastChannel | null>(null)
   const shell = useRef<HTMLDivElement>(null)
+  const router = useRouter()
   const last = slides.length - 1
   const at = Math.max(0, Math.min(index, last))
 
@@ -98,6 +101,7 @@ export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props)
       else if (key === 'End') show(last)
       else if ((key === 'f' || key === 'F') && !presenter) fullscreen()
       else if ((key === 'p' || key === 'P') && !presenter) openPresenter()
+      else if (key === 'Escape' && !presenter && !document.fullscreenElement) router.push(back)
       else if (key === 't' || key === 'T') nextTheme()
       else if (key === 'm' || key === 'M') flipMode()
       else return
@@ -123,6 +127,16 @@ export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props)
   return (
     <div ref={shell} className="fixed inset-0 z-40 isolate flex flex-col bg-paper">
       <Backdrop />
+      <Link
+        href={back}
+        aria-label="Close the talk"
+        title="Close (Esc)"
+        className="press absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-raised/80 text-ink-soft ring-1 ring-rule backdrop-blur transition hover:bg-raised hover:text-ink"
+      >
+        <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </Link>
       <Fit className="min-h-0 flex-1">
         <SlideView s={slides[at]} />
       </Fit>

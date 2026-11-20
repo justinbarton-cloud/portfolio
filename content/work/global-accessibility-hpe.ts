@@ -20,6 +20,35 @@ const work: Case = {
     h: 1403,
     alt: 'GreenLake with the Edit preferences panel open, showing language, date and time format, unit of measure, currency and temperature unit',
   },
+  walkthrough: {
+    device: 'browser',
+    intro: 'Click through how an acquired product picks up the platform’s language and formats.',
+    steps: [
+      {
+        screen: {
+          src: '/work/scaling-platform-ux/opsramp-after.png',
+          w: 2400,
+          h: 1390,
+          alt: 'OpsRamp topology maps inside the GreenLake shell, with the global header on top and service navigation on the left.',
+        },
+        url: 'greenlake.hpe.com/opsramp/infrastructure/topology-maps',
+        title: 'An acquired product, inside the shell',
+        caption: 'OpsRamp came to GreenLake through an acquisition. Inside the shared shell it gets the platform’s header, and with it the person’s own preferences.',
+        hotspot: { x: 93, y: 0.5, w: 6, h: 6, label: 'Open account preferences' },
+      },
+      {
+        screen: {
+          src: '/work/scaling-platform-ux/global-preferences.png',
+          w: 2400,
+          h: 1403,
+          alt: 'The Edit preferences panel open beside OpsRamp, listing language, date and time format, unit of measure, currency and temperature unit.',
+        },
+        url: 'greenlake.hpe.com/opsramp/infrastructure/topology-maps',
+        title: 'Global Preferences, set once',
+        caption: 'Language, date and time format, units, currency and temperature, set once by the person and honored by every product. No product builds its own.',
+      },
+    ],
+  },
   body: [
     { kind: 'h', text: 'The problem' },
     {
@@ -27,95 +56,138 @@ const work: Case = {
       text: 'HPE sells worldwide, and GreenLake, the cloud platform my team designed, was sold in dozens of countries by the time I left. That reach is the point of a cloud platform. It’s also the risk.',
     },
     {
-      kind: 'p',
-      text: 'A server sits in a data center and a few people touch it. A SaaS product lands in front of every user at every customer. So an accessibility gap in GreenLake wasn’t one bug in one box. It was a gap repeated across every account in every country.',
+      kind: 'list',
+      items: [
+        { lead: 'One gap reaches everyone', text: 'A server sits in a data center and a few people touch it. A SaaS product lands in front of every user at every customer, so one accessibility gap repeats across every account in every country.' },
+        { lead: 'Every acquisition brought its own UI', text: 'HPE grew by buying companies. Morpheus Data and Juniper Networks, two of the most recent, had real share in Europe, and each came with its own level of accessibility.' },
+        { lead: 'And its own exposure', text: 'When HPE bought a company, it bought that exposure too.' },
+      ],
     },
     {
-      kind: 'p',
-      text: 'And HPE grew by buying companies. Morpheus Data and Juniper Networks, two of the most recent, had real share in Europe. Each came with its own UI and its own level of accessibility. When HPE bought them, it bought their exposure too.',
+      kind: 'figure',
+      picture: {
+        src: '/work/scaling-platform-ux/opsramp-before.png',
+        w: 2560,
+        h: 1230,
+        alt: 'The original OpsRamp topology view, with its own header and a narrow icon rail, before it joined GreenLake.',
+        caption: 'OpsRamp before it joined GreenLake: its own brand, its own patterns, its own accessibility.',
+      },
     },
+
     { kind: 'h', text: 'Why Europe came first' },
     {
       kind: 'p',
-      text: 'GreenLake started in the US, and growing it outside the US was the plan. Europe was the biggest part of that plan. When the European Accessibility Act became law, my team raised what it could mean for us right away. Nobody had to ask.',
+      text: 'GreenLake started in the US, and growing it outside the US was the plan. Europe was the biggest part of it. When the European Accessibility Act became law, my team raised what it could mean for us right away. Nobody had to ask.',
+    },
+    {
+      kind: 'list',
+      ordered: true,
+      items: [
+        { lead: 'The Act covers consumer services', text: 'Enterprise software usually sits outside it. GreenLake didn’t, quite.' },
+        { lead: 'Anyone could sign up', text: 'Our customers were enterprises, but anyone could go to HPE’s website, create a personal account and start using it. That made GreenLake look a lot more like a mass market service than a contract-only product.' },
+        { lead: 'Contracts decided it', text: 'A government customer needed a full accessibility audit before it would sign. Compliance wasn’t a someday problem for us. It decided deals.' },
+      ],
+    },
+
+    { kind: 'h', text: 'Henkel wanted every service in one workspace, and its data in Germany' },
+    {
+      kind: 'p',
+      text: 'I spent a full day in May 2024 with Henkel, the company behind Loctite, Persil and Schwarzkopf, at its office in Stamford, Connecticut. Most of Henkel’s manufacturing runs across Europe. Product and engineering leads from across GreenLake came too. We heard three plain asks.',
+    },
+    {
+      kind: 'list',
+      items: [
+        { lead: 'One view of everything', text: 'Networking, private cloud and observability, together in one place.' },
+        { lead: 'One workspace', text: '“We don’t want multiple workspaces!”' },
+        { lead: 'Their data in Frankfurt', text: 'Under the strictest reading of GDPR. Most of our European customers asked for the same.' },
+      ],
     },
     {
       kind: 'p',
-      text: 'The Act covers products and services sold to consumers. Enterprise software usually sits outside it. GreenLake didn’t, quite. Our customers were enterprises, but anyone could go to HPE’s website, create a personal account and start using it. That made the platform look a lot more like a mass-market service than a contract-only enterprise product, and that’s what made it a real exposure.',
+      text: 'We answered the data question that day. We walked them through provisioning a service into the region of their choice, and that settled it. By the end they’d agreed to one workspace, with each service in the region its data needed.',
+    },
+    {
+      kind: 'stats',
+      items: [
+        { value: '1', label: 'Workspace, where they’d had two' },
+        { value: '5', label: 'Services in it, each in the region its data needed' },
+      ],
+    },
+    {
+      kind: 'list',
+      items: [
+        { lead: 'Aruba Central', text: 'Its existing regions' },
+        { lead: 'Compute Ops Management', text: 'EU Central' },
+        { lead: 'OpsRamp', text: 'Germany' },
+        { lead: 'Sustainability Insight Center', text: 'EU Central' },
+        { lead: 'GreenLake Flex', text: 'US West' },
+      ],
+    },
+
+    { kind: 'h', text: 'What the workshop changed in the design' },
+    {
+      kind: 'list',
+      items: [
+        { lead: 'Say why a region', text: 'Nothing told you why you’d pick one region over another.' },
+        { lead: 'Explain the wait', text: 'A new service sat empty for a day, with nothing saying it was still collecting data.' },
+        { lead: 'Tell people where to go', text: 'Their engineers lived in Aruba Central and their admins in OpsRamp. The question they kept coming back to was which tool to open, and when.' },
+      ],
     },
     {
       kind: 'p',
-      text: 'Contracts raised the stakes too. A government customer, for example, needed a full accessibility audit before it would sign. So compliance wasn’t a someday problem for us. It decided deals.',
-    },
-    { kind: 'h', text: 'One European customer wanted every service in one workspace, and its data in Germany' },
-    {
-      kind: 'p',
-      text: 'I spent a full day in May 2024 with a global manufacturer that runs hundreds of plants, most of them in Europe. Product and engineering leads from across GreenLake came too. The customer ran networking, private cloud and observability on our platform. They wanted all of it in one place.',
+      text: 'That last one was the North Star dashboard I’d shown our team the day before, and I argued it deserved a place on the roadmap. It looks small. To a customer running several of our products, it’s the product. I explained the work differently after that day: language and accessibility were the floor, and going international also meant knowing where a customer’s data lives.',
     },
     {
-      kind: 'p',
-      text: 'We heard three plain asks. One view of everything. One workspace: “We don’t want multiple workspaces!” And all of their data kept in Frankfurt, under the strictest reading of GDPR. That last one is what most of our European customers asked for.',
+      kind: 'figure',
+      picture: {
+        src: '/work/services-centric-ux-architecture/675c59557e121927424df91c_n-star-glp-dashboard.jpeg',
+        w: 1920,
+        h: 1080,
+        alt: 'The GreenLake North Star home for a Greater Europe IT Ops workspace: pinned services for Morpheus, OpsRamp and Aruba Central, a private cloud summary, VM charts from OpsRamp and quick actions that say which product each one opens.',
+        caption: 'The North Star home: one workspace, every product’s signal on one page, and each action labeled with the product it opens.',
+      },
     },
-    {
-      kind: 'p',
-      text: 'We could answer the data question that day. We walked them through provisioning a service into the region of their choice, and that settled it. By the end they’d agreed to move everything into a single workspace, with each service in the region its data needed.',
-    },
-    {
-      kind: 'p',
-      text: 'I saw two gaps in that walkthrough. Nothing told you why you’d pick one region over another. And a new service sat empty for a day, with nothing saying it was still collecting data.',
-    },
-    {
-      kind: 'p',
-      text: 'We already had work underway on most of the rest: one shell that every product plugs into, OpsRamp included, and one place to set your preferences. The question they kept coming back to was which tool to open, and when. Their engineers lived in Aruba Central and their admins in OpsRamp. That was the North Star dashboard I’d shown our team the day before, and I argued it deserved a place on the roadmap. It looks small. To a customer running several of our products, it’s the product.',
-    },
-    {
-      kind: 'p',
-      text: 'I explained the work differently after that day. Language and accessibility were the floor. Going international also meant knowing where a customer’s data lives, and organizing the platform around how they actually run their business.',
-    },
+
     { kind: 'h', text: 'We fixed it once, in the design system' },
     {
       kind: 'p',
       text: 'We couldn’t rewrite every acquired product. We could make the components they were adopting compliant. So that’s where we put the work, because it was the part a design org controls.',
     },
     {
-      kind: 'list',
+      kind: 'stats',
       items: [
-        {
-          lead: 'Every component to WCAG 2.1 AA',
-          text: 'Contrast, keyboard navigation and screen reader support, audited component by component. A product that adopts the component inherits the fix. HPE’s published commitment today names Section 508, WCAG 2.2 and EN 301 549, the European standard, and it documents each product’s conformance in a VPAT, with an EN 301 549 report on request.',
-        },
-        {
-          lead: 'Languages and scripts at the component level',
-          text: 'Text expansion and different script orientations were some of the hardest problems we had. A dedicated part of the design system team solved them inside the components, so every product that consumed the system got them for free.',
-        },
-        {
-          lead: 'Global Preferences',
-          text: 'One place for each person to set language, date and time format, unit of measure, currency and temperature. It shipped, and it kept growing to cover more product families.',
-        },
+        { value: '2.1 AA', label: 'The WCAG level every component was audited to' },
+        { value: '10', label: 'Languages the platform had to handle' },
+        { value: '1', label: 'Place for each person to set their language and formats' },
       ],
     },
     {
-      kind: 'p',
-      text: 'GreenLake supported ten languages: English, French, German, Italian, Japanese, Korean, Portuguese, Simplified Chinese, Spanish and Traditional Chinese. The platform had to handle all ten. A product could support fewer, depending on how mature it was in each market.',
+      kind: 'list',
+      items: [
+        { lead: 'Accessible components', text: 'Contrast, keyboard navigation and screen reader support, audited component by component. A product that adopts the component inherits the fix. HPE’s published commitment today names Section 508, WCAG 2.2 and EN 301 549, the European standard.' },
+        { lead: 'Languages and scripts', text: 'Text expansion and different script orientations were some of the hardest problems we had. A dedicated part of the design system team solved them inside the components.' },
+        { lead: 'Global Preferences', text: 'Language, date and time format, unit of measure, currency and temperature, in one place. It shipped, and it kept growing to cover more product families.' },
+        { lead: 'Ten languages', text: 'English, French, German, Italian, Japanese, Korean, Portuguese, Simplified Chinese, Spanish and Traditional Chinese. A product could support fewer, depending on how mature it was in each market.' },
+      ],
     },
     {
       kind: 'figure',
       picture: {
-        src: '/work/global-accessibility-hpe/global-preferences.png',
-        w: 2400,
-        h: 1403,
-        alt: 'GreenLake with the Edit preferences panel open, showing language, date and time format, unit of measure, currency and temperature unit',
-        caption: 'Global Preferences, inside an acquired product. The platform owns the locale, so each product doesn’t have to.',
+        src: '/work/global-accessibility-hpe/a11y-principles.png',
+        w: 1123,
+        h: 546,
+        alt: 'The four accessibility principles from the HPE Design System: perceivable, operable, understandable and robust',
+        caption: 'The design system’s four accessibility principles, the same four WCAG is built on.',
       },
     },
+
     { kind: 'h', text: 'The people who carried it' },
     {
-      kind: 'p',
-      text: 'Two dedicated accessibility consultants sat on the design team. Audits came first, because contracts depended on them. Their ongoing job was sitting with product designers to get accessibility right at design time, before anything reached an auditor.',
-    },
-    {
-      kind: 'p',
-      text: 'Lauren, a senior UX researcher, and Marina, a senior product designer on the team I started in Galway, led the work. Marina is one of the strongest accessibility advocates I know. The two of them spoke about it at CSUN, the assistive technology conference.',
+      kind: 'list',
+      items: [
+        { lead: 'Two accessibility consultants', text: 'They sat on the design team. Audits came first, because contracts depended on them. Their ongoing job was sitting with product designers to get accessibility right at design time, before anything reached an auditor.' },
+        { lead: 'Lauren and Marina', text: 'Lauren, a senior UX researcher, and Marina, a senior product designer on the team I started in Galway, led the work. Marina is one of the strongest accessibility advocates I know. The two of them spoke about it at CSUN, the assistive technology conference.' },
+      ],
     },
     {
       kind: 'figure',
@@ -127,46 +199,46 @@ const work: Case = {
         caption: 'Checklists built into the Figma templates, so a designer checks the work while making it. Each item links to its WCAG criterion.',
       },
     },
+
     { kind: 'h', text: 'How it reached each country' },
     {
-      kind: 'p',
-      text: 'HPE had support hubs and offices around the world. A mature translation team worked with in-country consultancies to get the language right. Support staff, salespeople and consultants tested what we shipped and told us fast when it didn’t land.',
+      kind: 'list',
+      items: [
+        { lead: 'Translation', text: 'A mature translation team worked with in-country consultancies to get the language right.' },
+        { lead: 'Testing in market', text: 'Support staff, salespeople and consultants tested what we shipped from HPE’s hubs and offices around the world, and told us fast when it didn’t land.' },
+        { lead: 'Adoption over new design', text: 'When a region needed a language or a capability quickly, the fix was usually helping that product team adopt the design system and Global Preferences. The system did the work once. Each team’s job was to take it.' },
+      ],
     },
     {
-      kind: 'p',
-      text: 'When a customer in one region needed a language or a capability quickly, the fix usually wasn’t new design. It was helping that product team adopt the design system and Global Preferences. The system did the work once. Each team’s job was to take it.',
+      kind: 'figure',
+      picture: {
+        src: '/work/driving-inclusivity-and-scaling-globally/think-global.jpg',
+        w: 1600,
+        h: 1067,
+        alt: 'A stylized world map in points of blue light.',
+      },
     },
+
     { kind: 'h', text: 'What changed' },
     {
       kind: 'p',
-      text: 'I don’t have a number for this one. The outcome is that becoming compliant stopped being a project. For an acquired product it became one workflow: adopt the components. Nothing else scales across dozens of countries and a steady stream of acquisitions.',
+      text: 'I don’t have a number for this one. Becoming compliant stopped being a project. For an acquired product it became one workflow: adopt the components.',
     },
     {
-      kind: 'p',
-      text: 'When I left HPE in January 2026, we were in the middle of an extensive design system audit. It showed, product by product, where each one had drifted from the system. Those gaps doubled as a map of accessibility risk, for the European Accessibility Act and in general.',
+      kind: 'stats',
+      items: [
+        { value: '6', label: 'Things the design system audit graded, accessibility readiness among them' },
+        { value: '20%', label: 'OpsRamp’s grade on its first audit' },
+      ],
     },
     {
-      kind: 'p',
-      text: 'OpsRamp shows how it worked. Its first audit graded six things, accessibility readiness among them, and came back at 20%. The plan put token and component adoption and full accessibility compliance in the same phase, so fixing one meant fixing the other. That phase was just starting when I left.',
-    },
-    {
-      kind: 'figure',
-      picture: {
-        src: '/work/global-accessibility-hpe/opsramp-audit.png',
-        w: 1330,
-        h: 1220,
-        alt: 'An alignment scorecard for OpsRamp. Brand alignment, global header usage, token usage and component usage score 0.0, accessibility readiness 0.66 and engagement level 1.0, for an overall grade of 20%, an F.',
-        caption: 'OpsRamp’s first design system audit. Accessibility readiness sits beside brand, tokens and components, so it’s graded as part of the same system.',
-      },
-    },
-    {
-      kind: 'figure',
-      picture: {
-        src: '/work/global-accessibility-hpe/a11y-principles.png',
-        w: 1123,
-        h: 546,
-        alt: 'The four accessibility principles from the HPE Design System: perceivable, operable, understandable and robust',
-      },
+      kind: 'list',
+      ordered: true,
+      items: [
+        { lead: 'The audit mapped the risk', text: 'When I left HPE in January 2026, we were in the middle of an extensive design system audit. It showed, product by product, where each one had drifted, and those gaps doubled as a map of accessibility risk.' },
+        { lead: 'One fix, two results', text: 'OpsRamp’s plan put token and component adoption in the same phase as full accessibility compliance, so fixing one meant fixing the other.' },
+        { lead: 'Where it stood', text: 'That phase was just starting when I left.' },
+      ],
     },
   ],
   team: [

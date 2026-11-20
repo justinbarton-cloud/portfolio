@@ -43,8 +43,12 @@ const work: Case = {
       "text": "Approach"
     },
     {
+      "kind": "h",
+      "text": "1. Scaling Through Design Pods"
+    },
+    {
       "kind": "p",
-      "text": "1. Scaling Through Design Pods Design Pods were at the core of the solution. These small, time-zone-aligned groups addressed time zone challenges while maintaining the creative energy of synchronous collaboration."
+      "text": "Design Pods were at the core of the solution. These small, time-zone-aligned groups addressed time zone challenges while maintaining the creative energy of synchronous collaboration."
     },
     {
       "kind": "list",
@@ -78,8 +82,12 @@ const work: Case = {
       }
     },
     {
+      "kind": "h",
+      "text": "2. Async-First Collaboration"
+    },
+    {
       "kind": "p",
-      "text": "2. Async-First Collaboration To complement the pods, I shifted adaptable design ceremonies to async formats to maximize participation across time zones."
+      "text": "To complement the pods, I shifted adaptable design ceremonies to async formats to maximize participation across time zones."
     },
     {
       "kind": "list",
@@ -99,8 +107,12 @@ const work: Case = {
       "text": "By leveraging async tools and workflows, the team maintained momentum while improving accessibility and inclusivity in decision-making."
     },
     {
+      "kind": "h",
+      "text": "3. Measuring and Iterating on Success"
+    },
+    {
       "kind": "p",
-      "text": "3. Measuring and Iterating on Success Throughout the scaling process, I collected feedback through surveys and team health assessments to gauge the impact of these changes."
+      "text": "Throughout the scaling process, I collected feedback through surveys and team health assessments to gauge the impact of these changes."
     },
     {
       "kind": "list",

@@ -66,7 +66,8 @@ presses and the theme switch. The fonts are OFL and listed in
   public or cleared, or sealed into the vault.
 - The Pages build keeps only `share: 'public'` cases and fails if anything
   points inside Toast (`scripts/check-public.mjs`).
-- Name customers by first name and a description of the business only.
+- Toast customers go by first name and a description of the business only.
+  HPE customers may be named (Justin, 2026-11-20).
 
 ## The vault
 
@@ -106,6 +107,28 @@ Arrange (`/reel/<id>/arrange/`) reorders, hides (H) and removes slides and
 adds any slide from the library. Changes save in the browser and the talk
 plays them as "your arrangement" until Reset; Copy as code gives the talk
 file, which makes an arrangement the saved talk for everyone.
+
+## Case pages
+
+Nothing on a case page is only text. `src/components/CaseBody.tsx` picks a
+layout from what each section holds: a run of one-paragraph sections sits
+side by side as cards, a section with one picture puts its words beside it
+(alternating sides), and pictures, films and live prototypes run wider than
+the text. Write the body to suit it:
+
+- Prefer a list to a paragraph of three things. Give every item a lead and
+  the list renders as cards; set `ordered` and it renders as big numbered
+  steps.
+- Put headline numbers in a `stats` block, never inside a sentence.
+- A heading that starts "1. " shows its number as a step. A heading with
+  nothing under it ("Approach") becomes a divider for the steps after it.
+- A film is a `video` block (mp4 plus a poster). A prototype that runs on its
+  own is an `embed`, never a screenshot of it.
+- Pick a different kind of picture for each section: the real screen, the
+  workshop board, the before and after, the people.
+
+The talk follows the same blocks, so a list becomes a slide's points and a
+`stats` block its big numbers.
 
 ## Live prototypes
 

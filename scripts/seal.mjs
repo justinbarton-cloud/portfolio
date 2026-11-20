@@ -101,12 +101,19 @@ const sealEmbed = async (c, b) => {
   return { ...b, src: `vault:${await seal(new TextEncoder().encode(html))}:text/html`, poster: await sealPic(c, b.poster) }
 }
 
+const sealFilm = async (c, b) => {
+  const path = join(drafts, b.src)
+  if (!existsSync(path)) die(`cases/${c.id}.ts: the film ${b.src} isn't in the drafts repo.`)
+  if (extname(path).toLowerCase() !== '.mp4') die(`cases/${c.id}.ts: ${b.src} isn't an mp4, the one film type the vault plays.`)
+  return { ...b, src: `vault:${await seal(readFileSync(path))}:video/mp4`, poster: await sealPic(c, b.poster) }
+}
+
 const manifest = { sealed: new Date().toISOString().slice(0, 10), cases: [] }
 for (const c of cases) {
   const sealed = { ...c, cover: await sealPic(c, c.cover) }
   if (c.body)
     sealed.body = await Promise.all(
-      c.body.map(async (b) => (b.kind === 'figure' ? { ...b, picture: await sealPic(c, b.picture) } : b.kind === 'embed' ? await sealEmbed(c, b) : b)),
+      c.body.map(async (b) => (b.kind === 'figure' ? { ...b, picture: await sealPic(c, b.picture) } : b.kind === 'embed' ? await sealEmbed(c, b) : b.kind === 'video' ? await sealFilm(c, b) : b)),
     )
   if (c.walkthrough)
     sealed.walkthrough = {

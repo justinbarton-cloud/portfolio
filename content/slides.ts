@@ -12,7 +12,7 @@
  */
 import type { Case, Impact, Picture, Reel, ReelSlide, Walkthrough } from './types'
 
-export type SlideKind = 'cover' | 'section' | 'figure' | 'list' | 'quote' | 'stage' | 'embed' | 'team' | 'impact' | 'title' | 'context'
+export type SlideKind = 'cover' | 'section' | 'figure' | 'list' | 'quote' | 'stage' | 'embed' | 'video' | 'team' | 'impact' | 'title' | 'context'
 
 export type Slide = {
   key: string
@@ -30,10 +30,18 @@ export type Slide = {
   walkthrough?: Walkthrough
   /** A working prototype, live on stage. */
   embed?: { src: string; w: number; h: number; title: string }
+  /** A short film, playing on stage. */
+  video?: { src: string; w: number; h: number; title: string }
   quote?: { text: string; attribution: string }
   team?: NonNullable<Case['team']>
   impact?: Impact[]
+  /** Big numbers, from a stats block. */
+  stats?: { value: string; label: string }[]
   notes: string
+  /** The section's points came from its list, so paragraphs don't add more. */
+  fromList?: boolean
+  /** Its list was numbered. */
+  numbered?: boolean
   /** A slide written in a reel file rather than drawn from a case, kept so the sorter can write it back. */
   custom?: ReelSlide
 }
@@ -97,7 +105,17 @@ export function slidesOf(c: Case): Slide[] {
     } else if (b.kind === 'p') {
       const target = section ?? cover
       target.notes = target === cover && target.notes === c.summary ? b.text : `${target.notes}${target.notes ? '\n\n' : ''}${b.text}`
-      if (section && !section.lede) section.lede = firstSentence(b.text)
+      if (section) {
+        // Each paragraph gives the slide one point: its first sentence. A list, if the section has one, wins.
+        if (!section.lede) section.lede = firstSentence(b.text)
+        else if (!section.fromList && (section.points?.length ?? 0) < 4) section.points = [...(section.points ?? []), { text: firstSentence(b.text) }]
+      }
+    } else if (b.kind === 'stats') {
+      if (section) section.stats = b.items
+      else cover.stats = b.items
+    } else if (b.kind === 'figure' && section && !section.picture) {
+      // A section's first picture sits on its own slide, beside its points.
+      section.picture = b.picture
     } else if (b.kind === 'figure') {
       add({
         key: `${c.id}/figure:${fileOf(b.picture.src)}`,
@@ -117,16 +135,26 @@ export function slidesOf(c: Case): Slide[] {
         lede: b.caption,
         notes: `Live demo. ${b.caption ?? b.title}`,
       })
-    } else if (b.kind === 'list') {
+    } else if (b.kind === 'video') {
       add({
-        key: `${c.id}/list:${at}`,
-        kind: 'list',
-        label: `${section?.headline ?? c.title}, the list`,
-        eyebrow: c.company,
-        headline: section?.headline ?? c.title,
-        points: b.items,
-        notes: b.items.map((i) => `${i.lead ? `${i.lead}. ` : ''}${i.text}`).join('\n'),
+        key: `${c.id}/video:${slug(b.title)}`,
+        kind: 'video',
+        label: `Film: ${b.title}`,
+        video: { src: b.src, w: b.w, h: b.h, title: b.title },
+        picture: b.poster,
+        lede: b.caption,
+        notes: `Play the film. ${b.caption ?? b.title}`,
       })
+    } else if (b.kind === 'list') {
+      const points = b.items.map((i) => ({ lead: i.lead, text: i.text }))
+      const notes = b.items.map((i) => `${i.lead ? `${i.lead}. ` : ''}${i.text}`).join('\n')
+      if (section) {
+        section.points = points
+        section.fromList = true
+        section.numbered = !!b.ordered
+        section.notes = `${section.notes}${section.notes ? '\n\n' : ''}${notes}`
+      } else
+        add({ key: `${c.id}/list:${at}`, kind: 'list', label: `${c.title}, the list`, eyebrow: c.company, headline: c.title, points, notes })
     } else if (b.kind === 'quote') {
       add({
         key: `${c.id}/quote:${at}`,

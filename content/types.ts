@@ -85,6 +85,10 @@ export type Block =
    * stays as private as the draft.
    */
   | { kind: 'embed'; src: string; w: number; h: number; title: string; caption?: string; poster?: Picture }
+  /** A few real numbers, set large so they read at a glance. Never an estimate: each one comes from the case's own sources. */
+  | { kind: 'stats'; items: { value: string; label: string }[] }
+  /** A short film: plays in the page with its controls, muted until you ask, with a still for the first frame and for thumbnails. */
+  | { kind: 'video'; src: string; w: number; h: number; title: string; caption?: string; poster: Picture }
 
 export type Case = {
   id: string
