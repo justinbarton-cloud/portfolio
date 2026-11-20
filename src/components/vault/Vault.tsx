@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import type { Case, Picture } from '../../../content/types'
+import { passLink, type Teaser } from '../../../content/vault'
 import { CaseBody } from '../CaseBody'
 import { Pic } from '../Pic'
 import { Stage } from '../Stage'
 import { deriveKey, forget, open as _open, openJson, openPicture, recall, remember, vaultMeta } from './crypto'
+import { LockedRow, Padlock } from './Locked'
 
 void _open
 
@@ -18,8 +20,12 @@ type Manifest = { sealed: string; cases: Entry[] }
  * browser, the key opens the list, and each case and picture is decrypted
  * only when it's shown. Cases are addressed by #id so the static site needs
  * no route per case.
+ *
+ * Locked, the page shows what's inside (the teasers Justin wrote to be
+ * public), one password box, and how to ask for it. A link with #pass=
+ * opens it with nothing to type, and #<id>&pass= lands on that case.
  */
-export function Vault() {
+export function Vault({ teasers, ask, preview }: { teasers: Teaser[]; ask: string; preview?: string }) {
   const [state, setState] = useState<'loading' | 'none' | 'locked' | 'open'>('loading')
   const [key, setKey] = useState<CryptoKey | null>(null)
   const [manifest, setManifest] = useState<Manifest | null>(null)
@@ -29,7 +35,7 @@ export function Vault() {
   const [hash, setHash] = useState('')
 
   useEffect(() => {
-    const h = () => setHash(decodeURIComponent(location.hash.slice(1)))
+    const h = () => setHash(caseOf(location.hash))
     h()
     addEventListener('hashchange', h)
     return () => removeEventListener('hashchange', h)
@@ -52,6 +58,14 @@ export function Vault() {
     ;(async () => {
       const meta = await vaultMeta().catch(() => null)
       if (!meta) return setState('none')
+      // A link that carries the password: open with it, then wipe it from the address bar.
+      const given = passOf(location.hash)
+      if (given !== null) {
+        history.replaceState(null, '', location.pathname + (caseOf(location.hash) ? `#${caseOf(location.hash)}` : ''))
+        const k = await deriveKey(given, meta)
+        if (await unlock(k)) return remember(k)
+        setWrong(true)
+      }
       const k = await recall()
       if (k && (await unlock(k))) return
       forget()
@@ -88,39 +102,82 @@ export function Vault() {
         <p className="mt-8 text-[19px] text-ink-soft">Nothing&rsquo;s here yet.</p>
       </Shell>
     )
-  if (state === 'locked')
+  if (state === 'locked') {
+    const target = teasers.find((t) => t.id === hash)
     return (
       <Shell>
-        <form onSubmit={submit} className="mt-10 flex max-w-[30rem] flex-col gap-3 sm:flex-row">
-          <label className="sr-only" htmlFor="vault-pw">
-            Password
-          </label>
-          <input
-            id="vault-pw"
-            type="password"
-            autoComplete="current-password"
-            value={pw}
-            onChange={(e) => setPw(e.target.value)}
-            placeholder="Password"
-            aria-invalid={wrong}
-            aria-describedby={wrong ? 'vault-wrong' : undefined}
-            className="min-w-0 flex-1 rounded-[min(var(--radius),999px)] bg-raised px-5 py-3 text-[17px] text-ink ring-1 ring-rule outline-none placeholder:text-ink-faint focus:ring-2 focus:ring-accent"
-          />
-          <button
-            type="submit"
-            disabled={!pw || busy}
-            className="press rounded-[min(var(--radius),999px)] bg-action px-6 py-3 text-[16px] font-semibold text-on-action disabled:opacity-50"
-          >
-            {busy ? 'Opening' : 'Open'}
-          </button>
-        </form>
-        {wrong ? (
-          <p id="vault-wrong" role="alert" className="mt-3 text-[16px] text-accent">
-            That password doesn&rsquo;t open it.
-          </p>
-        ) : null}
+        <div className="mt-12 grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+          <form onSubmit={submit} className="rounded-[var(--radius)] bg-raised p-7 ring-1 ring-rule lg:sticky lg:top-24">
+            <span className="grid size-12 place-items-center rounded-full bg-paper text-accent ring-1 ring-rule">
+              <Padlock className="size-6" />
+            </span>
+            <h2 className="display mt-5 text-[24px] text-ink">{target ? `Unlock \u201c${target.title}\u201d` : 'Have the password?'}</h2>
+            <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">
+              {target ? 'One password opens every private case.' : 'One password opens every case here. If I sent you a link, it opens on its own.'}
+            </p>
+            <label className="sr-only" htmlFor="vault-pw">
+              Password
+            </label>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <input
+                id="vault-pw"
+                type="password"
+                autoComplete="current-password"
+                autoFocus={!!target}
+                value={pw}
+                onChange={(e) => setPw(e.target.value)}
+                placeholder="Password"
+                aria-invalid={wrong}
+                aria-describedby={wrong ? 'vault-wrong' : undefined}
+                className="min-w-0 flex-1 rounded-[min(var(--radius),999px)] bg-paper px-5 py-3 text-[17px] text-ink ring-1 ring-rule outline-none placeholder:text-ink-faint focus:ring-2 focus:ring-accent"
+              />
+              <button
+                type="submit"
+                disabled={!pw || busy}
+                className="press rounded-[min(var(--radius),999px)] bg-action px-6 py-3 text-[16px] font-semibold text-on-action disabled:opacity-50"
+              >
+                {busy ? 'Opening' : 'Open'}
+              </button>
+            </div>
+            {wrong ? (
+              <p id="vault-wrong" role="alert" className="mt-3 text-[16px] text-accent">
+                That password doesn&rsquo;t open it. Passwords change now and then, so ask me for the current one.
+              </p>
+            ) : null}
+            <div className="mt-6 border-t border-rule pt-5">
+              <p className="text-[16px] text-ink">Don&rsquo;t have it?</p>
+              <a href={ask} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-[16px] text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink">
+                Ask me on LinkedIn and I&rsquo;ll send it <span aria-hidden>↗</span>
+              </a>
+            </div>
+            {preview ? (
+              <div className="mt-6 rounded-[calc(var(--radius)*0.6)] bg-paper p-4 text-[14px] leading-relaxed text-ink-soft border border-dashed border-rule">
+                <p className="font-semibold text-ink">Preview only</p>
+                <p className="mt-1">
+                  This vault holds your drafts, sealed with the password <code className="text-ink">{preview}</code>. The real one only opens with yours.
+                </p>
+                <a href={passLink(preview, target?.id)} onClick={() => setTimeout(() => location.reload(), 0)} className="mt-2 inline-block underline hover:text-ink">
+                  Try the link a visitor gets
+                </a>
+              </div>
+            ) : null}
+          </form>
+          <div>
+            <h2 className="kicker">{teasers.length ? `What\u2019s inside` : 'Inside'}</h2>
+            {teasers.length ? (
+              <div className="mt-4 border-b border-rule">
+                {teasers.map((t) => (
+                  <LockedRow key={t.id} t={t} href={`#${t.id}`} current={t.id === hash} compact />
+                ))}
+              </div>
+            ) : (
+              <p className="mt-4 text-[18px] text-ink-soft">Toast cases I can walk you through once you&rsquo;re in.</p>
+            )}
+          </div>
+        </div>
       </Shell>
     )
+  }
 
   const entry = manifest!.cases.find((c) => c.id === hash)
   if (entry && key) return <SealedCase k={key} entry={entry} onLock={lock} />
@@ -152,7 +209,7 @@ function Shell({ children, open, onLock }: { children?: React.ReactNode; open?: 
       </div>
       <h1 className="display mt-4 max-w-[18ch] text-[44px] text-ink sm:text-[64px]">Work I can only show you directly.</h1>
       <p className="mt-6 max-w-[38em] text-[20px] leading-relaxed text-ink-soft">
-        Toast work that isn&rsquo;t public yet. If I sent you here, I sent you the password too.
+        Some of my Toast work isn&rsquo;t public yet, so it sits behind a password. It&rsquo;s the same password for everyone, and I&rsquo;m happy to send it.
       </p>
       {children}
     </main>
@@ -288,4 +345,16 @@ function SealedCase({ k, entry, onLock }: { k: CryptoKey; entry: Entry; onLock: 
       )}
     </main>
   )
+}
+
+/** The case a #hash points at, without any password riding along. */
+const caseOf = (h: string) =>
+  decodeURIComponent(h.replace(/^#/, ''))
+    .split('&')
+    .find((p) => p && !p.startsWith('pass=')) ?? ''
+
+/** The password a #pass= link carries, or null when there isn't one. */
+const passOf = (h: string) => {
+  const p = h.replace(/^#/, '').split('&').find((x) => x.startsWith('pass='))
+  return p ? decodeURIComponent(p.slice(5)) : null
 }

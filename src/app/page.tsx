@@ -1,10 +1,13 @@
 import Link from 'next/link'
 import { about } from '../../content/about'
-import { allCases, deepCases } from '../../content/site'
+import { pageHref } from '../../content/base'
+import { deepCases, listedCases } from '../../content/site'
+import { teasers } from '../../content/teasers'
 import { CaseCard } from '../components/Cards'
 import { Pic } from '../components/Pic'
 import { Stage } from '../components/Stage'
 import { ThemeStrip } from '../components/ThemeStrip'
+import { Padlock } from '../components/vault/Locked'
 import { customizeThemes } from '../components/customizeData'
 
 /*
@@ -15,8 +18,10 @@ import { customizeThemes } from '../components/customizeData'
  * stand in.
  */
 export default function Home() {
-  const played0 = allCases.find((c) => c.walkthrough)
-  const pool = (deepCases.length ? deepCases : allCases).filter((c) => c !== played0)
+  const played0 = listedCases.find((c) => c.walkthrough)
+  const pool = (deepCases.length ? deepCases : listedCases).filter((c) => c !== played0)
+  const locked = teasers()
+  const vault = pageHref('/private/')
   const lead = pool.slice(0, 3)
   const quotes = about.testimonials.slice(0, 2)
   const played = played0
@@ -65,7 +70,7 @@ export default function Home() {
         <div className="flex items-baseline justify-between gap-6">
           <h2 className="display text-[32px] text-ink sm:text-[40px]">Selected work</h2>
           <Link href="/work/" className="text-[16px] whitespace-nowrap text-ink-soft underline hover:text-ink">
-            All {allCases.length} cases
+            All {listedCases.length + locked.length} cases
           </Link>
         </div>
         <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-3">
@@ -73,6 +78,36 @@ export default function Home() {
             <CaseCard key={c.id} c={c} priority={i === 0} />
           ))}
         </div>
+        {locked.length ? (
+          <div className="mt-16 grid gap-8 rounded-[var(--radius)] bg-raised p-7 ring-1 ring-rule sm:p-9 lg:grid-cols-12 lg:items-center">
+            <div className="flex gap-5 lg:col-span-5">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-paper text-accent ring-1 ring-rule">
+                <Padlock className="size-6" />
+              </span>
+              <div>
+                <h3 className="display text-[24px] text-ink sm:text-[28px]">My newest work is behind a password.</h3>
+                <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">
+                  It&rsquo;s Toast work that isn&rsquo;t public yet. If I sent you a link, it opens on its own. If not, ask me and I&rsquo;ll send the password.
+                </p>
+              </div>
+            </div>
+            <ul className="lg:col-span-5">
+              {locked.map((t) => (
+                <li key={t.id} className="border-t border-rule first:border-t-0 lg:first:border-t">
+                  <a href={`${vault}#${t.id}`} className="group flex items-center gap-3 py-3 text-[17px] text-ink">
+                    <Padlock className="size-4 shrink-0 text-accent" />
+                    <span className="underline decoration-rule underline-offset-4 group-hover:decoration-accent">{t.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="lg:col-span-2 lg:justify-self-end">
+              <a href={vault} className="press inline-flex items-center gap-2 rounded-[min(var(--radius),999px)] bg-action px-5 py-3 text-[16px] font-semibold whitespace-nowrap text-on-action">
+                Open it <span aria-hidden>→</span>
+              </a>
+            </div>
+          </div>
+        ) : null}
       </section>
 
       <section className="mx-auto mt-32 max-w-[1240px] px-6 sm:px-10">

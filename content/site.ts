@@ -18,10 +18,17 @@ export const allCases: Case[] = work
 
 export const caseById: Record<string, Case> = Object.fromEntries(allCases.map((c) => [c.id, c]))
 
-/** The few cases told in full, which lead the home page. */
-export const deepCases = allCases.filter((c) => c.deep)
+/**
+ * The cases the open lists show. A protected case is only ever reached
+ * through the vault, where the open site shows its teaser instead, so a
+ * preview with drafts reads the way a visitor will see it.
+ */
+export const listedCases = allCases.filter((c) => c.share !== 'protected')
 
-export const casesIn = (chapter: ChapterId) => allCases.filter((c) => c.chapter === chapter)
+/** The few cases told in full, which lead the home page. */
+export const deepCases = listedCases.filter((c) => c.deep)
+
+export const casesIn = (chapter: ChapterId) => listedCases.filter((c) => c.chapter === chapter)
 
 export const chapterOf = (id: ChapterId) => chapters.find((c) => c.id === id)!
 
@@ -38,8 +45,8 @@ export const tagLabels: Record<Case['tags'][number], string> = {
 
 /** The next case in reading order, for the foot of a case page. */
 export const nextCase = (id: string) => {
-  const i = allCases.findIndex((c) => c.id === id)
-  return allCases[(i + 1) % allCases.length]
+  const i = listedCases.findIndex((c) => c.id === id)
+  return listedCases[(i + 1) % listedCases.length]
 }
 
 // ---------------------------------------------------------------- reels

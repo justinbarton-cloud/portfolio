@@ -13,7 +13,7 @@
     "check": "node scripts/registry.mjs && next build && tsc --noEmit && node scripts/check-dashes.mjs",
     "build:public": "node scripts/registry.mjs && PAGES_BASE_PATH=/portfolio next build && node scripts/check-public.mjs",
     "seal": "node scripts/seal.mjs",
-    "preview": "node scripts/preview-drafts.mjs && node scripts/registry.mjs && next dev",
+    "preview": "node scripts/preview-drafts.mjs && node scripts/registry.mjs && NEXT_PUBLIC_VAULT_DIR=vault-preview next dev",
     "preview:clean": "node scripts/preview-drafts.mjs --clean && node scripts/registry.mjs"
   },
   "dependencies": {

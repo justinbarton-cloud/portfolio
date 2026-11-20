@@ -29,7 +29,7 @@ const walk = (dir) => {
 }
 walk('out')
 // Draft pictures copied in by npm run preview must never ship.
-for (const d of ['out/media', 'out/drafts']) if (existsSync(d)) hits.push(`${d}: draft preview files. Run npm run preview:clean, then rebuild.`)
+for (const d of ['out/media', 'out/drafts', 'out/vault-preview']) if (existsSync(d)) hits.push(`${d}: draft preview files. Run npm run preview:clean, then rebuild.`)
 if (hits.length) {
   console.error(`The public build would leak ${hits.length} internal reference(s):\n` + hits.join('\n'))
   process.exit(1)

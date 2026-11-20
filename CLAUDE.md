@@ -71,15 +71,38 @@ presses and the theme switch. The fonts are OFL and listed in
 
 ## The vault
 
-Private work (`/private/`) holds Toast cases behind Justin's password. The
-cases live in the private drafts repo (`~/Repos/portfolio-drafts`, on Toast's
-GitHub Enterprise), marked `share: 'protected'` once Justin clears them.
+Private work (`/private/`) holds Toast cases behind one password, the same
+for everyone, so Justin can put it on a résumé or in any message without
+setting anything up per person. The cases live in the private drafts repo
+(`~/Repos/portfolio-drafts`, on Toast's GitHub Enterprise), marked
+`share: 'protected'` once Justin clears them.
+
+The open site says plainly that the work exists: Private in the nav (a lock
+on phones), a band on the home page, and locked cards in Work's Toast
+chapter. A locked card shows only the case's `teaser`, a title and one line
+Justin writes to be public; a protected case without one stays hidden. Every
+lock leads to `/private/#<id>`, which asks for the password with that case
+named, and offers to ask him on LinkedIn.
+
 `npm run seal` asks for the password twice, encrypts each protected case and
-picture, and replaces `public/vault/` with ciphertext; commit and push to
-publish. Re-run it after any change to a protected case, with the same
-password. It refuses a password under 12 characters, any dash, and any name
-in the drafts repo's `deny.txt`. Only Justin runs it: never seal with a
-password he didn't type.
+picture into `public/vault/`, writes the teasers to `teasers.json` (the only
+plain text), and prints the link that opens it: `/private/#pass=<password>`.
+The password rides after the #, so it never reaches the server, and the vault
+wipes it from the address bar once it's open. `#<id>&pass=` lands on a case.
+A browser that opened it once stays open (the key is kept on the device, and
+the salt carries over between seals). A new password locks everyone out,
+which is how access is taken back.
+
+Re-run seal after any change to a protected case, with the same password,
+then commit and push. It refuses a password under 12 characters, any dash,
+the preview password, and any name in the drafts repo's `deny.txt`. Only
+Justin runs it: never seal the real vault with a password he didn't type.
+
+`npm run preview` seals the same drafts into `public/vault-preview/` with the
+preview password ("preview the vault here", shown on the preview's locked
+page), so the whole locked, unlock and link experience can be tried before
+the real seal. That folder is gitignored, and the public build fails if it
+ever reaches `out/`.
 
 ## Before pushing
 

@@ -38,7 +38,7 @@ export function SiteNav({ themes }: { themes: CustomizeTheme[] }) {
       <Link
         href={href}
         aria-current={on ? 'page' : undefined}
-        className={`px-3 py-1.5 text-[15px] underline-offset-[6px] transition ${on ? 'text-ink underline decoration-accent decoration-2' : 'text-ink-soft hover:text-ink'}`}
+        className={`px-2 py-1.5 text-[15px] underline-offset-[6px] transition sm:px-3 ${on ? 'text-ink underline decoration-accent decoration-2' : 'text-ink-soft hover:text-ink'}`}
       >
         {label}
       </Link>
@@ -46,13 +46,25 @@ export function SiteNav({ themes }: { themes: CustomizeTheme[] }) {
   }
   return (
     <nav className="sticky top-0 z-30 border-b border-rule bg-paper/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1240px] items-center gap-1.5 px-6 py-3 sm:px-10">
-        <Link href="/" className="mr-auto text-[18px] font-bold whitespace-nowrap text-ink">
+      <div className="mx-auto flex max-w-[1240px] items-center gap-0.5 px-6 py-3 sm:gap-1.5 sm:px-10">
+        <Link href="/" className="mr-auto text-[16px] font-bold whitespace-nowrap text-ink sm:text-[18px]">
           Justin Barton
         </Link>
         {item('/work/', 'Work')}
         {item('/reel/', 'Talks')}
         {item('/about/', 'About')}
+        <Link
+          href="/private/"
+          aria-current={path.startsWith('/private') ? 'page' : undefined}
+          title="Private work, behind a password"
+          className={`flex items-center gap-1.5 px-2 py-1.5 text-[15px] underline-offset-[6px] transition sm:px-3 ${path.startsWith('/private') ? 'text-ink underline decoration-accent decoration-2' : 'text-ink-soft hover:text-ink'}`}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden className="size-4 text-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+          </svg>
+          <span className="sr-only sm:not-sr-only">Private</span>
+        </Link>
         <button
           type="button"
           onClick={(e) => apply(themes, themeId || 'studio', mode === 'dark' ? 'light' : 'dark', originOf(e.currentTarget))}

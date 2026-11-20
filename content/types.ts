@@ -114,6 +114,13 @@ export type Case = {
   date: string
   tags: Tag[]
   share: Share
+  /**
+   * What a protected case shows on the open site while it's locked: a title
+   * and one line, written to be read by anyone. Seal publishes only this,
+   * never the real title or summary, and a protected case without one stays
+   * out of sight.
+   */
+  teaser?: { title: string; line: string }
   /** Leads the home page and gets the full case page treatment. */
   deep?: true
   cover?: Picture

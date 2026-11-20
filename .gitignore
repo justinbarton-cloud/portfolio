@@ -15,3 +15,4 @@ content/registry.generated.ts
 # committed, never published (see scripts/preview-drafts.mjs).
 content/drafts/
 public/media/
+public/vault-preview/

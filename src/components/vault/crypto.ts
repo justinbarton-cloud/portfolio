@@ -7,15 +7,16 @@
  * separate "is this right" value to leak.
  */
 import { withBase } from '../../../content/base'
+import { VAULT_DIR } from '../../../content/vault'
 
-const KEY = 'jb-portfolio:vault'
+const KEY = `jb-portfolio:${VAULT_DIR}`
 
 type Meta = { v: 1; iter: number; salt: string; manifest: string }
 
 const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
 
 export async function vaultMeta(): Promise<Meta | null> {
-  const r = await fetch(withBase('/vault/vault.json'), { cache: 'no-store' })
+  const r = await fetch(withBase(`/${VAULT_DIR}/vault.json`), { cache: 'no-store' })
   return r.ok ? r.json() : null
 }
 
@@ -31,7 +32,7 @@ export async function deriveKey(password: string, meta: Meta) {
 }
 
 export async function open(key: CryptoKey, file: string): Promise<ArrayBuffer> {
-  const r = await fetch(withBase(`/vault/${file}`))
+  const r = await fetch(withBase(`/${VAULT_DIR}/${file}`))
   if (!r.ok) throw new Error(`missing ${file}`)
   const buf = new Uint8Array(await r.arrayBuffer())
   return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12))
@@ -46,14 +47,18 @@ export async function openPicture(key: CryptoKey, src: string) {
   return URL.createObjectURL(new Blob([await open(key, file)], { type: mime }))
 }
 
-/* The key stays for this tab only, so moving between cases doesn't ask again. */
+/*
+ * The key stays on this device, so someone who opened it once doesn't ask
+ * again, even after a reseal (the salt carries over). Lock forgets it, and a
+ * new password locks everyone out, which is how access is taken back.
+ */
 export async function remember(key: CryptoKey) {
   const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key))
-  sessionStorage.setItem(KEY, btoa(String.fromCharCode(...raw)))
+  localStorage.setItem(KEY, btoa(String.fromCharCode(...raw)))
 }
 export async function recall(): Promise<CryptoKey | null> {
-  const s = sessionStorage.getItem(KEY)
+  const s = localStorage.getItem(KEY)
   if (!s) return null
   return crypto.subtle.importKey('raw', b64(s), { name: 'AES-GCM', length: 256 }, true, ['decrypt'])
 }
-export const forget = () => sessionStorage.removeItem(KEY)
+export const forget = () => localStorage.removeItem(KEY)
