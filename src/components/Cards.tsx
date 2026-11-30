@@ -4,30 +4,6 @@ import { Pic } from './Pic'
 
 const href = (c: Case) => `/work/${c.id}/`
 
-/** A case on the home page: its picture, where it happened, and the claim. */
-export function CaseCard({ c, priority }: { c: Case; priority?: boolean }) {
-  return (
-    <Link href={href(c)} className="group block">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius)] bg-raised">
-        {c.cover ? (
-          <Pic
-            p={c.cover}
-            sizes="(min-width: 768px) 400px, 100vw"
-            priority={priority}
-            className="absolute inset-0 h-full object-cover transition duration-700 group-hover:scale-[1.03]"
-          />
-        ) : null}
-      </div>
-      <p className="mt-5 text-[15px] text-ink-faint">
-        {c.company}
-        {c.walkthrough ? <span className="text-accent"> · Click through it</span> : null}
-      </p>
-      <h3 className="display mt-1 text-[24px] text-ink transition group-hover:text-accent">{c.title}</h3>
-      <p className="mt-3 line-clamp-3 text-[17px] leading-relaxed text-ink-soft">{c.summary}</p>
-    </Link>
-  )
-}
-
 /** A case in the index: one row, readable in a glance. */
 export function CaseRow({ c }: { c: Case }) {
   return (

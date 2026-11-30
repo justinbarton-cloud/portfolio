@@ -390,6 +390,20 @@ const pressCss: Record<Press, string> = {
   invert: 'filter:invert(1)',
 }
 
+/*
+ * A band is a stretch of page that always wears its theme's dark palette, so
+ * it reads as a different room: a dark wall across a light page, and a step
+ * deeper than the page in dark mode. Selected work on the home page sits on
+ * one. Every theme keeps its own hue there; only the surface goes deeper.
+ */
+const deepen = (hex: string, by = 0.26) =>
+  '#' +
+  [1, 3, 5]
+    .map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - by)).toString(16).padStart(2, '0'))
+    .join('')
+/** The band's surface in dark mode: the dark page, deeper. */
+export const bandSurface = (t: Theme) => deepen(t.color.dark.surface)
+
 /** Every theme, in both modes, as one stylesheet. Studio in its default mode is also the fallback. */
 export function themeCss() {
   const block = (t: Theme, m: Mode) => {
@@ -417,6 +431,8 @@ export function themeCss() {
       (['light', 'dark'] as const).map((m) => `html[data-theme="${t.id}"][data-mode="${m}"]{${block(t, m)}}`),
     ),
     ...themes.map((t) => `html[data-theme="${t.id}"] .press:active{${pressCss[t.press]}}`),
+    ...themes.map((t) => `html[data-theme="${t.id}"] .band{${block(t, 'dark')}}`),
+    ...themes.map((t) => `html[data-theme="${t.id}"][data-mode="dark"] .band{--surface:${bandSurface(t)}}`),
   ].join('\n')
 }
 
@@ -453,5 +469,14 @@ export function contrastProblems() {
       need('onAccent', 'accent', 4.5)
       need('onAction', 'action', 4.5)
     }
+  // A band in dark mode is the dark palette on a deeper surface.
+  for (const t of themes) {
+    const c = t.color.dark
+    const deep = bandSurface(t)
+    for (const [fg, min] of [['ink', 7], ['inkMuted', 4.5], ['inkSubtle', 3], ['accent', 4.5]] as const) {
+      const r = contrast(c[fg], deep)
+      if (r < min) out.push(`${t.name} band: ${fg} on the deeper surface is ${r.toFixed(2)}:1, needs ${min}:1`)
+    }
+  }
   return out
 }
