@@ -41,7 +41,7 @@ export default function Home() {
             See the work <span aria-hidden>→</span>
           </Link>
         </div>
-        <div className="rise rise-3 max-w-[360px] lg:col-span-4 lg:col-start-9 lg:justify-self-end">
+        <div className="rise rise-3 w-full max-w-[360px] lg:col-span-4 lg:col-start-9 lg:justify-self-end">
           <div className="overflow-hidden rounded-[var(--radius)]">
             <Pic p={about.photo} sizes="(min-width: 1024px) 360px, 70vw" priority />
           </div>

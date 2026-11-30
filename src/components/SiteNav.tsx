@@ -38,7 +38,7 @@ export function SiteNav({ themes }: { themes: CustomizeTheme[] }) {
       <Link
         href={href}
         aria-current={on ? 'page' : undefined}
-        className={`px-2 py-1.5 text-[15px] underline-offset-[6px] transition sm:px-3 ${on ? 'text-ink underline decoration-accent decoration-2' : 'text-ink-soft hover:text-ink'}`}
+        className={`px-1.5 py-1.5 text-[15px] underline-offset-[6px] transition sm:px-3 ${on ? 'text-ink underline decoration-accent decoration-2' : 'text-ink-soft hover:text-ink'}`}
       >
         {label}
       </Link>
@@ -47,8 +47,22 @@ export function SiteNav({ themes }: { themes: CustomizeTheme[] }) {
   return (
     <nav className="sticky top-0 z-30 border-b border-rule bg-paper/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1240px] items-center gap-0.5 px-6 py-3 sm:gap-1.5 sm:px-10">
-        <Link href="/" className="mr-auto text-[16px] font-bold whitespace-nowrap text-ink sm:text-[18px]">
+        <Link href="/" className="mr-auto text-[15px] font-bold whitespace-nowrap text-ink sm:text-[18px]">
           Justin Barton
+        </Link>
+        {/* Home, as an icon, lit when you're on it, so the way back is always in the same place. */}
+        <Link
+          href="/"
+          aria-label="Home"
+          aria-current={path === '/' ? 'page' : undefined}
+          title="Home"
+          className={`relative grid h-9 place-items-center px-1.5 transition sm:px-2.5 ${path === '/' ? 'text-accent' : 'text-ink-soft hover:text-ink'}`}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 10.5 12 4l8 6.5" />
+            <path d="M6 9v10.5h4.5v-5.5h3v5.5H18V9" />
+          </svg>
+          {path === '/' ? <span aria-hidden className="absolute inset-x-1.5 bottom-0.5 h-0.5 rounded-full bg-accent sm:inset-x-2.5" /> : null}
         </Link>
         {item('/work/', 'Work')}
         {item('/reel/', 'Talks')}
@@ -57,20 +71,22 @@ export function SiteNav({ themes }: { themes: CustomizeTheme[] }) {
           href="/private/"
           aria-current={path.startsWith('/private') ? 'page' : undefined}
           title="Private work, behind a password"
-          className={`flex items-center gap-1.5 px-2 py-1.5 text-[15px] underline-offset-[6px] transition sm:px-3 ${path.startsWith('/private') ? 'text-ink underline decoration-accent decoration-2' : 'text-ink-soft hover:text-ink'}`}
+          className={`relative flex h-9 items-center gap-1.5 px-1.5 text-[15px] transition sm:px-3 ${path.startsWith('/private') ? 'text-ink' : 'text-ink-soft hover:text-ink'}`}
         >
           <svg viewBox="0 0 24 24" aria-hidden className="size-4 text-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
             <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
           </svg>
           <span className="sr-only sm:not-sr-only">Private</span>
+          {path.startsWith('/private') ? <span aria-hidden className="absolute inset-x-1.5 bottom-0.5 h-0.5 rounded-full bg-accent sm:inset-x-3" /> : null}
         </Link>
+        {/* On phones the row is full, and Customize has the same light and dark switch. */}
         <button
           type="button"
           onClick={(e) => apply(themes, themeId || 'studio', mode === 'dark' ? 'light' : 'dark', originOf(e.currentTarget))}
           aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           title={mode === 'dark' ? 'Light mode' : 'Dark mode'}
-          className="press ml-1 grid size-9 place-items-center rounded-full text-ink-soft ring-1 ring-rule transition hover:text-ink"
+          className="press ml-1 hidden size-9 shrink-0 place-items-center rounded-full sm:grid text-ink-soft ring-1 ring-rule transition hover:text-ink"
         >
           {mode === 'dark' ? (
             <svg viewBox="0 0 16 16" aria-hidden className="size-4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
@@ -87,7 +103,7 @@ export function SiteNav({ themes }: { themes: CustomizeTheme[] }) {
           type="button"
           onClick={() => setOpen(true)}
           aria-expanded={open}
-          className="press flex items-center gap-2 rounded-full py-1.5 pr-3.5 pl-2 text-[14px] text-ink-soft ring-1 ring-rule transition hover:text-ink"
+          className="press flex shrink-0 items-center gap-2 rounded-full py-1.5 pr-3.5 pl-2 text-[14px] text-ink-soft ring-1 ring-rule transition hover:text-ink"
         >
           <span aria-hidden className="grid grid-cols-2 gap-[2px]">
             {['var(--ink)', 'var(--accent)', 'var(--accent-alt)', 'var(--line)'].map((c, i) => (
