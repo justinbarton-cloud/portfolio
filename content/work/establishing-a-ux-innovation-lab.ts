@@ -16,9 +16,9 @@ const work: Case = {
   ],
   "share": "public",
   "cover": {
-    "src": "/work/establishing-a-ux-innovation-lab/image_processing20200129-19798-1k8ponz-1-min.png",
-    "w": 1160,
-    "h": 800,
+    "src": "/work/establishing-a-ux-innovation-lab/6752091e1833969e54beed87_Screenshot-202024-12-05-20at-203.10.34-E2-80-AFPM.png",
+    "w": 1998,
+    "h": 1117,
     "alt": ""
   },
   "body": [

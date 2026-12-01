@@ -4,7 +4,6 @@ import { pageHref } from '../../content/base'
 import { deepCases, listedCases } from '../../content/site'
 import { teasers } from '../../content/teasers'
 import { Pic } from '../components/Pic'
-import { Stage } from '../components/Stage'
 import { ThemeStrip } from '../components/ThemeStrip'
 import { WorkCarousel, type ReelCard } from '../components/WorkCarousel'
 import { customizeThemes } from '../components/customizeData'
@@ -13,21 +12,19 @@ import { customizeThemes } from '../components/customizeData'
  * The home page answers a reader's questions in the order they ask them:
  * who is this, what has he done, how does he work, where has he been, and
  * what do the people he led say. One idea per section, and space between
- * them rather than rules. Until deep cases are chosen, the newest three
- * stand in.
+ * them rather than rules. The work is one strip, Selected work, which leads
+ * into every case; a case's walkthrough plays on its own page.
  */
 export default function Home() {
-  const played0 = listedCases.find((c) => c.walkthrough)
   const locked = teasers()
   const vault = pageHref('/private/')
-  // Every listed case but the one already playing above, the deep ones first, then the locked ones.
-  const pool = [...deepCases, ...listedCases.filter((c) => !c.deep)].filter((c) => c !== played0)
+  // Every listed case, the deep ones first, then the locked ones.
+  const pool = [...deepCases, ...listedCases.filter((c) => !c.deep)]
   const cards: ReelCard[] = [
     ...pool.map((c) => ({ kind: 'case' as const, id: c.id, href: `/work/${c.id}/`, title: c.title, summary: c.summary, company: c.company, cover: c.cover, live: !!c.walkthrough })),
     ...locked.map((t) => ({ kind: 'locked' as const, id: t.id, href: `${vault}#${t.id}`, title: t.title, summary: t.line, company: t.company })),
   ]
   const quotes = about.testimonials.slice(0, 2)
-  const played = played0
   return (
     <main>
       <section className="mx-auto grid max-w-[1240px] items-center gap-12 px-6 pt-16 sm:px-10 sm:pt-24 lg:grid-cols-12">
@@ -51,23 +48,6 @@ export default function Home() {
         </div>
       </section>
 
-      {played?.walkthrough ? (
-        <section className="mx-auto mt-32 max-w-[1240px] px-6 sm:px-10">
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="kicker">{played.company}</p>
-              <h2 className="display mt-3 text-[32px] text-ink sm:text-[40px]">{played.title}</h2>
-            </div>
-            <p className="text-[18px] leading-relaxed text-ink-soft lg:col-span-5">{played.walkthrough.intro}</p>
-          </div>
-          <div className="mt-10">
-            <Stage w={played.walkthrough} label={played.title} />
-          </div>
-          <Link href={`/work/${played.id}/`} className="mt-6 inline-block text-[16px] text-ink-soft underline hover:text-ink">
-            Read the whole case
-          </Link>
-        </section>
-      ) : null}
 
       <WorkCarousel cards={cards} total={listedCases.length + locked.length} all="/work/" vault={locked.length ? vault : undefined} />
 

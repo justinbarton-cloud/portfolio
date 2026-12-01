@@ -17,6 +17,9 @@ https://justinbarton-cloud.github.io/portfolio/ on every push to main.
   `public/people/family/` come from his Webflow About section and are fine.
 - `npm run import-webflow` re-imports cases from justinbarton.webflow.io. It
   won't overwrite an edited file without `--force`.
+- A case's cover is one of its own screens, never a stock photo. The
+  Webflow site used stock art, so a re-import brings it back; swap the
+  cover for a figure from the same case, and keep no two cards alike.
 
 ## Themes
 

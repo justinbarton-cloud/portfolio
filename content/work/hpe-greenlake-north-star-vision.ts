@@ -49,9 +49,9 @@ const work: Case = {
     ]
   },
   "cover": {
-    "src": "/work/hpe-greenlake-north-star-vision/image_processing20200129-19798-1k8ponz-4-min.png",
-    "w": 1160,
-    "h": 800,
+    "src": "/work/hpe-greenlake-north-star-vision/67587d3490ce0f87525195c8_n-star-global-search.jpeg",
+    "w": 1920,
+    "h": 1080,
     "alt": ""
   },
   "body": [

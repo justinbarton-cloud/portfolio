@@ -16,9 +16,9 @@ const work: Case = {
   ],
   "share": "public",
   "cover": {
-    "src": "/work/services-centric-ux-architecture/673f4900c536b6f1baabdf0b_image_processing20200129-19798-1k8ponz-3-min.png",
-    "w": 1160,
-    "h": 800,
+    "src": "/work/services-centric-ux-architecture/675c59557e121927424df91c_n-star-glp-dashboard.jpeg",
+    "w": 1920,
+    "h": 1080,
     "alt": ""
   },
   "body": [

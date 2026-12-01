@@ -16,9 +16,9 @@ const work: Case = {
   ],
   "share": "public",
   "cover": {
-    "src": "/work/designing-innovations/innovation.png",
-    "w": 1160,
-    "h": 800,
+    "src": "/work/designing-innovations/isabella-explore-vm-templates.jpg",
+    "w": 1920,
+    "h": 1080,
     "alt": ""
   },
   "body": [

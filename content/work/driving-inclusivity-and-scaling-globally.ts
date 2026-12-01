@@ -16,9 +16,9 @@ const work: Case = {
   ],
   "share": "public",
   "cover": {
-    "src": "/work/driving-inclusivity-and-scaling-globally/think-global.jpg",
-    "w": 1600,
-    "h": 1067,
+    "src": "/work/driving-inclusivity-and-scaling-globally/675b58431754c5bd83857647_figjam-pods-brainstorm.png",
+    "w": 2289,
+    "h": 1278,
     "alt": ""
   },
   "body": [

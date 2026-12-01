@@ -15,10 +15,10 @@ const work: Case = {
   share: 'public',
   deep: true,
   cover: {
-    src: '/work/scaling-platform-ux/opsramp-after.png',
+    src: '/work/scaling-platform-ux/observability-dashboard.png',
     w: 2400,
-    h: 1390,
-    alt: 'OpsRamp topology maps inside the HPE GreenLake shell, with the global header on top, service navigation on the left and the content region in the middle.',
+    h: 2170,
+    alt: 'A grid of observability cards: system capacity and performance, workloads, protection, subscription overview, device inventory, device summary, servers health status and latency.',
   },
 
   body: [

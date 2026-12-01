@@ -16,9 +16,9 @@ const work: Case = {
   ],
   "share": "public",
   "cover": {
-    "src": "/work/elevating-accessibility-at-hpe/673f4900c536b6f1baabdf09_image_processing20200129-19798-1k8ponz-14-min.png",
-    "w": 1160,
-    "h": 800,
+    "src": "/work/elevating-accessibility-at-hpe/675c55d85a947f1a9abae4bc_ds-a11y-principles.png",
+    "w": 1123,
+    "h": 546,
     "alt": ""
   },
   "body": [

@@ -16,9 +16,9 @@ const work: Case = {
   ],
   "share": "public",
   "cover": {
-    "src": "/work/scaling-with-the-hpe-design-system/GettyImages-188066564_RF_1600_0_72_RGB.jpg",
-    "w": 1600,
-    "h": 1067,
+    "src": "/work/scaling-with-the-hpe-design-system/figma-component-library.png",
+    "w": 2075,
+    "h": 490,
     "alt": ""
   },
   "body": [

@@ -209,15 +209,6 @@ const work: Case = {
         { lead: 'Adoption over new design', text: 'When a region needed a language or a capability quickly, the fix was usually helping that product team adopt the design system and Global Preferences. The system did the work once. Each team’s job was to take it.' },
       ],
     },
-    {
-      kind: 'figure',
-      picture: {
-        src: '/work/driving-inclusivity-and-scaling-globally/think-global.jpg',
-        w: 1600,
-        h: 1067,
-        alt: 'A stylized world map in points of blue light.',
-      },
-    },
 
     { kind: 'h', text: 'What changed' },
     {
