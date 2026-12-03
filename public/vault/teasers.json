@@ -1,5 +1,12 @@
 [
   {
+    "id": "buffet-bridge",
+    "title": "Prototypes built from the real design system",
+    "line": "How a designer I lead turned plain English into real product pages, and how I backed it.",
+    "company": "Toast",
+    "timeframe": "June 2026 to now"
+  },
+  {
     "id": "menu-agent-trust",
     "title": "Designing trust into an AI agent",
     "line": "How we got restaurant operators comfortable letting an agent make changes for them, and what it took to earn it.",
@@ -12,5 +19,12 @@
     "line": "How I set a direction for the tools restaurants use to build their menus, and the team that designs them.",
     "company": "Toast",
     "timeframe": "January 2026 to present"
+  },
+  {
+    "id": "pos-design-system",
+    "title": "One design system for every screen in the store",
+    "line": "How I made the case for a point of sale design system built for the rush, and built the site and prototypes that carry it.",
+    "company": "Toast",
+    "timeframe": "October 2026 to now"
   }
 ]
