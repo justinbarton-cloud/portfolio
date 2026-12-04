@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { Slide } from '../../../content/slides'
 import { embedSrc } from '../../../content/base'
 import { Embed } from '../Embed'
+import { LogoTile } from '../Logos'
 import { Pic } from '../Pic'
 import { Stage } from '../Stage'
 
@@ -184,6 +185,20 @@ function render(s: Slide, still?: boolean) {
               <li key={i} className="border-t-2 border-rule pt-5">
                 {p.lead ? <p className="text-[30px] leading-tight font-semibold">{p.lead}</p> : null}
                 <p className={`${p.lead ? 'mt-2 text-[22px] text-ink-soft' : 'text-[30px]'} leading-snug`}>{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    case 'logos':
+      return (
+        <div className="flex h-full flex-col justify-center">
+          <Eyebrow>{s.eyebrow}</Eyebrow>
+          <h2 className="display mt-4 max-w-[26ch] text-[56px] leading-[1.06]">{s.headline}</h2>
+          <ul className={`mt-12 grid gap-x-8 gap-y-8 ${(s.logos?.length ?? 0) > 10 ? 'grid-cols-6' : 'grid-cols-5'}`}>
+            {s.logos?.map((l) => (
+              <li key={l.name}>
+                <LogoTile l={l} size="slide" />
               </li>
             ))}
           </ul>

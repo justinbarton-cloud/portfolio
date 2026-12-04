@@ -2,6 +2,7 @@ import { embedSrc } from '../../content/base'
 import type { Block } from '../../content/types'
 import { Embed } from './Embed'
 import { FullSize } from './FullSize'
+import { Logos } from './Logos'
 import { Pic } from './Pic'
 
 /*
@@ -28,7 +29,7 @@ const sectionsOf = (blocks: Block[]) => {
   return out.filter((s) => s.h || s.blocks.length)
 }
 const isBrief = (s: Section) => !!s.h && s.blocks.length === 1 && s.blocks[0].kind === 'p'
-const isVisual = (b: Block) => b.kind === 'figure' || b.kind === 'embed' || b.kind === 'video'
+const isVisual = (b: Block) => b.kind === 'figure' || b.kind === 'embed' || b.kind === 'video' || (b.kind === 'logos' && b.items.length > 1)
 /** One picture, and some words to set beside it. */
 const isPaired = (s: Section) => {
   const vis = s.blocks.filter(isVisual)
@@ -120,6 +121,9 @@ function Text({ b, narrow }: { b: Block; narrow?: boolean }) {
           ))}
         </dl>
       )
+    case 'logos':
+      // One logo is the mark of the customer the section is about, so it sits with the words.
+      return <Logos items={b.items} caption={b.caption} />
     case 'quote':
       return (
         <blockquote className="border-l-2 border-accent pl-6">
@@ -159,6 +163,8 @@ function Visual({ b }: { b: Block }) {
           {b.caption ? <figcaption className="mx-auto mt-3 max-w-[40rem] text-[15px] leading-relaxed text-ink-faint">{b.caption}</figcaption> : null}
         </figure>
       )
+    case 'logos':
+      return <Logos items={b.items} caption={b.caption} />
     case 'embed':
       return (
         <figure className="mx-auto max-w-[1160px] py-2">

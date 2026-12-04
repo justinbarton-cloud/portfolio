@@ -10,9 +10,9 @@
  * `global-accessibility-hpe/section:the-problem` keeps working when a
  * paragraph is added above it.
  */
-import type { Case, Impact, Picture, Reel, ReelSlide, Walkthrough } from './types'
+import type { Case, Impact, Logo, Picture, Reel, ReelSlide, Walkthrough } from './types'
 
-export type SlideKind = 'cover' | 'section' | 'figure' | 'list' | 'quote' | 'stage' | 'embed' | 'video' | 'team' | 'impact' | 'title' | 'context'
+export type SlideKind = 'cover' | 'section' | 'figure' | 'list' | 'quote' | 'stage' | 'embed' | 'video' | 'logos' | 'team' | 'impact' | 'title' | 'context'
 
 export type Slide = {
   key: string
@@ -33,6 +33,8 @@ export type Slide = {
   /** A short film, playing on stage. */
   video?: { src: string; w: number; h: number; title: string }
   quote?: { text: string; attribution: string }
+  /** A logo wall, each logo with its source. */
+  logos?: Logo[]
   team?: NonNullable<Case['team']>
   impact?: Impact[]
   /** Big numbers, from a stats block. */
@@ -147,6 +149,18 @@ export function slidesOf(c: Case): Slide[] {
         picture: b.poster,
         lede: b.caption,
         notes: `Play the film. ${b.caption ?? b.title}`,
+      })
+    } else if (b.kind === 'logos' && b.items.length > 1) {
+      // One logo is a section's mark and stays on the page; a wall gets its own slide.
+      add({
+        key: `${c.id}/logos:${slug(b.title)}`,
+        kind: 'logos',
+        label: `Logos: ${b.title}`,
+        eyebrow: c.company,
+        headline: b.title,
+        lede: b.caption,
+        logos: b.items,
+        notes: b.caption ?? b.title,
       })
     } else if (b.kind === 'list') {
       const points = b.items.map((i) => ({ lead: i.lead, text: i.text }))

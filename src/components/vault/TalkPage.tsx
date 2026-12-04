@@ -55,6 +55,8 @@ function blocksOf(s: Slide, shown: Set<string>): Block[] {
       return s.video && s.picture ? [{ kind: 'video', ...s.video, caption: s.lede, poster: s.picture }] : []
     case 'quote':
       return s.quote ? [{ kind: 'quote', ...s.quote }] : []
+    case 'logos':
+      return s.logos?.length ? [{ kind: 'logos', title: s.headline ?? s.label, caption: s.lede, items: s.logos }] : []
     case 'list':
       return s.points?.length ? [{ kind: 'list', items: s.points }] : []
     case 'impact':

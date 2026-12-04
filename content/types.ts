@@ -67,6 +67,9 @@ export type Impact =
   | { kind: 'expected'; text: string }
   | { kind: 'qualitative'; text: string }
 
+/** One customer on a logo wall. `src` is a logo with a transparent background (SVG best); `note` is a few words, like "Spain, 2024". */
+export type Logo = { name: string; src: string; source: string; note?: string }
+
 /**
  * The body of a case, in reading order. Imported cases arrive as these; new
  * ones can be written the same way. A list item's `lead` is its short label,
@@ -89,6 +92,15 @@ export type Block =
   | { kind: 'stats'; items: { value: string; label: string }[] }
   /** A short film: plays in the page with its controls, muted until you ask, with a still for the first frame and for thumbnails. */
   | { kind: 'video'; src: string; w: number; h: number; title: string; caption?: string; poster: Picture }
+  /**
+   * A wall of logos: the customers the work reached. Every logo links to the
+   * public page that names that customer, because a logo wall is a claim and
+   * each one needs its source. Each logo sits on a white tile in its own
+   * colors, never recolored, so crests and brand colors read as their owners
+   * drew them in every theme. One logo alone sits small, as the mark of the
+   * customer a section is about.
+   */
+  | { kind: 'logos'; title: string; caption?: string; items: Logo[] }
 
 export type Case = {
   id: string

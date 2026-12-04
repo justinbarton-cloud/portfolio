@@ -107,7 +107,7 @@ const saltFrom = (metaPath) => {
  * Every sealed file is named by its path from the vault folder, which is what
  * the browser fetches, so a src reads vault:<path>:<mime>.
  */
-const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif' }
+const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' }
 // A draft's media lives in the drafts repo; a public case's pictures in this repo's public/.
 const fileFor = (src) => (src.startsWith('/media/') ? join(drafts, src) : join(root, 'public', src))
 const sealer = (key, sub) => {
@@ -180,7 +180,7 @@ const sealVault = async () => {
     const sealed = { ...c, cover: await s.pic(label, c.cover), walkthrough: await s.walk(label, c.walkthrough) }
     if (c.body)
       sealed.body = await Promise.all(
-        c.body.map(async (b) => (b.kind === 'figure' ? { ...b, picture: await s.pic(label, b.picture) } : b.kind === 'embed' ? await s.embed(label, b) : b.kind === 'video' ? await s.film(label, b) : b)),
+        c.body.map(async (b) => (b.kind === 'figure' ? { ...b, picture: await s.pic(label, b.picture) } : b.kind === 'embed' ? await s.embed(label, b) : b.kind === 'video' ? await s.film(label, b) : b.kind === 'logos' ? { ...b, items: await Promise.all(b.items.map(async (l) => ({ ...l, src: (await s.pic(label, { src: l.src, alt: l.name })).src }))) } : b)),
       )
     const file = await s.json(sealed)
     manifest.cases.push({ id: c.id, title: c.title, summary: c.summary, company: c.company, timeframe: c.timeframe, cover: sealed.cover, file })
@@ -234,6 +234,7 @@ const sealTalk = async (reelId, pw) => {
       walkthrough: await s.walk(label, x.walkthrough),
       embed: x.embed ? await s.embed(label, x.embed) : x.embed,
       video: x.video ? await s.film(label, x.video) : x.video,
+      logos: x.logos ? await Promise.all(x.logos.map(async (l) => ({ ...l, src: (await s.pic(label, { src: l.src, alt: l.name })).src }))) : x.logos,
     })
   }
   const bundle = await s.json({ id: reelId, title: reel.title, official: sealed.map((x) => x.key), byKey: Object.fromEntries(sealed.map((x) => [x.key, x])) })

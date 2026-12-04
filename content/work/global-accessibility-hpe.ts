@@ -90,6 +90,7 @@ const work: Case = {
     },
 
     { kind: 'h', text: 'Henkel wanted every service in one workspace, and its data in Germany' },
+    { kind: 'logos', title: 'Henkel', items: [{ name: 'Henkel', src: '/work/global-accessibility-hpe/logos/henkel.svg', source: 'https://www.henkel.com/', note: 'Düsseldorf, Germany' }] },
     {
       kind: 'p',
       text: 'I spent a full day in May 2024 with Henkel, the company behind Loctite, Persil and Schwarzkopf, at its office in Stamford, Connecticut. Most of Henkel’s manufacturing runs across Europe. Product and engineering leads from across GreenLake came too. We heard three plain asks.',
