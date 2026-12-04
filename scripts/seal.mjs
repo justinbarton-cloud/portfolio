@@ -114,7 +114,14 @@ const sealer = (key, sub) => {
   const dir = join(out, sub)
   mkdirSync(dir, { recursive: true })
   const name = () => Buffer.from(globalThis.crypto.getRandomValues(new Uint8Array(9))).toString('base64url')
+  // The same file seals once, so a picture a talk shows twice is one file, and its reading page can tell.
+  const done = new Map()
   const seal = async (bytes) => {
+    const same = createHash('sha256').update(bytes).digest('hex')
+    if (!done.has(same)) done.set(same, sealOne(bytes))
+    return done.get(same)
+  }
+  const sealOne = async (bytes) => {
     const iv = globalThis.crypto.getRandomValues(new Uint8Array(12))
     const ct = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes))
     const file = `${name()}.bin`

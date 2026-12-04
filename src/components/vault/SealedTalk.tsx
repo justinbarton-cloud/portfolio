@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { Slide } from '../../../content/slides'
 import { ReelPlayer } from '../reel/ReelPlayer'
 import { Padlock } from './Locked'
+import { TalkPage } from './TalkPage'
 import { deriveKey, forget, openAll, openJson, recall, remember, talkMeta, talkSlot, type TalkMeta } from './crypto'
 
 type Bundle = { id: string; title: string; official: string[]; byKey: Record<string, Slide> }
@@ -14,6 +15,11 @@ type Bundle = { id: string; title: string; official: string[]; byKey: Record<str
  * the talk's key in its own slot, apart from the vault's, so the presenter
  * window and a reload open without asking. A different password from the
  * vault's means the people who can open the vault can't open this.
+ *
+ * It opens as a page to read, with Present it for the slides. Presenting puts
+ * &present in the address, so a reload stays in the slides, and the presenter
+ * window (?presenter) goes straight to them. Closing the slides comes back to
+ * the page where the reader left it.
  */
 export function SealedTalk({ id }: { id: string }) {
   const [state, setState] = useState<'loading' | 'none' | 'locked' | 'open'>('loading')
@@ -21,6 +27,8 @@ export function SealedTalk({ id }: { id: string }) {
   const [pw, setPw] = useState('')
   const [busy, setBusy] = useState(false)
   const [wrong, setWrong] = useState(false)
+  const [presenting, setPresenting] = useState(false)
+  const [readAt, setReadAt] = useState(0)
 
   const unlock = useCallback(
     async (meta: TalkMeta, k: CryptoKey) => {
@@ -39,6 +47,8 @@ export function SealedTalk({ id }: { id: string }) {
 
   useEffect(() => {
     ;(async () => {
+      const q = new URLSearchParams(location.search)
+      setPresenting(q.has('present') || q.has('presenter'))
       const meta = await talkMeta(id).catch(() => null)
       if (!meta) return setState('none')
       // The password rides after the # once. Take it, then clear it from the address bar.
@@ -65,7 +75,30 @@ export function SealedTalk({ id }: { id: string }) {
     setBusy(false)
   }
 
-  if (state === 'open' && talk) return <ReelPlayer id={`talk-${id}`} title={talk.title} official={talk.official} byKey={talk.byKey} back="/private/" />
+  // The address says which view is showing, so a reload or a shared link lands in the same one.
+  const view = (present: boolean) => {
+    const q = new URLSearchParams(location.search)
+    if (present) q.set('present', '')
+    else q.delete('present')
+    history.replaceState(null, '', `${location.pathname}?${q.toString().replace(/=(&|$)/g, '$1')}`)
+  }
+  const present = () => {
+    setReadAt(scrollY)
+    view(true)
+    setPresenting(true)
+  }
+  const read = () => {
+    view(false)
+    setPresenting(false)
+    requestAnimationFrame(() => scrollTo(0, readAt))
+  }
+
+  if (state === 'open' && talk)
+    return presenting ? (
+      <ReelPlayer id={`talk-${id}`} title={talk.title} official={talk.official} byKey={talk.byKey} back={`/private/?talk=${id}`} onClose={read} />
+    ) : (
+      <TalkPage title={talk.title} slides={talk.official.map((k) => talk.byKey[k]).filter(Boolean)} onPresent={present} />
+    )
 
   return (
     <main className="mx-auto max-w-[1240px] px-6 pt-16 sm:px-10 sm:pt-24">

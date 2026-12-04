@@ -138,8 +138,13 @@ export type Case = {
  * here, for the parts of a talk no case covers.
  */
 export type ReelSlide =
-  | { kind: 'title'; headline: string; deck?: string; notes?: string }
-  | { kind: 'context'; eyebrow?: string; headline: string; points?: string[]; notes?: string }
+  | { kind: 'title'; headline: string; deck?: string; notes?: string; page?: false }
+  | { kind: 'context'; eyebrow?: string; headline: string; points?: string[]; notes?: string; page?: false }
+  /*
+   * A sealed talk also reads as a page, where a title or context slide shows
+   * its headline, deck, points and notes. page: false keeps one off the page
+   * (a closing "Questions?" belongs in the room, not in the reading).
+   */
   /** A slide from a case: `<case id>/<part>`, like `scaling-platform-ux/cover`. Notes here replace the case's own. */
   | { kind: 'from'; key: string; notes?: string }
 

@@ -113,6 +113,14 @@ keeps the link), and resealing the vault leaves the talks alone. The presenter
 view and reloads open without asking, from a key kept apart from the vault's.
 Notes are visible to anyone with the link, so they hold the talk track only.
 
+A sealed talk's link lands on a page to read (`src/components/vault/TalkPage.tsx`),
+built from the same slides, with Present it for the slides themselves. Each
+case cover opens a chapter, and sections read from their case's own
+paragraphs (a slide's `prose`), never the talk's notes. Title and context
+slides show their notes as text, so write those notes to read on a page as
+well as aloud, and `page: false` keeps a slide (a closing "Questions?") off
+the page. A picture the talk shows twice shows once, beside its words.
+
 `npm run preview` seals the same drafts, and every talk, into `public/vault-preview/` with the
 preview password ("preview the vault here", shown on the preview's locked
 page), so the whole locked, unlock and link experience can be tried before

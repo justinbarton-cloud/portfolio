@@ -38,6 +38,8 @@ export type Slide = {
   /** Big numbers, from a stats block. */
   stats?: { value: string; label: string }[]
   notes: string
+  /** The case's own paragraphs, kept apart from notes so a talk's reading page reads as the case does even where the talk rewrites the notes. */
+  prose?: string[]
   /** The section's points came from its list, so paragraphs don't add more. */
   fromList?: boolean
   /** Its list was numbered. */
@@ -104,6 +106,7 @@ export function slidesOf(c: Case): Slide[] {
       section = add({ key: `${c.id}/section:${at}`, kind: 'section', label: clean(b.text), eyebrow: c.company, headline: clean(b.text), notes: '' })
     } else if (b.kind === 'p') {
       const target = section ?? cover
+      target.prose = [...(target.prose ?? []), b.text]
       target.notes = target === cover && target.notes === c.summary ? b.text : `${target.notes}${target.notes ? '\n\n' : ''}${b.text}`
       if (section) {
         // Each paragraph gives the slide one point: its first sentence. A list, if the section has one, wins.

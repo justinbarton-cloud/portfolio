@@ -74,11 +74,16 @@ export async function talkMeta(id: string): Promise<TalkMeta | null> {
 }
 
 /** Swaps every vault:<file>:<mime> string inside a value for a blob URL, all at once. */
-export async function openAll<T>(key: CryptoKey, value: T): Promise<T> {
-  if (typeof value === 'string') return (value.startsWith('vault:') ? await openPicture(key, value) : value) as T
-  if (Array.isArray(value)) return (await Promise.all(value.map((v) => openAll(key, v)))) as T
+export async function openAll<T>(key: CryptoKey, value: T, seen = new Map<string, Promise<string>>()): Promise<T> {
+  if (typeof value === 'string') {
+    if (!value.startsWith('vault:')) return value
+    // A file named twice opens once, to one address, so a page can tell it's the same picture.
+    if (!seen.has(value)) seen.set(value, openPicture(key, value))
+    return (await seen.get(value)) as T
+  }
+  if (Array.isArray(value)) return (await Promise.all(value.map((v) => openAll(key, v, seen)))) as T
   if (value && typeof value === 'object') {
-    const entries = await Promise.all(Object.entries(value).map(async ([k, v]) => [k, await openAll(key, v)] as const))
+    const entries = await Promise.all(Object.entries(value).map(async ([k, v]) => [k, await openAll(key, v, seen)] as const))
     return Object.fromEntries(entries) as T
   }
   return value

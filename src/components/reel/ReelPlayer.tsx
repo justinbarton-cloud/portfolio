@@ -32,11 +32,13 @@ type Props = {
   back: string
   /** Where Arrange goes. A sealed talk in the vault has nowhere to arrange, so it leaves this out. */
   arrange?: string
+  /** Closing goes back to a page that's already open (a sealed talk's reading page) instead of following back. */
+  onClose?: () => void
 }
 
 const looks = themes as unknown as Parameters<typeof apply>[0]
 
-export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props) {
+export function ReelPlayer({ id, title, official, byKey, back, arrange, onClose }: Props) {
   const { order, custom, fromLink } = useArrangement(id, official)
   const slides = playing(order, byKey)
   const [index, setIndex] = useState(0)
@@ -102,7 +104,7 @@ export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props)
       else if (key === 'End') show(last)
       else if ((key === 'f' || key === 'F') && !presenter) fullscreen()
       else if ((key === 'p' || key === 'P') && !presenter) openPresenter()
-      else if (key === 'Escape' && !presenter && !document.fullscreenElement) router.push(back)
+      else if (key === 'Escape' && !presenter && !document.fullscreenElement) (onClose ? onClose() : router.push(back))
       else if (key === 't' || key === 'T') nextTheme()
       else if (key === 'm' || key === 'M') flipMode()
       else return
@@ -130,8 +132,9 @@ export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props)
   return (
     <div ref={shell} className="fixed inset-0 z-40 isolate flex flex-col bg-paper">
       <Backdrop />
-      <Link
-        href={back}
+      <CloseTo
+        back={back}
+        onClose={onClose}
         aria-label="Close the talk"
         title="Close (Esc)"
         className="press absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-raised/80 text-ink-soft ring-1 ring-rule backdrop-blur transition hover:bg-raised hover:text-ink"
@@ -139,7 +142,7 @@ export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props)
         <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
-      </Link>
+      </CloseTo>
       <Fit className="min-h-0 flex-1">
         <SlideView s={slides[at]} />
       </Fit>
@@ -148,6 +151,7 @@ export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props)
         index={at}
         count={slides.length}
         back={back}
+        onClose={onClose}
         arrange={arrange}
         custom={custom && !fromLink}
         shared={fromLink}
@@ -164,12 +168,18 @@ export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props)
   )
 }
 
+/** A way out of the talk: a button back to the page that opened it, or a link to back. */
+function CloseTo({ back, onClose, ...rest }: { back: string; onClose?: () => void; className?: string; title?: string; 'aria-label'?: string; children: React.ReactNode }) {
+  return onClose ? <button type="button" onClick={onClose} {...rest} /> : <Link href={back} {...rest} />
+}
+
 /** The bar under the slide. It fades when the mouse rests, so the room sees only the slide. */
 function Chrome({
   title,
   index,
   count,
   back,
+  onClose,
   arrange,
   custom,
   shared,
@@ -186,6 +196,7 @@ function Chrome({
   index: number
   count: number
   back: string
+  onClose?: () => void
   arrange?: string
   custom: boolean
   shared: boolean
@@ -219,9 +230,9 @@ function Chrome({
     <div
       className={`flex items-center gap-2 border-t border-rule px-4 py-2 transition-opacity duration-500 ${awake ? 'opacity-100' : 'opacity-0'}`}
     >
-      <Link href={back} className={btn}>
+      <CloseTo back={back} onClose={onClose} className={btn}>
         ← Back
-      </Link>
+      </CloseTo>
       <span className="mx-2 truncate text-[14px] text-ink-faint">{title}</span>
       {custom ? (
         <span className="flex shrink-0 items-center gap-1 rounded-full bg-raised px-3 py-1 text-[13px] text-ink-soft">
