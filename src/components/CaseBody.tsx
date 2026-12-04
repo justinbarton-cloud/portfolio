@@ -1,6 +1,7 @@
 import { embedSrc } from '../../content/base'
 import type { Block } from '../../content/types'
 import { Embed } from './Embed'
+import { FullSize } from './FullSize'
 import { Pic } from './Pic'
 
 /*
@@ -164,9 +165,7 @@ function Visual({ b }: { b: Block }) {
           <Embed src={b.src} w={b.w} h={b.h} title={b.title} className="rounded-[var(--radius)] bg-raised ring-1 ring-rule" />
           <figcaption className="mx-auto mt-3 flex max-w-[40rem] flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[15px] leading-relaxed text-ink-faint">
             <span className="min-w-0 flex-1">{b.caption}</span>
-            <a href={embedSrc(b.src)} target="_blank" rel="noreferrer" className="shrink-0 text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink">
-              Open it full size
-            </a>
+            <FullSize src={b.src} w={b.w} h={b.h} title={b.title} />
           </figcaption>
         </figure>
       )
