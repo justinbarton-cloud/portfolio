@@ -8,7 +8,7 @@ const work: Case = {
   "summary": "HPE's GreenLake Platform faced significant challenges in maintaining a cohesive and intuitive user experience across a diverse product portfolio, particularly following multiple acquisitions.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
-  "role": "Head of Product Design",
+  "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
   "timeframe": "Ongoing",
   "date": "2025-01",
   "tags": [

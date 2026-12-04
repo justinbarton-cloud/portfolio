@@ -8,7 +8,7 @@ const work: Case = {
   "summary": "Scaling a design team across eight time zones posed significant challenges for synchronous collaboration and maintaining a consistent team culture.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
-  "role": "Head of Product Design",
+  "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
   "timeframe": "June 2023 to May 2024",
   "date": "2025-01",
   "tags": [
@@ -138,6 +138,13 @@ const work: Case = {
     {
       "kind": "h",
       "text": "Impact"
+    },
+    {
+      "kind": "stats",
+      "items": [
+        { "value": "20", "label": "Designers at the team’s peak, across Galway, Bangalore and the Americas, in eight time zones" },
+        { "value": "17", "label": "When I left: 6 in Galway, 5 in Bangalore and 6 in the Americas" }
+      ]
     },
     {
       "kind": "p",

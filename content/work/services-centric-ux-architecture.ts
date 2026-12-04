@@ -8,7 +8,7 @@ const work: Case = {
   "summary": "HPE’s GreenLake Platform faced a critical challenge with its UX architecture.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
-  "role": "Head of Product Design",
+  "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
   "timeframe": "Aug 2022 to Dec 2023",
   "date": "2025-01",
   "tags": [

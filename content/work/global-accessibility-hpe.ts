@@ -8,7 +8,7 @@ const work: Case = {
     'HPE GreenLake was sold worldwide, much of it through acquired products with uneven accessibility. We made compliance and language support part of the design system, so a product became compliant by adopting the components.',
   chapter: 'hpe',
   company: 'Hewlett Packard Enterprise',
-  role: 'Head of Product Design',
+  role: 'Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX',
   timeframe: '2021 to 2025',
   date: '2025-01',
   tags: ['accessibility', 'design-leadership', 'systems'],
@@ -53,7 +53,7 @@ const work: Case = {
     { kind: 'h', text: 'The problem' },
     {
       kind: 'p',
-      text: 'HPE sells worldwide, and GreenLake, the cloud platform my team designed, was sold in dozens of countries by the time I left. That reach is the point of a cloud platform. It’s also the risk.',
+      text: 'HPE sells all over the world, and so did GreenLake, the cloud platform my team designed. That reach is the point of a cloud platform. It’s also the risk.',
     },
     {
       kind: 'list',
@@ -146,6 +146,33 @@ const work: Case = {
         alt: 'The GreenLake North Star home for a Greater Europe IT Ops workspace: pinned services for Morpheus, OpsRamp and Aruba Central, a private cloud summary, VM charts from OpsRamp and quick actions that say which product each one opens.',
         caption: 'The North Star home: one workspace, every product’s signal on one page, and each action labeled with the product it opens.',
       },
+    },
+
+    { kind: 'h', text: 'Engineering wanted OpsRamp in front of customers fast. Europe needed it built right.' },
+    {
+      kind: 'p',
+      text: 'HPE is an engineering company. Most of what it sells is servers, storage and networking, and the cloud platform raised UI questions the organization hadn’t had to answer before. OpsRamp was the first big test.',
+    },
+    {
+      kind: 'list',
+      items: [
+        { lead: 'Engineering’s plan', text: 'Skip the UI. Customers would sign in through GreenLake and land in OpsRamp’s own interface, outside the shell. For most OpsRamp customers in the US, that worked fine.' },
+        { lead: 'What Europe needed', text: 'To meet the European Accessibility Act and sell to customers like Henkel, OpsRamp needed the accessibility built into the HPE Design System, plus localization for every country Henkel ran in.' },
+        { lead: 'The faster fix', text: 'The first proposal was for the OpsRamp team to add accessibility to its own interface. That was faster, and it didn’t scale. Our customers worked across several HPE products, so a separate fix in each one meant inconsistency, friction and legal risk, product by product.' },
+      ],
+    },
+    {
+      kind: 'p',
+      text: 'The push came from design. Our accessibility consultants kept the Act in front of us, while engineering tended to treat accessibility as a checklist, with the minimum as the acceptance criteria. So we made the case in engineering’s terms: what it would cost to fix accessibility once per product, against once in the platform. Product helped run the conversation and weigh the two costs. The cost was what brought engineering with us.',
+    },
+    {
+      kind: 'list',
+      ordered: true,
+      items: [
+        { lead: 'We split the launch', text: 'US customers got OpsRamp fast, through the API, without the shell.' },
+        { lead: 'Europe waited', text: 'For the shell, and the full accessibility and localization work.' },
+        { lead: 'Where it stood', text: 'Under way when I left in January 2026, with Henkel waiting.' },
+      ],
     },
 
     { kind: 'h', text: 'We fixed it once, in the design system' },

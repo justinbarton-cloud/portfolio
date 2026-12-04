@@ -101,7 +101,19 @@ then commit and push. It refuses a password under 12 characters, any dash,
 the preview password, and any name in the drafts repo's `deny.txt`. Only
 Justin runs it: never seal the real vault with a password he didn't type.
 
-`npm run preview` seals the same drafts into `public/vault-preview/` with the
+A talk can be sealed too, with its own password, for an audience the vault's
+shared password shouldn't reach (a role's panel, say). `npm run seal:talk
+<reel id>` seals a talk from the drafts repo's `reels/` into
+`public/vault/talks/<id>/`, slides, pictures, films and prototypes all
+encrypted, and prints its link: `/private/?talk=<id>#pass=<password>`. A talk
+can draw on any case, public, protected or internal, so internal drafts stay
+out of the vault and live only in the talk. It refuses the vault's password,
+the id comes from the talk and its password (a reseal with the same password
+keeps the link), and resealing the vault leaves the talks alone. The presenter
+view and reloads open without asking, from a key kept apart from the vault's.
+Notes are visible to anyone with the link, so they hold the talk track only.
+
+`npm run preview` seals the same drafts, and every talk, into `public/vault-preview/` with the
 preview password ("preview the vault here", shown on the preview's locked
 page), so the whole locked, unlock and link experience can be tried before
 the real seal. That folder is gitignored, and the public build fails if it

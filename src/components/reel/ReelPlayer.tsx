@@ -30,7 +30,8 @@ type Props = {
   /** Every slide on this build, by key. */
   byKey: Record<string, Slide>
   back: string
-  arrange: string
+  /** Where Arrange goes. A sealed talk in the vault has nowhere to arrange, so it leaves this out. */
+  arrange?: string
 }
 
 const looks = themes as unknown as Parameters<typeof apply>[0]
@@ -116,9 +117,11 @@ export function ReelPlayer({ id, title, official, byKey, back, arrange }: Props)
       <div className="fixed inset-0 z-40 grid place-items-center bg-paper p-10 text-center">
         <div>
           <p className="text-[20px] text-ink-soft">Every slide in this talk is hidden or isn&rsquo;t on this build.</p>
-          <Link href={arrange} className="mt-4 inline-block text-accent underline">
-            Arrange it
-          </Link>
+          {arrange ? (
+            <Link href={arrange} className="mt-4 inline-block text-accent underline">
+              Arrange it
+            </Link>
+          ) : null}
         </div>
       </div>
     )
@@ -183,7 +186,7 @@ function Chrome({
   index: number
   count: number
   back: string
-  arrange: string
+  arrange?: string
   custom: boolean
   shared: boolean
   reset: () => void
@@ -230,9 +233,11 @@ function Chrome({
       ) : shared ? (
         <span className="shrink-0 rounded-full bg-raised px-3 py-1 text-[13px] text-ink-soft">A shared order</span>
       ) : null}
-      <Link href={arrange} className={btn}>
-        Arrange
-      </Link>
+      {arrange ? (
+        <Link href={arrange} className={btn}>
+          Arrange
+        </Link>
+      ) : null}
       <span className="ml-auto text-[14px] text-ink-faint tabular-nums">
         {index + 1} / {count}
       </span>

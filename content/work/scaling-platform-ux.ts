@@ -5,10 +5,10 @@ const work: Case = {
   id: 'scaling-platform-ux',
   title: 'Every acquired product shipped its own UX, so we built shared platform patterns',
   summary:
-    'HPE GreenLake kept absorbing acquired products, each with its own UI and workflows. I led 12 designers across three countries in building shared platform patterns: shell, navigation, personalization and observability. OpsRamp became the proof.',
+    'HPE GreenLake kept absorbing acquired products, each with its own UI and workflows. I led a design team that grew to 20, across Galway, Bangalore and the Americas, in building shared platform patterns: shell, navigation, personalization and observability. OpsRamp became the proof.',
   chapter: 'hpe',
   company: 'Hewlett Packard Enterprise',
-  role: 'Head of Product Design',
+  role: 'Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX',
   timeframe: '2022 to 2025',
   date: '2025-01',
   tags: ['design-leadership', 'systems', 'ux-architecture'],
@@ -31,8 +31,8 @@ const work: Case = {
       kind: 'stats',
       items: [
         { value: '27+', label: 'Companies HPE acquired since 2017' },
-        { value: '12', label: 'Product designers on my team' },
-        { value: '3', label: 'Countries they worked from: the US, Brazil and Ireland' },
+        { value: '20', label: 'Designers on my team at its peak, across Galway, Bangalore and the Americas' },
+        { value: '17', label: 'When I left: 6 in Galway, 5 in Bangalore and 6 in the Americas' },
       ],
     },
     {

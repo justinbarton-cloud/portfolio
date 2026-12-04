@@ -14,7 +14,8 @@
     "build:public": "node scripts/registry.mjs && PAGES_BASE_PATH=/portfolio next build && node scripts/check-public.mjs",
     "seal": "node scripts/seal.mjs",
     "preview": "node scripts/preview-drafts.mjs && node scripts/registry.mjs && NEXT_PUBLIC_VAULT_DIR=vault-preview next dev",
-    "preview:clean": "node scripts/preview-drafts.mjs --clean && node scripts/registry.mjs"
+    "preview:clean": "node scripts/preview-drafts.mjs --clean && node scripts/registry.mjs",
+    "seal:talk": "node scripts/seal.mjs --talk"
   },
   "dependencies": {
     "next": "16.3.6",

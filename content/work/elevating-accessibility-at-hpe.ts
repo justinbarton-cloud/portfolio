@@ -8,7 +8,7 @@ const work: Case = {
   "summary": "‍Accessibility was not consistently embedded in our design and development practices, resulting in variable outcomes across products and increased risk to our brand, business continuity, and user trust.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
-  "role": "Head of Product Design",
+  "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
   "timeframe": "March 2022 to Dec 2024",
   "date": "2025-01",
   "tags": [

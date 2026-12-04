@@ -8,7 +8,7 @@ const work: Case = {
   "summary": "While the UX Innovation Lab successfully integrated design into early-stage product development, its true impact was demonstrated through tangible design outcomes.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
-  "role": "Head of Product Design",
+  "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
   "timeframe": "June 2023 to Mar 2025",
   "date": "2025-01",
   "tags": [

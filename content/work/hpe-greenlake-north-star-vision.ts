@@ -8,7 +8,7 @@ const work: Case = {
   "summary": "HPE’s GreenLake Platform (GLP) lacked a cohesive design strategy across its suite of applications and services, leading to fragmented user experiences.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
-  "role": "Head of Product Design",
+  "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
   "timeframe": "June 2023 to May 2024",
   "date": "2025-01",
   "tags": [
