@@ -42,6 +42,7 @@ function blocksOf(s: Slide, shown: Set<string>): Block[] {
     case 'section':
       return [
         { kind: 'h', text: s.headline ?? s.label },
+        ...(s.logos?.length === 1 ? [{ kind: 'logos' as const, title: s.logos[0].name, items: s.logos }] : []),
         ...(s.prose ?? []).map((text) => ({ kind: 'p' as const, text })),
         ...(s.fromList && s.points?.length ? [{ kind: 'list' as const, ...(s.numbered ? { ordered: true as const } : {}), items: s.points }] : []),
         ...(s.stats?.length ? [{ kind: 'stats' as const, items: s.stats }] : []),

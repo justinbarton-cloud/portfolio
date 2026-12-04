@@ -67,8 +67,13 @@ export type Impact =
   | { kind: 'expected'; text: string }
   | { kind: 'qualitative'; text: string }
 
-/** One customer on a logo wall. `src` is a logo with a transparent background (SVG best); `note` is a few words, like "Spain, 2024". */
-export type Logo = { name: string; src: string; source: string; note?: string }
+/**
+ * One customer on a logo wall. `src` is a logo with a transparent background
+ * (SVG best) that's free to use, from the customer's own kit or a public
+ * domain file. Without one, the tile sets the name in type rather than borrow
+ * a logo that isn't free. `note` is a few words, like "Spain, 2024".
+ */
+export type Logo = { name: string; src?: string; source: string; note?: string }
 
 /**
  * The body of a case, in reading order. Imported cases arrive as these; new

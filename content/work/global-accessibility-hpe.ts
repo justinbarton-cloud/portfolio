@@ -238,6 +238,33 @@ const work: Case = {
       ],
     },
 
+    { kind: 'h', text: 'The same fix reached customers all over Europe' },
+    {
+      kind: 'p',
+      text: 'Henkel was one customer of many. Every European customer landed on the same platform and the same design system, so the language and formats we fixed once reached all of them. Here are five that HPE named in public between 2024 and January 2026, when I left. Each one’s on GreenLake or HPE Aruba Networking.',
+    },
+    {
+      kind: 'logos',
+      title: 'European customers HPE named while I was there',
+      caption: 'Each logo links to where the customer was named. Henkel, above, is the one I met.',
+      items: [
+        { name: 'Danfoss', src: '/work/global-accessibility-hpe/logos/danfoss.svg', note: 'Denmark, April 2024', source: 'https://e3mag.com/en/danfoss-chooses-hpe-greenlake-for-its-hybrid-cloud-journey/' },
+        {
+          name: 'FC Barcelona',
+          src: '/work/global-accessibility-hpe/logos/fc-barcelona.svg',
+          note: 'Spain, June 2024',
+          source: 'https://markets.financialcontent.com/prnews/article/bizwire-2024-6-11-fc-barcelona-and-hewlett-packard-enterprise-join-forces-to-offer-fans-the-best-customized-espai-bara-experience',
+        },
+        { name: 'Everton', note: 'England, June 2024', source: 'https://www.evertonfc.com/news/2024/june/17/hpe-aruba-networking-to-help-connect-new-everton-stadium/' },
+        { name: 'Barclays', src: '/work/global-accessibility-hpe/logos/barclays.svg', note: 'UK, September 2024', source: 'https://www.datacenterdynamics.com/en/news/barclays-expands-hpe-greenlake-contract/' },
+        {
+          name: 'Nationwide',
+          note: 'UK, November 2024',
+          source: 'https://www.intelligentcio.com/eu/2024/11/19/nationwide-building-society-delivers-on-hybrid-cloud-vision-by-migrating-on-premises-it-estate-to-hpe-greenlake-cloud/',
+        },
+      ],
+    },
+
     { kind: 'h', text: 'What changed' },
     {
       kind: 'p',

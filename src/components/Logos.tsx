@@ -13,7 +13,11 @@ export function LogoTile({ l, size = 'wall', bare }: { l: Logo; size?: 'wall' | 
   return (
     <a href={l.source} target="_blank" rel="noopener noreferrer" className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
       <span className={`grid place-items-center rounded-[min(var(--radius),16px)] bg-white ring-1 ring-rule transition group-hover:ring-ink ${big ? 'h-[150px] px-8' : 'h-24 px-5'}`}>
-        <img src={embedSrc(l.src)} alt={l.name} loading="lazy" className={`w-auto max-w-full object-contain ${big ? 'max-h-[86px]' : 'max-h-12'}`} />
+        {l.src ? (
+          <img src={embedSrc(l.src)} alt={l.name} loading="lazy" className={`w-auto max-w-full object-contain ${big ? 'max-h-[86px]' : 'max-h-12'}`} />
+        ) : (
+          <span className={`text-center font-semibold leading-tight tracking-tight text-[#1b1d22] ${big ? 'text-[34px]' : 'text-[20px]'}`}>{l.name}</span>
+        )}
       </span>
       {bare ? null : (
         <span className={`mt-2 block leading-snug ${big ? 'text-[22px]' : 'text-[14px]'}`}>

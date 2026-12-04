@@ -150,6 +150,9 @@ export function slidesOf(c: Case): Slide[] {
         lede: b.caption,
         notes: `Play the film. ${b.caption ?? b.title}`,
       })
+    } else if (b.kind === 'logos' && b.items.length === 1) {
+      // One logo is its section's mark: it rides along so a talk's reading page can show it there.
+      if (section) section.logos = b.items
     } else if (b.kind === 'logos' && b.items.length > 1) {
       // One logo is a section's mark and stays on the page; a wall gets its own slide.
       add({
