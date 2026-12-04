@@ -165,7 +165,7 @@ function Visual({ b }: { b: Block }) {
           <Embed src={b.src} w={b.w} h={b.h} title={b.title} className="rounded-[var(--radius)] bg-raised ring-1 ring-rule" />
           <figcaption className="mx-auto mt-3 flex max-w-[40rem] flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[15px] leading-relaxed text-ink-faint">
             <span className="min-w-0 flex-1">{b.caption}</span>
-            <FullSize src={b.src} w={b.w} h={b.h} title={b.title} />
+            <FullSize src={b.src} title={b.title} />
           </figcaption>
         </figure>
       )
