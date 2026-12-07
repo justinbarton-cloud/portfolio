@@ -43,7 +43,11 @@ through (CSS scroll-driven animation, static where unsupported), Field a 16 step
 sequencer, Paper window light, Fall a low sun through leaves, Deck two stage
 beams. Light stays faint where the words are, dims in light mode, and stops
 moving under reduced motion. Paper's window is light and shade, never a
-glow, because e-paper doesn't glow.
+glow, because e-paper doesn't glow. Light mode draws each room as it looks by
+day rather than dimming the night: a glow can't show on a lit page, only its
+blurred edge, which reads as a smudge. So Showroom by day is a white gallery
+with crisp fixture housings overhead and nothing behind the words, and Deck
+has the house lights up, its beams off and the cyc washed in its two colours.
 
 Showroom (after Tesla), Field (after Teenage Engineering's OP-1 field) and
 Paper (after reMarkable) borrow a feeling from a product, never a logo or an
@@ -159,8 +163,10 @@ file, which makes an arrangement the saved talk for everyone.
 Nothing on a case page is only text. `src/components/CaseBody.tsx` picks a
 layout from what each section holds: a run of one-paragraph sections sits
 side by side as cards, a section with one picture puts its words beside it
-(alternating sides), and pictures, films and live prototypes run wider than
-the text. Write the body to suit it:
+(text left, picture right, every time), and pictures, films and live
+prototypes run the full width. Every word starts on one left edge, the title's,
+and nothing in a case is centered; About runs on one grid the same way. Write
+the body to suit it:
 
 - Prefer a list to a paragraph of three things. Give every item a lead and
   the list renders as cards; set `ordered` and it renders as big numbered

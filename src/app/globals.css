@@ -360,11 +360,24 @@ html[data-theme="showroom"] .light {
     linear-gradient(to top, color-mix(in oklab, var(--action) calc(var(--k) * 13%), transparent), transparent 34vh),
     linear-gradient(to bottom, color-mix(in oklab, var(--glow) calc(var(--k) * 5%), transparent), transparent 30vh);
 }
-/* By day the ceiling is white too, so a fixture shows as its housing. */
+/* By day the room is a white gallery. A lit fixture can't glow against a
+   lit ceiling, so it shows as what it is, a crisp housing set into the
+   plaster, with no halo. The warm wall washers and the reflections in the
+   floor only show in the dark, so they're off, and the floor is just a
+   floor: a little deeper in tone where it meets the page's foot. */
 html[data-mode="light"][data-theme="showroom"] .light {
-  --fixture: color-mix(in oklab, var(--ink) 8%, transparent);
-  --halo: color-mix(in oklab, var(--ink) 2.5%, transparent);
-  --reflect: color-mix(in oklab, var(--ink) 4%, transparent);
+  --fixture: color-mix(in oklab, var(--ink) 6%, transparent);
+  --halo: transparent;
+  --reflect: transparent;
+  background: linear-gradient(to top, color-mix(in oklab, var(--ink) 4%, transparent), transparent 26vh);
+}
+html[data-mode="light"][data-theme="showroom"] .light i:nth-child(2),
+html[data-mode="light"][data-theme="showroom"] .light i:nth-child(3),
+html[data-mode="light"][data-theme="showroom"] .motif::after { display: none; }
+/* Only the near rows show, overhead, so none of them sit behind the words. */
+html[data-mode="light"][data-theme="showroom"] .light i:nth-child(1) {
+  -webkit-mask: linear-gradient(to bottom, #000 0, #000 14%, transparent 34%);
+  mask: linear-gradient(to bottom, #000 0, #000 14%, transparent 34%);
 }
 /* The ceiling and the floor: two planes, turned flat, running away from you. */
 html[data-theme="showroom"] .light i:nth-child(1),
@@ -650,6 +663,21 @@ html[data-mode="light"][data-theme="deck"] .light i:nth-child(3) { mix-blend-mod
 @keyframes pool-b {
   from { transform: translateX(-18vw); }
   to { transform: translateX(10vw); }
+}
+/* By day the house lights are up. A beam only shows in haze in the dark,
+   so the beams, their fixtures and the drifting spots are off, and what's
+   left is the stage's white back wall (the cyc) washed from the floor in
+   the deck's two gel colours, the way a lit stage looks with the house up. */
+html[data-mode="light"][data-theme="deck"] .light::before,
+html[data-mode="light"][data-theme="deck"] .light::after,
+html[data-mode="light"][data-theme="deck"] .light i,
+html[data-mode="light"][data-theme="deck"] .motif::before,
+html[data-mode="light"][data-theme="deck"] .motif::after { display: none; }
+html[data-mode="light"][data-theme="deck"] .light {
+  background:
+    radial-gradient(70% 46vh at 12% 100%, color-mix(in oklab, var(--accent) 15%, transparent), transparent),
+    radial-gradient(70% 40vh at 92% 100%, color-mix(in oklab, var(--accent-alt) 13%, transparent), transparent),
+    linear-gradient(to top, color-mix(in oklab, var(--accent) 5%, transparent), transparent 40vh);
 }
 
 @media (prefers-reduced-motion: reduce) {

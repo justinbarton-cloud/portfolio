@@ -37,7 +37,7 @@ export function Logos({ items, caption }: { items: Logo[]; caption?: string }) {
       </div>
     )
   return (
-    <figure className="mx-auto max-w-[1160px] py-2">
+    <figure className="py-2">
       <ul className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
         {items.map((l) => (
           <li key={l.name}>
@@ -45,7 +45,7 @@ export function Logos({ items, caption }: { items: Logo[]; caption?: string }) {
           </li>
         ))}
       </ul>
-      {caption ? <figcaption className="mx-auto mt-5 max-w-[40rem] text-[15px] leading-relaxed text-ink-faint">{caption}</figcaption> : null}
+      {caption ? <figcaption className="mt-5 max-w-[40rem] text-[15px] leading-relaxed text-ink-faint">{caption}</figcaption> : null}
     </figure>
   )
 }

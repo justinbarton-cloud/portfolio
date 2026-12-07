@@ -79,7 +79,7 @@ export default async function CasePage({ params }: PageProps<'/work/[id]'>) {
       <article className="mx-auto mt-16 max-w-[1240px] px-6 sm:px-10">
         {c.body ? <CaseBody blocks={c.body} /> : null}
         {c.team?.length ? (
-          <section className="mx-auto mt-16 max-w-[40rem]">
+          <section className="mt-16 max-w-[40rem]">
             <h2 className="display text-[28px] text-ink sm:text-[32px]">The team</h2>
             <ul className="mt-6">
               {c.team.map((m) => (
@@ -95,7 +95,7 @@ export default async function CasePage({ params }: PageProps<'/work/[id]'>) {
           </section>
         ) : null}
         {c.source ? (
-          <p className="mx-auto mt-12 max-w-[40rem] text-[15px] text-ink-faint">
+          <p className="mt-12 max-w-[40rem] text-[15px] text-ink-faint">
             First published on <a href={c.source} className="underline hover:text-ink">my Webflow site</a>.
           </p>
         ) : null}

@@ -18,7 +18,7 @@ import { Stage } from '../Stage'
  */
 type Props = { title: string; slides: Slide[]; onPresent: () => void }
 
-const textCol = 'mx-auto max-w-[40rem]'
+const textCol = 'max-w-[40rem]'
 
 /** "A team of leads: a design lead close to..." becomes a card led by "A team of leads", when every point reads that way. */
 type Point = { lead?: string; text: string }
@@ -102,7 +102,7 @@ export function TalkPage({ title, slides, onPresent }: Props) {
       const pic = s.picture && !later[i].has(s.picture.src) && !shown.has(s.picture.src) ? s.picture : undefined
       if (pic) shown.add(pic.src)
       out.push(
-        <header key={s.key} className="mx-auto max-w-[1160px] border-t border-rule pt-14">
+        <header key={s.key} className="border-t border-rule pt-14">
           <p className="kicker">{s.eyebrow}</p>
           <h2 className="display mt-3 max-w-[22ch] text-[36px] text-ink sm:text-[48px]">{s.headline}</h2>
           {s.lede ? <p className="mt-5 max-w-[38em] text-[20px] leading-relaxed text-ink-soft">{s.lede}</p> : null}
@@ -139,7 +139,7 @@ export function TalkPage({ title, slides, onPresent }: Props) {
     } else if (s.kind === 'title') {
       flush(s.key)
       out.push(
-        <section key={s.key} className="mx-auto max-w-[1160px] border-t border-rule pt-14">
+        <section key={s.key} className="border-t border-rule pt-14">
           <h2 className="display max-w-[22ch] text-[36px] text-ink sm:text-[48px]">{s.headline}</h2>
           {s.lede ? <p className="mt-5 max-w-[38em] text-[20px] leading-relaxed text-ink-soft">{s.lede}</p> : null}
           {s.notes ? <div className="mt-8 max-w-[40rem] space-y-5"><Paras text={s.notes} /></div> : null}

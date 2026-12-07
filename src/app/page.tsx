@@ -80,11 +80,11 @@ export default function Home() {
           {about.experience.map((e) => (
             <li
               key={e.company + e.title}
-              className="grid gap-1 border-t border-rule py-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_8rem] sm:gap-8"
+              className="grid gap-1 border-t border-rule py-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_12.5rem] sm:gap-8"
             >
               <span className="text-[18px] font-semibold text-ink">{e.company}</span>
               <span className="text-[17px] text-ink-soft">{e.title}</span>
-              <span className="text-[16px] text-ink-faint sm:text-right">{e.years}</span>
+              <span className="text-[16px] text-ink-faint sm:whitespace-nowrap sm:text-right">{e.years}</span>
             </li>
           ))}
         </ol>
