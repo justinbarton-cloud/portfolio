@@ -4,8 +4,8 @@ import type { Case } from '../types'
 // Edit freely: the importer won't overwrite this file without --force.
 const work: Case = {
   "id": "scaling-with-the-hpe-design-system",
-  "title": "Scaling with the HPE Design System",
-  "summary": "HPE's GreenLake Platform faced significant challenges in maintaining a cohesive and intuitive user experience across a diverse product portfolio, particularly following multiple acquisitions.",
+  "title": "Helping HPE product teams adopt one design system",
+  "summary": "Not every acquired product could use the same front-end framework. We offered three ways in: Figma assets for design, React components where teams could use them, and shared design tokens where they couldn't.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
   "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
@@ -24,19 +24,19 @@ const work: Case = {
   "body": [
     {
       "kind": "h",
-      "text": "Problem Statement"
+      "text": "Acquired products needed different routes into the system"
     },
     {
       "kind": "p",
-      "text": "HPE's GreenLake Platform faced significant challenges in maintaining a cohesive and intuitive user experience across a diverse product portfolio, particularly following multiple acquisitions. The fragmented design approaches across different products led to increased complexity in user workflows, requiring costly development workarounds and resulting in a disjointed experience. This fragmentation made it difficult for users to fully perceive the value of HPE’s cloud services portfolio, it was \"death by a thousand cuts.\" The lack of design alignment across product lines also slowed down feature development and made cross-product integration cumbersome."
+      "text": "A single component library didn't match every team's stack, and acquisitions kept adding products with their own design approaches. Users got a disjointed experience. If adoption meant a UI rewrite, teams had good reasons to defer it."
     },
     {
       "kind": "h",
-      "text": "Solution"
+      "text": "Give teams a choice without losing the shared rules"
     },
     {
       "kind": "p",
-      "text": "As the Head of Product Design for HPE's GreenLake Platform, I partnered with the Head of the Design System team to drive the evolution and adoption of the HPE Design System. While my team focused on product design for the GreenLake Platform, his team was responsible for the development, implementation, and lifecycle management of the design system. Our close collaboration ensured that the design system evolved in alignment with platform product strategy needs while also supporting the broader organization. I played a key role in integrating the design system into our product design workflow, leveraging Figma components to streamline all stages of design deliverables."
+      "text": "I partnered with the head of the HPE Design System. His team owned the library and its releases. Mine owned product design for the GreenLake Platform. We worked so the system followed the platform's product strategy and still served the wider organization. I also brought the system's Figma components into our design workflow."
     },
     {
       "kind": "figure",
@@ -45,32 +45,32 @@ const work: Case = {
         "w": 2106,
         "h": 447,
         "alt": "",
-        "caption": "Design System components can be templated, for example the standardized global header that ensures consistent top-level navigation and context across all HPE products. For more details see design-system.hpe.design."
+        "caption": "The standardized global header, a templated design system component that gives every HPE product the same top-level navigation. More at design-system.hpe.design."
       }
     },
     {
       "kind": "h",
-      "text": "Execution"
+      "text": "Three ways in"
     },
     {
       "kind": "list",
       "ordered": true,
       "items": [
         {
-          "lead": "Instrumenting the Design System in Product Design Workflows",
-          "text": "We integrated Figma components into our product design process, ensuring that designers could rapidly produce high-quality, consistent design deliverables at all stages, from wireframes to final specs."
+          "lead": "Figma in the design workflow",
+          "text": "We brought Figma components into our product design process, so designers worked from the same pieces from wireframes to final specs."
         },
         {
-          "lead": "Developing React-Based UI Components & Design Tokens",
-          "text": "The system provided a React-based component library to accelerate development and maintain design consistency. For teams with different tech stacks, we implemented a token-based approach to align styles to the design system without requiring a complete UI framework overhaul."
+          "lead": "React components",
+          "text": "For React products, teams could use the components directly."
         },
         {
-          "lead": "Ongoing Advocacy & Integration",
-          "text": "As acquisitions are a continuous reality for a Fortune 500 technology company, we focused on aligning product and design teams across business units to adopt our design system. This included promoting Figma as the shared design platform, ensuring adoption of the React library where possible, and aligning styles through design tokens where direct component usage was not feasible. Collaboration with brand teams was also essential, as system updates needed to reflect evolving brand guidelines."
+          "lead": "Tokens for other stacks",
+          "text": "For other stacks, shared tokens carried decisions such as color and type without a framework change."
         },
         {
-          "lead": "Cross-Functional Collaboration",
-          "text": "Scaling a design system at the enterprise level required engagement across multiple functions. This meant working closely with Product Design, Engineering, Product Management, and Brand/Marketing teams to drive adoption, ensure alignment, and facilitate continuous iteration based on real-world needs."
+          "lead": "The system team and Brand",
+          "text": "We worked with Product Design, Engineering, Product Management, and Brand to keep the library current. System updates had to reflect evolving brand guidelines and what teams needed in practice."
         }
       ]
     },
@@ -81,31 +81,27 @@ const work: Case = {
         "w": 2075,
         "h": 490,
         "alt": "",
-        "caption": "This is a snapshot of the extensive Figma components, templates and icons available to product designers in Figma."
+        "caption": "Figma components, templates, and icons available to product teams."
       }
     },
     {
       "kind": "h",
-      "text": "Results"
+      "text": "What teams could adopt"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Stronger UX Consistency",
-          "text": "By centralizing design decisions within the HPE Design System, we reduced inconsistencies across the product portfolio, improving user experience coherence and usability."
+          "lead": "A part before the whole",
+          "text": "Teams could adopt part of the system before they could adopt all of it."
         },
         {
-          "lead": "Improved Efficiency",
-          "text": "Product designers and engineers could move faster with ready-to-use components and tokens, reducing redundant work and accelerating feature delivery."
+          "lead": "One source for decisions",
+          "text": "Design decisions lived in the system, so acquired products and GreenLake teams started from the same components and tokens."
         },
         {
-          "lead": "Greater Adoption & Alignment",
-          "text": "The design system became the foundation for collaboration between product teams, helping acquired products integrate into the GreenLake ecosystem more seamlessly."
-        },
-        {
-          "lead": "Scalability & Evolution",
-          "text": "Through continuous iteration and a structured governance model, the design system evolved alongside the business, supporting new initiatives and emerging needs."
+          "lead": "A way to feed back",
+          "text": "Teams had a way to tell the system team what was missing."
         }
       ]
     },
@@ -116,27 +112,27 @@ const work: Case = {
         "w": 1213,
         "h": 847,
         "alt": "",
-        "caption": "All Design System components are developed in fully functional, accessible and tested React-based code. This allows for a more seamless transition from design to development."
+        "caption": "The React components behind the system, built as working, accessible, tested code."
       }
     },
     {
       "kind": "h",
-      "text": "Key Learnings"
+      "text": "What I learned"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "A Design System is a Product",
-          "text": "At enterprise scale, a design system must be treated as a standalone product with its own product development lifecycle (PDL). This ensures it remains a living system that can adapt to the fast-paced nature of enterprise software development."
+          "lead": "Treat the system as a product",
+          "text": "At enterprise scale it needs its own product development lifecycle, so it keeps up with how fast enterprise software moves."
         },
         {
-          "lead": "Cross-Team Collaboration is Critical",
-          "text": "Adoption doesn’t happen in a silo. Success requires ongoing alignment across product design, engineering, product management, brand, and marketing teams to drive continuous improvements and maintain a shared vision."
+          "lead": "Plan adoption as product work",
+          "text": "Offer a path that fits the team's stack, say what it won't deliver, and give the team a way to feed back what's missing. Adoption took ongoing alignment across design, engineering, product management, and brand."
         },
         {
-          "lead": "Flexibility Enables Adoption",
-          "text": "By providing multiple integration paths (React components, design tokens, and Figma assets), we enabled teams with different tech stacks and workflows to adopt the system in ways that best fit their needs."
+          "lead": "Offer more than one way in",
+          "text": "Figma assets, React components, and tokens let teams with different stacks take what fit."
         }
       ]
     },
@@ -147,12 +143,12 @@ const work: Case = {
         "w": 1475,
         "h": 994,
         "alt": "",
-        "caption": "A glimpse of the comprehensive guidelines that support designers and developers in implementing the design system effectively."
+        "caption": "The design system's guidelines for designers and developers."
       }
     },
     {
       "kind": "p",
-      "text": "The HPE Design System has become an essential tool in scaling product design, balancing innovation with consistency, and enabling teams to deliver high-quality user experiences across HPE’s cloud services portfolio."
+      "text": "We didn't ask every team to adopt everything at once. We asked each to start where its stack allowed."
     }
   ],
   "source": "https://justinbarton.webflow.io/projects/scaling-with-the-hpe-design-system"

@@ -4,8 +4,8 @@ import type { Case } from '../types'
 // Edit freely: the importer won't overwrite this file without --force.
 const work: Case = {
   "id": "establishing-a-ux-innovation-lab",
-  "title": "Establishing a UX Innovation Lab",
-  "summary": "HPE faced a lack of alignment between innovation-driven initiatives and design resources, resulting in fragmented efforts and missed opportunities to integrate user-centered design into early-stage product development.",
+  "title": "Giving design a role before HPE committed to building",
+  "summary": "I founded a UX Innovation Lab inside Product Design so designers could work with engineering incubation before a technical proposal became a product commitment.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
   "role": "Head of UX Innovation Lab",
@@ -24,19 +24,19 @@ const work: Case = {
   "body": [
     {
       "kind": "h",
-      "text": "Problem Statement"
+      "text": "Design arrived after the problem was set"
     },
     {
       "kind": "p",
-      "text": "HPE faced a lack of alignment between innovation-driven initiatives and design resources, resulting in fragmented efforts and missed opportunities to integrate user-centered design into early-stage product development. Despite robust engineering and technical incubation efforts, design was often brought in late, if at all, limiting its ability to influence innovation strategy or execution."
+      "text": "Engineering had a way to explore new technology. Designers often arrived after the problem had already been defined, or not at all. That limited what design could shape."
     },
     {
       "kind": "h",
-      "text": "Solution"
+      "text": "A lab where designers help choose the problems"
     },
     {
       "kind": "p",
-      "text": "To address this challenge, I spearheaded the creation of the UX Innovation Lab within the Product Design team. The lab was designed to align with stakeholders across Tech Incubation, the Customer Technology Advisory Board (CTAB), and Engineering with a dedicated framework for product design innovation to become part of the larger pan-HPE innovation program. This included operationalizing the lab with a clear charter, defining OKRs, and implementing a rotational model for designer involvement."
+      "text": "I set up the lab inside Product Design, working with Tech Incubation, Engineering, and the Customer Technology Advisory Board. Designers could help decide which problems were worth building for. The lab joined the larger pan-HPE innovation program."
     },
     {
       "kind": "figure",
@@ -45,82 +45,78 @@ const work: Case = {
         "w": 1998,
         "h": 1117,
         "alt": "",
-        "caption": "This slide shows the final operational model of the UX Innovation Lab."
+        "caption": "A slide showing the final operating model of the UX Innovation Lab."
       }
     },
     {
       "kind": "h",
-      "text": "Execution"
+      "text": "How we ran it"
     },
     {
       "kind": "list",
       "ordered": true,
       "items": [
         {
-          "lead": "Developing the Framework",
-          "text": "I collaborated with key stakeholders to identify gaps in the current process and define a vision for the lab. I developed a charter outlining objectives, principles, and success metrics."
+          "lead": "Write the charter",
+          "text": "I worked with stakeholders to find gaps in the process, then wrote a charter with objectives, principles, and success metrics."
         },
         {
-          "lead": "Setting Goals and Metrics",
-          "text": "The lab’s OKRs focused on integrating design earlier in the innovation lifecycle, ensuring design participation in at least 50% of innovation projects within the first year, and delivering prototypes that could accelerate decision-making."
+          "lead": "Set the goals",
+          "text": "The OKRs aimed to bring design in earlier, to have design on at least 50% of innovation projects in the first year, and to deliver prototypes that sped up decisions."
         },
         {
-          "lead": "Creating a Rotational Model",
-          "text": "To maximize engagement and exposure, we implemented a rotational model that allowed designers to participate in lab initiatives while balancing their ongoing product design responsibilities."
+          "lead": "Rotate designers",
+          "text": "A rotation let designers join lab work without leaving their product teams."
         },
         {
-          "lead": "Building Cross-Functional Alignment",
-          "text": "Involving designers directly in scrum teams, and in the regular program checkpoints to ensure alignment on priorities and expectations. Workshops and co-design sessions were introduced to foster collaboration and shared understanding earlier in the program lifecycle."
+          "lead": "Join the teams",
+          "text": "Designers sat in scrum teams and program checkpoints. We added workshops and co-design sessions so people shared an understanding earlier. Each designer's job was to bring user evidence or a prototype to the next decision."
         },
         {
-          "lead": "Operationalizing Processes",
-          "text": "The lab introduced streamlined workflows for project intake, prioritization, and resource allocation, ensuring scalability and consistent outcomes."
+          "lead": "Set up intake",
+          "text": "We set up intake, prioritization, and resource allocation so the work ran the same way each time."
         }
       ]
     },
     {
       "kind": "h",
-      "text": "Results"
+      "text": "What the lab gave teams"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Increased Design Participation",
-          "text": "Achieved 50% team participation in the lab’s first year, exceeding expectations and fostering widespread buy-in."
+          "lead": "Participation",
+          "text": "The first-year goal counted projects: design on at least 50% of them. The result counts people: 50% of the design team took part in the lab that year."
         },
         {
-          "lead": "Accelerated Innovation",
-          "text": "Delivered prototypes and early-stage concepts that influenced strategic decisions and secured stakeholder investment in new ideas."
+          "lead": "A way to test early",
+          "text": "Teams could test an idea with a prototype before committing more engineering time."
         },
         {
-          "lead": "Enhanced Collaboration",
-          "text": "Strengthened relationships between design, engineering, and innovation teams, establishing design as a core contributor to the innovation ecosystem."
-        },
-        {
-          "lead": "Recognition",
-          "text": "The lab was recognized as a model for cross-functional collaboration, driving meaningful innovation outcomes and influencing HPE’s approach to early-stage product development."
+          "lead": "A route into early work",
+          "text": "Product designers got a way into early-stage work without a permanently separate team."
         }
       ]
     },
     {
       "kind": "h",
-      "text": "Key Learnings"
+      "text": "What I learned"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Start with a Shared Vision",
-          "text": "Aligning on a clear charter and goals was critical to gaining cross-functional support and defining the lab’s purpose."
+          "lead": "Start with a shared vision",
+          "text": "A clear charter and goals brought cross-functional support and gave the lab its purpose."
         },
         {
-          "lead": "Empower Designers",
-          "text": "Providing designers with opportunities to influence innovation efforts not only improved project outcomes but also enhanced team morale and skill development."
+          "lead": "Give designers a say",
+          "text": "Letting designers shape innovation work helped morale, and it built their skills."
         },
         {
-          "lead": "Iterate and Adapt",
-          "text": "Regular feedback loops allowed us to refine the lab’s processes and ensure it remained aligned with organizational needs and priorities."
+          "lead": "Iterate",
+          "text": "Regular feedback loops let us refine the lab's processes as the organization's needs changed."
         }
       ]
     },
@@ -131,12 +127,12 @@ const work: Case = {
         "w": 2001,
         "h": 1121,
         "alt": "",
-        "caption": "This slide shows our process of progressive iteration and user feedback in the UX Innovation Lab."
+        "caption": "A slide showing the lab's process of progressive iteration and user feedback."
       }
     },
     {
       "kind": "p",
-      "text": "The UX Innovation Lab exemplifies how intentional design leadership can transform innovation processes and elevate the role of design within a technology organization."
+      "text": "The rotation worked as a staffing decision. Teams could bring design in when there was a real question to answer."
     },
     {
       "kind": "p",

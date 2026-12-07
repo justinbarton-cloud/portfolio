@@ -9,10 +9,10 @@ export const about = {
   name: 'Justin Barton',
   role: 'Associate Director, User Design',
   company: 'Toast',
-  headline: 'I empower design teams to deliver product impact.',
+  headline: 'I lead design for products that have to work across teams, devices, and markets.',
   intro:
-    'I create the conditions for designers to do their best work, by leading with clarity, creativity and focused energy. My teams craft product experiences that drive user value and business outcomes.',
-  bio: 'With over 20 years of experience driving design innovation, I’ve worked in environments where ideas and impact thrive.',
+    'At Toast, I lead design for the systems restaurants use to manage menus and take orders. At HPE, I led the team making acquired products work together in one cloud platform. In both jobs I decided what should work the same everywhere and where customers need something different.',
+  bio: 'I started in visual design and front-end development. I still build prototypes because they make a disagreement concrete. Can a server hit that button during a rush? Can an acquired product use the same navigation and keep what makes it useful? I make room for my designers to answer those questions and carry the work through.',
   location: 'Sturbridge, Massachusetts',
   /**
    * Justin's portrait, from ~/Documents/Personal/photos/profile-photo.jpg.
@@ -24,8 +24,8 @@ export const about = {
    * site. No names for the kids.
    */
   home: {
-    heading: 'My greatest inspiration comes from home.',
-    text: 'My family and the small, meaningful moments that make life truly fulfilling.',
+    heading: 'Outside work',
+    text: 'A few moments with my family, at home and away.',
     photos: [
       {
         src: '/people/family/home-sunset.jpg',
@@ -61,9 +61,8 @@ export const about = {
 
   /** Newest first. `years` is as written. */
   experience: [
-    // Start date not on record yet. Justin to supply.
-    { company: 'Toast', title: 'Associate Director, User Design', years: 'Now' },
-    { company: 'Hewlett Packard Enterprise', title: 'Head of Product Design', years: '2017 to 2025' },
+    { company: 'Toast', title: 'Associate Director, User Design', years: 'January 2026 to present' },
+    { company: 'Hewlett Packard Enterprise', title: 'Head of Product Design', years: '2017 to January 2026' },
     { company: 'HPE SimpliVity', title: 'Lead UX Designer and Front-End Developer', years: '2015 to 2017' },
     { company: 'Staples', title: 'Lead Visual UX Designer', years: '2014 to 2015' },
     { company: 'Nowspeed', title: 'Creative Director', years: '2007 to 2014' },
@@ -124,7 +123,7 @@ export const about = {
 
 /** The chapters of the career, newest first. */
 export const chapters = [
-  { id: 'toast', name: 'Toast', span: 'Now', blurb: 'Point of sale design, platform foundations and the POS design org.' },
-  { id: 'hpe', name: 'Hewlett Packard Enterprise', span: '2015 to 2025', blurb: 'Head of Product Design for the GreenLake platform, from SimpliVity on.' },
+  { id: 'toast', name: 'Toast', span: 'January 2026 to present', blurb: 'Design for the point of sale, menu management, and the systems behind both.' },
+  { id: 'hpe', name: 'Hewlett Packard Enterprise', span: '2015 to January 2026', blurb: 'From SimpliVity to leading product design for HPE GreenLake, a hybrid cloud platform.' },
   { id: 'earlier', name: 'Earlier', span: '2003 to 2015', blurb: 'Staples, Nowspeed and Snowbound Software.' },
 ] as const

@@ -4,8 +4,8 @@ import type { Case } from '../types'
 // Edit freely: the importer won't overwrite this file without --force.
 const work: Case = {
   "id": "driving-inclusivity-and-scaling-globally",
-  "title": "Driving Inclusivity & Scaling Globally",
-  "summary": "Scaling a design team across eight time zones posed significant challenges for synchronous collaboration and maintaining a consistent team culture.",
+  "title": "Leading a design team across eight time zones",
+  "summary": "I grew a design team to 20 across Galway, Bangalore and the Americas. I grouped designers by overlapping hours, asked senior designers to lead the groups, and moved routine collaboration into shared documents.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
   "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
@@ -24,19 +24,19 @@ const work: Case = {
   "body": [
     {
       "kind": "h",
-      "text": "Problem Statement:‍"
+      "text": "One meeting time always leaves someone at the edge of the day"
     },
     {
       "kind": "p",
-      "text": "Scaling a design team across eight time zones posed significant challenges for synchronous collaboration and maintaining a consistent team culture. The team needed a model that enabled autonomy, fostered inclusivity, and supported rapid growth without over-reliance on synchronous workflows."
+      "text": "The team needed time together for critique. A single meeting schedule would always put someone at the edge of their day."
     },
     {
       "kind": "h",
-      "text": "Solution:‍"
+      "text": "Small groups with overlapping hours"
     },
     {
       "kind": "p",
-      "text": "To meet these challenges, I introduced Design Pods, geo-diverse groups of designers working within overlapping time zones, and prioritized async design workflows. This strategy empowered senior designers, strengthened inclusivity, and ensured a collaborative, scalable design process that could thrive in a globally distributed environment."
+      "text": "I set up small groups of designers with overlapping hours. We used the time together for work that benefited from discussion, and we wrote down the rest."
     },
     {
       "kind": "h",
@@ -44,32 +44,28 @@ const work: Case = {
     },
     {
       "kind": "h",
-      "text": "1. Scaling Through Design Pods"
+      "text": "1. Work in overlapping hours"
     },
     {
       "kind": "p",
-      "text": "Design Pods were at the core of the solution. These small, time-zone-aligned groups addressed time zone challenges while maintaining the creative energy of synchronous collaboration."
+      "text": "I grouped designers into pods by overlapping work hours. Nobody had to stretch their day to join. Senior designers led critiques, design jams and workshops within each pod."
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Time Zone Alignment",
-          "text": "Designers were grouped by overlapping work hours, ensuring effective collaboration without extending workdays."
+          "lead": "Grouped by hours",
+          "text": "Overlapping work hours decided who sat in a pod."
         },
         {
-          "lead": "Empowered Leadership",
-          "text": "Senior designers within pods were encouraged to lead, enabling localized decision-making and distributed leadership."
+          "lead": "Senior designers led",
+          "text": "They made local decisions and grew as leaders."
         },
         {
-          "lead": "Focused Collaboration",
-          "text": "Pods prioritized synchronous activities that benefited from live input, such as critiques, design jams, and iterative workshops."
+          "lead": "Live time for live work",
+          "text": "Critiques, design jams and workshops, where live input helps most."
         }
       ]
-    },
-    {
-      "kind": "p",
-      "text": "This model not only addressed the geographic realities of the team but also created leadership opportunities, fostering growth and ownership within the team."
     },
     {
       "kind": "figure",
@@ -83,47 +79,32 @@ const work: Case = {
     },
     {
       "kind": "h",
-      "text": "2. Async-First Collaboration"
+      "text": "2. Write decisions down"
     },
     {
       "kind": "p",
-      "text": "To complement the pods, I shifted adaptable design ceremonies to async formats to maximize participation across time zones."
+      "text": "We used FigJam, Figma, shared documents and Slack for updates, retrospectives and ideas people could respond to on their own schedules."
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Async Design Ceremonies",
-          "text": "Retrospectives, brainstorming sessions, and status updates were conducted using FigJam, Figma, shared documents, and Slack threads."
+          "lead": "Async ceremonies",
+          "text": "Retrospectives, brainstorms and status updates ran in FigJam, Figma, shared documents and Slack threads."
         },
         {
-          "lead": "Autonomous Decision-Making",
-          "text": "Designers were empowered to move projects forward without delays, reducing dependencies on synchronous feedback."
+          "lead": "Decisions without delay",
+          "text": "Designers moved projects forward without waiting on live feedback."
         }
       ]
-    },
-    {
-      "kind": "p",
-      "text": "By leveraging async tools and workflows, the team maintained momentum while improving accessibility and inclusivity in decision-making."
     },
     {
       "kind": "h",
-      "text": "3. Measuring and Iterating on Success"
+      "text": "3. Check with the team"
     },
     {
       "kind": "p",
-      "text": "Throughout the scaling process, I collected feedback through surveys and team health assessments to gauge the impact of these changes."
-    },
-    {
-      "kind": "list",
-      "items": [
-        {
-          "text": "A survey revealed high satisfaction with the pod-based model and the effectiveness of async ceremonies."
-        },
-        {
-          "text": "In HPE's annual survey, my team rated me 94% favorable on People Leader Effectiveness, reflecting strong alignment, empowerment, and inclusion."
-        }
-      ]
+      "text": "After a full planning cycle, I asked what was working and what needed to change."
     },
     {
       "kind": "figure",
@@ -132,7 +113,7 @@ const work: Case = {
         "w": 1722,
         "h": 968,
         "alt": "",
-        "caption": "We surveyed the team after running design pods for a full Program Increment (PI) to look for opportunities to improve and iterate."
+        "caption": "Team feedback after a full cycle of working in pods."
       }
     },
     {
@@ -148,24 +129,7 @@ const work: Case = {
     },
     {
       "kind": "p",
-      "text": "The introduction of Design Pods and async-first workflows transformed the team’s global collaboration approach, leading to measurable outcomes:"
-    },
-    {
-      "kind": "list",
-      "items": [
-        {
-          "lead": "Improved Agility",
-          "text": "Teams delivered high-quality work despite time zone constraints, becoming more adaptable and autonomous."
-        },
-        {
-          "lead": "Leadership Development",
-          "text": "Senior designers thrived in leadership roles within pods, expanding their impact and expertise."
-        },
-        {
-          "lead": "Team Inclusivity",
-          "text": "Designers felt empowered to contribute meaningfully, regardless of location, fostering a stronger sense of belonging."
-        }
-      ]
+      "text": "At peak, 20 designers worked across eight time zones. Senior designers led the pods, and the rest of the team could contribute without waiting for an all-team meeting. In HPE’s annual survey, my team rated people leader effectiveness 94% favorable."
     },
     {
       "kind": "figure",
@@ -174,12 +138,8 @@ const work: Case = {
         "w": 1568,
         "h": 513,
         "alt": "",
-        "caption": "Design pods had a strong positive influence on our team's engagement as demonstrated in our annual People Leader Effectiveness Survey."
+        "caption": "Highlights from HPE’s annual People Leader Effectiveness survey."
       }
-    },
-    {
-      "kind": "p",
-      "text": "By addressing the challenges of global distribution with innovative, inclusive practices, I ensured the team could scale sustainably while maintaining its creative momentum."
     }
   ],
   "source": "https://justinbarton.webflow.io/projects/driving-inclusivity-and-scaling-globally"

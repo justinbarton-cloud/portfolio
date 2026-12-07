@@ -4,8 +4,8 @@ import type { Case } from '../types'
 // Edit freely: the importer won't overwrite this file without --force.
 const work: Case = {
   "id": "services-centric-ux-architecture",
-  "title": "Services-Centric UX Architecture",
-  "summary": "HPE’s GreenLake Platform faced a critical challenge with its UX architecture.",
+  "title": "From a launch page to a service catalog",
+  "summary": "GreenLake sent users out to separate applications. Product, Design, and Platform Architecture built a common way to find and subscribe to services, backed by a central registry.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
   "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
@@ -24,11 +24,11 @@ const work: Case = {
   "body": [
     {
       "kind": "h",
-      "text": "Problem Statement:"
+      "text": "The home page was a row of Launch buttons"
     },
     {
       "kind": "p",
-      "text": "HPE’s GreenLake Platform faced a critical challenge with its UX architecture. The platform experience lacked clarity, which made it difficult for users to navigate and discover services. This challenge became particularly evident during live customer demos and conferences, where showcasing HPE GreenLake's new capabilities in a coherent on-stage demo was nearly impossible. Additionally, the architecture struggled with scalability, limiting its ability to accommodate a growing portfolio of services and meet evolving customer needs. Concerns from customers and partners about the platform’s long-term viability and competitiveness were mounting, particularly in comparison to leading public cloud providers like AWS, Azure, and GCP."
+      "text": "The home page was a row of Launch buttons. Customers had to know which application to open, and each new service added another destination. Live demos at customer events had no coherent story to tell."
     },
     {
       "kind": "figure",
@@ -37,16 +37,16 @@ const work: Case = {
         "w": 1920,
         "h": 1459,
         "alt": "",
-        "caption": "The initial platform was a link-and-launch to separate application experiences."
+        "caption": "The original platform: link and launch to separate application experiences."
       }
     },
     {
       "kind": "h",
-      "text": "Solution:"
+      "text": "Start from the task people came to do"
     },
     {
       "kind": "p",
-      "text": "To address these issues, the Product Design team embarked on a comprehensive redesign of the GreenLake Platform’s UX. This included a service-centric UX overhaul and significant architectural enhancements aimed at improving scalability and service discoverability. Key elements of the solution included the introduction of a service catalog backend and a central service registry, enabling a unified and easily navigable service experience. The design also emphasized the platform’s ability to handle growth, providing customers and partners with confidence in its long-term viability. The new UX framework was developed in close collaboration with Platform Architects and Product Managers, ensuring alignment with both technical and customer needs."
+      "text": "We moved the starting point from the application to the task: find a service, subscribe, and get started. A shared catalog organized what the user saw. The central registry let the platform add a service without inventing a separate entry point."
     },
     {
       "kind": "figure",
@@ -55,95 +55,87 @@ const work: Case = {
         "w": 1920,
         "h": 1080,
         "alt": "",
-        "caption": "The redesigned platform embedded the capabilities of multiple services into a seamless, connected UX."
+        "caption": "The redesigned platform brings several services into one connected experience."
       }
     },
     {
       "kind": "h",
-      "text": "Approach:"
+      "text": "How we tested the flow"
     },
     {
       "kind": "p",
-      "text": "Methodology: The approach to transforming the GreenLake Platform was grounded in design thinking and Lean UX principles. The team began by conducting extensive UX research, including moderated studies and customer workshops, to identify the primary pain points related to service discovery, onboarding, and usability. These insights, along with feedback from key stakeholders and customers at events, helped shape the redesign process."
+      "text": "We used moderated studies and customer workshops to find where discovery and onboarding broke down. Feedback from stakeholders and customers at events fed the same picture."
     },
     {
       "kind": "p",
-      "text": "Collaborative Design: The project required deep collaboration across multiple teams, including UX research, product management, platform architects, UI development, and customer stakeholders. This cross-functional collaboration ensured that the redesign addressed customer needs while remaining feasible from a technical standpoint. The team also followed an iterative development process, with beta releases to gather customer feedback and validate design concepts before full-scale implementation."
+      "text": "Product and Platform Architecture worked with Design to map those steps to the catalog. We used beta releases to check the flow with customers before the full release in December 2023."
     },
     {
       "kind": "p",
-      "text": "Key Components:"
+      "text": "The design came down to three pieces."
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Service-Centric Framework",
-          "text": "A new service catalog and central service registry enabled a scalable and organized presentation of services."
+          "lead": "Service catalog and registry",
+          "text": "A catalog and a central service registry gave services one organized home."
         },
         {
-          "lead": "Enhanced Navigation & Discoverability",
-          "text": "Simplified and consistent UI components made it easier for users to find and subscribe to services."
+          "lead": "Consistent components",
+          "text": "Simpler, consistent UI components made it easier to find and subscribe to a service."
         },
         {
-          "lead": "Scalability Focus",
-          "text": "The architecture was restructured to support a growing portfolio of services without compromising performance."
+          "lead": "Room to add services",
+          "text": "The architecture was restructured to support a growing portfolio of services."
         }
       ]
     },
     {
       "kind": "h",
-      "text": "Impact/Outcomes:"
+      "text": "What launched in December 2023"
     },
     {
       "kind": "p",
-      "text": "Since the release of the redesigned GreenLake Platform UX in December 2023, significant improvements in customer and partner engagement have been observed. The new service-centric design has led to:"
+      "text": "The redesigned experience launched in December 2023. Customers gained one place to discover and subscribe to services, and teams gained a common way to add more."
+    },
+    {
+      "kind": "p",
+      "text": "These counts show the platform's reach. They don't measure what the redesign changed."
     },
     {
       "kind": "list",
       "items": [
         {
           "lead": "Tens of thousands of customer organizations",
-          "text": "utilizing the improved platform design."
+          "text": "on the platform."
         },
         {
           "lead": "Thousands of partners",
-          "text": "engaging with new platform’s services."
+          "text": "engaging with the platform's services."
         },
         {
           "lead": "Millions of connected devices",
-          "text": "successfully managed through the updated architecture."
+          "text": "managed through the platform."
         }
       ]
     },
     {
       "kind": "p",
-      "text": "Key outcomes:"
+      "text": "What the design made possible:"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Improved Service Discovery",
-          "text": "The platform’s users can now easily discover and subscribe to dozens of available services, with more in development."
+          "lead": "Service discovery",
+          "text": "Users can find and subscribe to dozens of services, with more in development."
         },
         {
-          "lead": "Enhanced User Satisfaction",
-          "text": "Direct customer feedback has shown a notable improvement in user satisfaction, with customers able to more easily navigate and manage their services."
-        },
-        {
-          "lead": "Scalability and Flexibility",
-          "text": "The platform’s new architecture supports the rapid addition of new services, enabling it to scale effectively with acquisitions and in line with customer demand."
-        },
-        {
-          "lead": "Increased Efficiency",
-          "text": "Customers and partners report increased efficiency in onboarding and managing services, leading to higher productivity and value realization from the platform."
+          "lead": "Room to grow",
+          "text": "The registry supports adding new services as the portfolio grows, including through acquisitions."
         }
       ]
-    },
-    {
-      "kind": "p",
-      "text": "This case study showcases how a strategic redesign, focusing on service discoverability, scalability, and a user-centric approach, transformed the HPE GreenLake Platform. The result was a more intuitive, efficient, and scalable platform capable of meeting both current and future customer demands."
     }
   ],
   "source": "https://justinbarton.webflow.io/projects/services-centric-ux-architecture"

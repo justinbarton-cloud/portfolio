@@ -3,9 +3,9 @@ import type { Case } from '../types'
 // HPE GreenLake, 2022 to 2025. Screens use sample data (Acme Co.).
 const work: Case = {
   id: 'scaling-platform-ux',
-  title: 'Every acquired product shipped its own UX, so we built shared platform patterns',
+  title: 'Making acquired products work together in HPE GreenLake',
   summary:
-    'HPE GreenLake kept absorbing acquired products, each with its own UI and workflows. I led a design team that grew to 20, across Galway, Bangalore and the Americas, in building shared platform patterns: shell, navigation, personalization and observability. OpsRamp became the proof.',
+    'Acquired products brought their own navigation, settings and onboarding. I grew the GreenLake design team to 20 and led shared patterns with Product and Engineering. OpsRamp was the test: could customers use it inside GreenLake without learning a second platform?',
   chapter: 'hpe',
   company: 'Hewlett Packard Enterprise',
   role: 'Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX',
@@ -22,10 +22,10 @@ const work: Case = {
   },
 
   body: [
-    { kind: 'h', text: 'Each acquisition arrived with its own product, and customers felt the seams' },
+    { kind: 'h', text: 'Customers had to relearn the platform with every acquisition' },
     {
       kind: 'p',
-      text: 'Each company HPE bought came with its own UI, information architecture, data model, auth patterns and workflows. Customers wanted one experience for the basics: user management, subscriptions, onboarding. Internal teams often worked in silos and shipped inconsistent UX. That was the gap.',
+      text: 'GreenLake offered more services with each acquisition. For customers, that often meant another interface to learn. For our teams, it meant rebuilding navigation, settings and onboarding. Each company HPE bought came with its own UI, information architecture, data model, auth patterns and workflows. Customers wanted one experience for the basics: user management, subscriptions and onboarding.',
     },
     {
       kind: 'stats',
@@ -40,7 +40,7 @@ const work: Case = {
       text: 'I led product design for the GreenLake platform foundation services: the parts every product has to share. We worked alongside UX Research and the Design System team.',
     },
 
-    { kind: 'h', text: 'The problem: slow, surprising onboarding that hurt revenue' },
+    { kind: 'h', text: 'The cost of getting a new service running' },
     {
       kind: 'p',
       text: 'The question we kept asking was simple. How do we onboard any newly acquired product quickly and consistently, and still give customers a good experience across products, account types and user roles?',
@@ -49,25 +49,25 @@ const work: Case = {
       kind: 'list',
       items: [
         { lead: 'What users felt', text: 'Poor onboarding and unexpected complexity in common tasks.' },
-        { lead: 'What it cost the business', text: 'NSAT was declining, and slow time to value and rising support costs were hitting revenue directly.' },
+        { lead: 'What it cost the business', text: 'NSAT was declining, and teams were seeing slow time to value and rising support costs.' },
         { lead: 'What the market expected', text: 'Customers expect the ease they get from Google Cloud, Azure and AWS.' },
       ],
     },
 
-    { kind: 'h', text: 'The answer: reusable patterns that every product plugs into' },
+    { kind: 'h', text: 'What the platform should provide once' },
     {
       kind: 'p',
-      text: 'A platform pattern is a reusable design solution that solves a common problem across many products in one consistent way. We built them for the places where customers crossed from one product into another: the shell, navigation, personalization, observability, user onboarding, the service catalog, and identity and access.',
+      text: 'We made three jobs the platform’s responsibility: help users find their services, let them set preferences once, and show useful data where they already work. Teams kept the workflows specific to their products.',
     },
     {
       kind: 'list',
       items: [
         { lead: 'Before, in 2022', text: 'Fragmented patterns, inconsistent onboarding, no unified observability and no personalization.' },
-        { lead: 'After, by 2025', text: 'A consistent shell, standard onboarding flows, multi-product observability and personalization for critical tasks.' },
+        { lead: 'After, by 2025', text: 'A consistent shell, standard onboarding flows, multi-product observability and personalization for critical tasks, in the products that adopted them.' },
       ],
     },
 
-    { kind: 'h', text: 'Shell architecture: one skeleton for every product' },
+    { kind: 'h', text: 'One header and navigation across services' },
     {
       kind: 'p',
       text: 'Each product handled loading states, templates and navigation its own way, so products felt disconnected, most of all when a task crossed from one to another. We unified the shell so every product loads with the same skeleton.',
@@ -83,7 +83,7 @@ const work: Case = {
     },
     {
       kind: 'p',
-      text: 'The result was a green light for the global header, navigation and user preferences to spread. The majority of products now have them or have them on the roadmap.',
+      text: 'Most platform products now have the global header, navigation and user preferences, or have them on the roadmap.',
     },
     {
       kind: 'figure',
@@ -96,7 +96,7 @@ const work: Case = {
       },
     },
 
-    { kind: 'h', text: 'Personalization: stop treating every customer the same' },
+    { kind: 'h', text: 'Personal settings that follow the user' },
     {
       kind: 'p',
       text: 'A broad set of products brings a broad set of users, roles and use cases. The platform was one size fits all, and it wasn’t holding up as the customer base got more varied.',
@@ -106,11 +106,11 @@ const work: Case = {
       items: [
         { lead: 'Small options did a lot', text: 'A preferred workspace and a preferred landing page cut the number of steps across top tasks.' },
         { lead: 'One panel for formats', text: 'Global preferences carry language, date and time format, units, currency and temperature.' },
-        { lead: 'Real signals behind it', text: 'They came from UX research, support tickets and customer conversations, and the pattern paid down a lot of UX and technical debt.' },
+        { lead: 'Real signals behind it', text: 'They came from UX research, support tickets and customer conversations.' },
       ],
     },
 
-    { kind: 'h', text: 'Observability: data where people already are' },
+    { kind: 'h', text: 'Operational data where decisions happen' },
     {
       kind: 'p',
       text: 'Observability matters to most GreenLake personas, and siloed products made it hard to find data in context.',
@@ -134,7 +134,7 @@ const work: Case = {
       },
     },
 
-    { kind: 'h', text: 'Patterns come from everywhere, so we listened on every track' },
+    { kind: 'h', text: 'How product work changed the shared patterns' },
     {
       kind: 'p',
       text: 'Patterns follow the normal product lifecycle, and they don’t fit cleanly in a delivery, discovery or R&D track. Some of the best came out of rapid feature delivery. Others came from innovation work. Our job was to listen for them and make them reusable.',
@@ -152,7 +152,7 @@ const work: Case = {
       ],
     },
 
-    { kind: 'h', text: 'Worked example: bringing OpsRamp into GreenLake' },
+    { kind: 'h', text: 'Putting OpsRamp inside GreenLake' },
     {
       kind: 'p',
       text: 'OpsRamp is SaaS full-stack observability, predictive insights and intelligent automation for IT operations. Its onboarding began in late 2023, and it shows how our patterns grew up and how our platform strategy moved toward observability. We worked in three phases.',
@@ -168,7 +168,7 @@ const work: Case = {
     },
     {
       kind: 'p',
-      text: 'To know where a product really stood, we graded it on six things: brand alignment, global header, tokens, components, accessibility readiness and how engaged the team was. OpsRamp’s first audit came back at 20%, an F. Its team was fully engaged and its accessibility readiness was two thirds of the way there. Everything else was at zero. The plan set a target for each phase: 90%, a B, at the end of phase 2, and 95%, an A, once OpsRamp was fully integrated.',
+      text: 'To see where a product stood, we scored it in six categories: brand alignment, global header, tokens, components, accessibility readiness and how engaged the team was. OpsRamp’s initial design system audit score was 20%, an F. Its team was fully engaged and its accessibility readiness was two thirds of the way there. Everything else was at zero. The plan set a target for each phase: 90%, a B, at the end of phase 2, and 95%, an A, once OpsRamp was fully integrated.',
     },
     {
       kind: 'figure',
@@ -176,12 +176,12 @@ const work: Case = {
         src: '/work/scaling-platform-ux/opsramp-audit.png',
         w: 1330,
         h: 1220,
-        alt: 'An alignment scorecard for OpsRamp. Brand alignment, global header usage, token usage and component usage score 0.0, accessibility readiness 0.66 and engagement level 1.0, for an overall grade of 20%, an F.',
-        caption: 'OpsRamp’s first design system audit. A grade made the gap concrete, and it showed exactly which piece to fix next.',
+        alt: 'An alignment scorecard for OpsRamp. Brand alignment, global header usage, token usage and component usage score 0.0, accessibility readiness 0.66 and engagement level 1.0, for an overall score of 20%, an F.',
+        caption: 'OpsRamp’s initial design system audit, scored across six categories. It showed which piece to fix next.',
       },
     },
 
-    { kind: 'h', text: 'Before and after, in one screen' },
+    { kind: 'h', text: 'OpsRamp before and inside GreenLake' },
     {
       kind: 'figure',
       picture: {
@@ -214,25 +214,20 @@ const work: Case = {
     {
       kind: 'stats',
       items: [
-        { value: '+14', label: 'Points of platform UX NSAT, in the 2025 voice of customer survey against 2024' },
-        { value: 'Half', label: 'The time OpsRamp’s platform onboarding took, against before' },
-        { value: '73%', label: 'Of the products we could align to our design system (11 of 15) committed to a roadmap for adopting it' },
+        { value: '+14', label: 'Points of platform UX satisfaction (NSAT), in the 2025 voice of customer survey against 2024' },
+        { value: 'About half', label: 'The time OpsRamp’s platform onboarding took, against before' },
+        { value: '11 of 15', label: 'Eligible products that committed to a design-system adoption roadmap' },
       ],
     },
     {
-      kind: 'list',
-      items: [
-        { lead: 'Confidence', text: 'Product and engineering teams trusted that new features would feel cohesive, and not bolted on.' },
-        { lead: 'Less friction', text: 'Cross-team complexity and conflict dropped.' },
-        { lead: 'System first', text: 'Designers began to think system first and brought in engineering and the Design System team earlier.' },
-        { lead: 'How people saw design', text: 'It became a strategic advantage.' },
-      ],
+      kind: 'p',
+      text: 'Product teams could plan around the same navigation, preferences and component patterns. The adoption roadmaps show where teams committed to using them. They don’t count finished migrations.',
     },
 
     { kind: 'h', text: 'How I led the team and the partners around it' },
     {
       kind: 'p',
-      text: 'I coached designers to focus on outcomes and build systems thinking at the same time. The team got steadily more resilient through change, ambiguity and setbacks, and we built a design culture we could shape.',
+      text: 'At peak I led 20 designers across Galway, Bangalore and the Americas. I worked with Product on roadmap scope, with Engineering on how each product could adopt the patterns, and with the design system team on the components we could reuse. Designers brought patterns back from delivery work. The system team helped make them usable elsewhere.',
     },
     {
       kind: 'stats',
@@ -274,7 +269,7 @@ const work: Case = {
     },
     {
       kind: 'p',
-      text: 'Without shared patterns, customers got fragmented experiences and called support, and product teams slowed down and piled up technical debt. With them, customers got consistency and teams got efficiency.',
+      text: 'I’d start the next integration by agreeing which parts of the experience the platform owns. Then I’d run one real workflow, and name who will bring the shared pattern into the next product.',
     },
   ],
 
@@ -305,7 +300,7 @@ const work: Case = {
         url: 'greenlake.hpe.com/opsramp/infrastructure/topology-maps',
         title: 'Inside the platform shell',
         caption:
-          'The same product with the shared header, service navigation and content region. OpsRamp observability is reachable from anywhere in the UI.',
+          'The design for OpsRamp with the shared header, service navigation and content region. Its observability is reachable from anywhere in the UI.',
         hotspot: { x: 93, y: 0.5, w: 6, h: 6, label: 'Open account preferences' },
       },
       {
@@ -344,7 +339,7 @@ const work: Case = {
     },
     {
       kind: 'measured',
-      text: '73% of the products we could align to the design system (11 of 15) committed to a roadmap for adopting it.',
+      text: '11 of 15 eligible products committed to a roadmap for adopting the design system.',
       source: 'GreenLake product integration roadmaps, 2025',
     },
     {
@@ -358,7 +353,7 @@ const work: Case = {
     },
     {
       kind: 'qualitative',
-      text: 'Product and engineering gained confidence that new features would feel cohesive, and designers began to think system first.',
+      text: 'Product teams could plan around the same navigation, preferences and component patterns.',
     },
   ],
 }

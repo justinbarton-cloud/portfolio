@@ -27,10 +27,9 @@ export default function Talks() {
   return (
     <main className="mx-auto max-w-[1240px] px-6 pt-16 sm:px-10 sm:pt-24">
       <p className="kicker">Talks</p>
-      <h1 className="display mt-4 max-w-[18ch] text-[44px] text-ink sm:text-[60px]">Every case is also a talk.</h1>
+      <h1 className="display mt-4 max-w-[18ch] text-[44px] text-ink sm:text-[60px]">Case studies, slide by slide.</h1>
       <p className="mt-6 max-w-[40em] text-[20px] leading-relaxed text-ink-soft">
-        Each one plays full screen in the theme you&rsquo;ve chosen, with a presenter view for the notes, the next slide and a timer. Arrange any of them,
-        or build a new one from every slide on the site.
+        Open a case to view its slides. Saved talks bring slides from several cases into one presentation. Each plays full screen in the theme you&rsquo;ve chosen, with a presenter view for notes and a timer.
       </p>
       <Link href="/reel/sort/" className="press mt-8 inline-flex rounded-full bg-action px-6 py-3 text-[16px] font-semibold text-on-action">
         Build a new talk
@@ -46,7 +45,6 @@ export default function Talks() {
         return talks.length ? (
           <section key={ch.id} className="mt-16">
             <h2 className="display text-[28px] text-ink">{ch.name}</h2>
-            <p className="mt-1 text-[16px] text-ink-faint">Each case, slide by slide, in its own words.</p>
             <ul className="mt-6">{talks.map((r) => row(r))}</ul>
           </section>
         ) : null

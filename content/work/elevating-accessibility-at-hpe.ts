@@ -4,8 +4,8 @@ import type { Case } from '../types'
 // Edit freely: the importer won't overwrite this file without --force.
 const work: Case = {
   "id": "elevating-accessibility-at-hpe",
-  "title": "Elevating Accessibility at HPE",
-  "summary": "‍Accessibility was not consistently embedded in our design and development practices, resulting in variable outcomes across products and increased risk to our brand, business continuity, and user trust.",
+  "title": "Making accessibility part of how HPE designed and built",
+  "summary": "Accessibility checks came at different points in different products. We put more of the work into shared components, design templates, and the checks teams ran before release.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
   "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
@@ -24,19 +24,19 @@ const work: Case = {
   "body": [
     {
       "kind": "h",
-      "text": "Problem Statement"
+      "text": "Teams checked accessibility at different points"
     },
     {
       "kind": "p",
-      "text": "‍Accessibility was not consistently embedded in our design and development practices, resulting in variable outcomes across products and increased risk to our brand, business continuity, and user trust. The organization needed a scalable framework to ensure accessibility was systematically prioritized and operationalized across teams."
+      "text": "Accessibility checks came at different points in different products, so results varied. An audit could find issues after a team had already designed and built a feature. We wanted designers working from criteria earlier. That's when a design can still change."
     },
     {
       "kind": "h",
-      "text": "Solution Overview‍"
+      "text": "We moved the work into shared parts"
     },
     {
       "kind": "p",
-      "text": "We integrated accessibility as a core pillar of our design and development workflows by refining the design system, scaling education efforts, and fostering a culture of accessibility by design. By aligning tools, training, and collaboration, we ensured our portfolio could reliably deliver accessible user experiences and maintain business continuity through compliance and trust."
+      "text": "We put more of the work into the shared components, the Figma templates, and the checks teams ran before release. Workshops and mentoring came along with it."
     },
     {
       "kind": "figure",
@@ -45,7 +45,7 @@ const work: Case = {
         "w": 1123,
         "h": 546,
         "alt": "",
-        "caption": "We adhere to these four core principles to provide users with the most accessible experience"
+        "caption": "The four accessibility principles the design system follows."
       }
     },
     {
@@ -54,22 +54,22 @@ const work: Case = {
     },
     {
       "kind": "h",
-      "text": "1. Refining the Design System"
+      "text": "1. Start with the components"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Embedding Accessibility Standards into UI Components",
-          "text": "Every UI component in the design system was audited and updated to meet WCAG standards, including color contrast, keyboard navigation, and screen reader support."
+          "lead": "Audit the shared library",
+          "text": "We audited keyboard navigation, contrast, and screen reader support in every component against WCAG, then updated what fell short."
         },
         {
-          "lead": "Enhancing Collaboration with Product Designers",
-          "text": "Increased collaboration between design system engineers and product designers ensured accessible patterns were adopted early in the design process. Teams worked together to refine patterns for reusability and adaptability across products."
+          "lead": "Work with product designers",
+          "text": "Design system engineers and product designers worked together, so accessible patterns showed up early and could be reused across products."
         },
         {
-          "lead": "Adding Accessibility Checklists to Figma Templates",
-          "text": "Figma file templates were updated with built-in accessibility checklists, prompting designers to validate their work against key criteria, such as alt text for images and logical tab navigation order."
+          "lead": "Put checks in the design file",
+          "text": "We built checklists into the Figma templates. They prompt designers to check things like meaningful alt text and a logical tab order."
         }
       ]
     },
@@ -80,88 +80,84 @@ const work: Case = {
         "w": 2231,
         "h": 1315,
         "alt": "",
-        "caption": "We added a checklist to our product design team's Figma templates to drive a culture of accessibility by design."
+        "caption": "The accessibility checklist in the product design team's Figma templates."
       }
     },
     {
       "kind": "h",
-      "text": "2. Teaching Accessibility by Design"
+      "text": "2. Teach it to designers"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Workshops and Mentoring",
-          "text": "Product designers participated in workshops and mentorship sessions focused on \"accessibility by design,\" which emphasized how inclusive design principles align with creative problem-solving."
+          "lead": "Workshops and mentoring",
+          "text": "Product designers joined workshops and mentoring on accessibility by design, and we treated inclusive design as creative problem-solving."
         },
         {
-          "lead": "Cultural Momentum",
-          "text": "The success of this initiative hinged on the team’s commitment to making accessibility a core part of their design strategy. Designers embraced accessibility not as a compliance task but as a creative challenge that could enhance the user experience."
+          "lead": "Team commitment",
+          "text": "It only worked if designers owned it. They made accessibility part of their own design strategy."
         }
       ]
     },
     {
       "kind": "h",
-      "text": "3. Operationalizing Accessibility in Workflows"
+      "text": "3. Check the complete flow"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Embedding Accessibility in the Definition of Done",
-          "text": "Accessibility reviews were formalized as a mandatory step in design and development workflows, ensuring that no feature was complete without meeting defined criteria."
+          "lead": "Definition of done",
+          "text": "We made accessibility review a required step in design and development. A feature wasn't done until it met the criteria."
         },
         {
-          "lead": "Automating Accessibility Testing",
-          "text": "Automated tools for accessibility checks were introduced early in the process, helping teams catch and resolve issues before features moved to production."
+          "lead": "Automated checks",
+          "text": "Automated checks came in early and caught what they could before a feature went to production."
         }
       ]
     },
     {
       "kind": "h",
-      "text": "4. Empowering Ownership and Specialized Collaboration"
+      "text": "4. Give it owners"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Ownership and Partnerships",
-          "text": "We empowered a Senior UX Researcher and Senior Product Designer to lead accessibility efforts and partner with a team of internal contractors specializing in accessibility compliance. This team was responsible for driving innovation in accessibility practices."
+          "lead": "Ownership",
+          "text": "A Senior UX Researcher and a Senior Product Designer led the work. They partnered with a team of internal contractors who specialize in accessibility compliance."
         },
         {
-          "lead": "Innovative New Practices",
-          "text": "With the new ownership structure, the team introduced many innovations such as direct testing by users with screen readers as part of the \"definition of done\", ensuring accessibility was validated with real-world users before products went live."
+          "lead": "Testing with screen reader users",
+          "text": "Direct testing by people who use screen readers became part of the definition of done. We validated with real users before products went live."
         }
       ]
     },
     {
       "kind": "h",
-      "text": "Outcomes"
+      "text": "What changed"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Scalable Accessibility Across Products",
-          "text": "By integrating accessibility principles into the design system and workflows, the team ensured accessible experiences were consistently delivered across a broad portfolio."
+          "lead": "Earlier checks",
+          "text": "Designers could find and fix issues before features reached production, working from the checklists and the audited components."
         },
         {
-          "lead": "Empowered Designers",
-          "text": "Workshops, mentoring, and Figma-integrated checklists gave designers the tools and knowledge to champion accessibility independently, fostering a sense of ownership and expertise."
+          "lead": "A shared starting point",
+          "text": "Components and templates gave every team the same baseline."
         },
         {
-          "lead": "Improved Efficiency",
-          "text": "Accessible patterns and pre-tested components enabled teams to move faster, reducing the time spent addressing accessibility issues later in the process."
-        },
-        {
-          "lead": "Cultural Shift",
-          "text": "Accessibility became a core pillar of the team’s design strategy, inspiring a creative and inclusive mindset that improved outcomes across the board."
+          "lead": "Designer skills",
+          "text": "Workshops, mentoring, and the checklists gave designers the criteria to work from on their own."
         }
       ]
     },
     {
       "kind": "p",
-      "text": "This case study highlights the importance of fostering a culture of \"accessibility by design\" through education, tools, and collaborative practices. By operationalizing accessibility, the team delivered scalable, inclusive products while advancing business goals."
+      "text": "Individual products still had to prove that their workflows worked. We didn't treat shared parts as a substitute for that."
     },
     {
       "kind": "p",

@@ -4,8 +4,8 @@ import type { Case } from '../types'
 // Edit freely: the importer won't overwrite this file without --force.
 const work: Case = {
   "id": "designing-innovations",
-  "title": "Designing Innovations",
-  "summary": "While the UX Innovation Lab successfully integrated design into early-stage product development, its true impact was demonstrated through tangible design outcomes.",
+  "title": "What HPE prototyped before committing to build",
+  "summary": "The UX Innovation Lab gave teams a way to test how a new technology might fit someone's work. These examples show what we designed before HPE committed to a product.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
   "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
@@ -24,35 +24,35 @@ const work: Case = {
   "body": [
     {
       "kind": "h",
-      "text": "Problem Statement"
+      "text": "Technology proposals needed a task to examine"
     },
     {
       "kind": "p",
-      "text": "While the UX Innovation Lab successfully integrated design into early-stage product development, its true impact was demonstrated through tangible design outcomes. The challenge was not just operationalizing the lab but ensuring it delivered innovative, user-centered solutions that influenced product direction and business strategy."
+      "text": "The lab case explains how we staffed this work. This case shows what came out of it."
     },
     {
       "kind": "h",
-      "text": "Solution"
+      "text": "Concepts and prototypes across AI, edge, and sustainability"
     },
     {
       "kind": "p",
-      "text": "By embedding design into the innovation process, the lab produced a series of concept designs, prototypes, and experiments that addressed emerging user needs, validated technical feasibility, and helped drive investment in new initiatives. These projects spanned AI-driven experiences, cloud and edge computing, and sustainability tracking, shaping the future of HPE’s enterprise offerings."
+      "text": "The lab produced concept designs, prototypes, and experiments. They covered AI-driven experiences, cloud and edge computing, and sustainability tracking. Each one turned a technology proposal into a task we could examine."
     },
     {
       "kind": "h",
-      "text": "Design Examples"
+      "text": "Eight examples"
     },
     {
       "kind": "p",
-      "text": "Below are eight representative projects that illustrate the lab’s impact:"
+      "text": "Here are eight representative projects."
     },
     {
       "kind": "list",
       "ordered": true,
       "items": [
         {
-          "lead": "Unified Virtual Machine (VM) Templates, Provisioning, and Management",
-          "text": "Designed a streamlined VM management experience that simplifies the process of provisioning, configuring, and managing virtual machines across hybrid cloud environments, improving efficiency and reducing deployment complexity."
+          "lead": "Provision a VM from a template",
+          "text": "Choose a template, configure the virtual machine, and manage it from the same workflow."
         }
       ]
     },
@@ -63,7 +63,7 @@ const work: Case = {
         "w": 1920,
         "h": 1080,
         "alt": "",
-        "caption": "This is one of the steps of provisioning a VM from a template."
+        "caption": "One step in provisioning a VM from a template."
       }
     },
     {
@@ -71,8 +71,8 @@ const work: Case = {
       "ordered": true,
       "items": [
         {
-          "lead": "Interactive Foundation Model Selection for AI Applications",
-          "text": "Developed a tool to assist pre-sales teams in selecting the best large language model (LLM) for a given customer’s generative AI application. The tool evaluates key criteria such as model performance, accuracy, total cost of ownership, governance, ethics, and compliance, ensuring customers receive tailored AI recommendations."
+          "lead": "Compare AI models for a customer",
+          "text": "Help a pre-sales team compare performance, cost, and governance for one application."
         }
       ]
     },
@@ -83,7 +83,7 @@ const work: Case = {
         "w": 1920,
         "h": 1080,
         "alt": "",
-        "caption": "This is the starting point of a user flow utilizing Gen AI chat to select an appropriate model."
+        "caption": "The start of a flow that uses generative AI chat to select a model."
       }
     },
     {
@@ -91,8 +91,8 @@ const work: Case = {
       "ordered": true,
       "items": [
         {
-          "lead": "Fully Remote Management of an Edge Cluster",
-          "text": "Created a simple mobile app experience to enable non-technical staff to set up and provision an edge computing cluster, connecting it back to a centralized remote management control plane with minimal complexity."
+          "lead": "Set up an edge cluster from a phone",
+          "text": "Let someone on site guide the connection while administrators manage it remotely."
         }
       ]
     },
@@ -103,7 +103,7 @@ const work: Case = {
         "w": 1920,
         "h": 1080,
         "alt": "",
-        "caption": "Here is the beginning of the user flow for setting up an edge cluster through the mobile app."
+        "caption": "The start of the flow for setting up an edge cluster in the mobile app."
       }
     },
     {
@@ -111,8 +111,8 @@ const work: Case = {
       "ordered": true,
       "items": [
         {
-          "lead": "AI-Based Contract Analysis and Reporting",
-          "text": "Designed a contract analysis tool leveraging large language models, model training, and data extraction techniques to reduce manual work, lower costs, and provide critical insights into contract scenarios based on user interviews and real-world workflows."
+          "lead": "Review contracts with AI assistance",
+          "text": "Pull relevant terms into a review so sales and legal can decide what needs attention."
         }
       ]
     },
@@ -123,7 +123,7 @@ const work: Case = {
         "w": 1920,
         "h": 1360,
         "alt": "",
-        "caption": "This AI-powered contract analysis tool provides critical insights to sales and legal teams."
+        "caption": "The contract analysis tool, showing insights for sales and legal teams."
       }
     },
     {
@@ -131,8 +131,8 @@ const work: Case = {
       "ordered": true,
       "items": [
         {
-          "lead": "AI-Augmented IT Lifecycle Recommendations",
-          "text": "Built an AI-powered recommendation system to help customers optimize IT decision-making based on cost reduction, carbon footprint minimization, and operational efficiency. The system models technology refresh variables alongside workload consolidation to improve hardware utilization and sustainability."
+          "lead": "Compare equipment refresh options",
+          "text": "Model how workload and hardware choices affect cost and carbon footprint."
         }
       ]
     },
@@ -143,7 +143,7 @@ const work: Case = {
         "w": 1920,
         "h": 1477,
         "alt": "",
-        "caption": "This is an example of a custom report to aid in IT lifecycle decision-making."
+        "caption": "A custom report for IT lifecycle decisions."
       }
     },
     {
@@ -151,8 +151,8 @@ const work: Case = {
       "ordered": true,
       "items": [
         {
-          "lead": "Safe and Reliable Generative AI Experience for Internal and External Customers",
-          "text": "Developed and validated a generative AI experience focused on security, governance, and user control. Research identified the need for secure access to AI models, GPU-independent guardrails for AI security, and ongoing UI and compliance updates to ensure trust and usability for HPE customers."
+          "lead": "Set controls for generative AI",
+          "text": "Let administrators set which models people can use and what controls apply."
         }
       ]
     },
@@ -163,7 +163,7 @@ const work: Case = {
         "w": 1920,
         "h": 1080,
         "alt": "",
-        "caption": "This tool gives administrators the ability to apply guardrails to enterprise gen AI-based applications."
+        "caption": "Administrator controls that apply guardrails to enterprise generative AI applications."
       }
     },
     {
@@ -171,8 +171,8 @@ const work: Case = {
       "ordered": true,
       "items": [
         {
-          "lead": "Asset Management for Cloud-Managed HPE Devices",
-          "text": "Designed a proof of concept for an asset management system within the GreenLake Platform to track device age and carbon footprint. This would allow for better integration with sustainability initiatives and help customers make informed decisions about hardware upgrades based on financial and environmental benefits."
+          "lead": "Track age and carbon footprint",
+          "text": "Show asset age and workload placement together so an operator can assess an upgrade. This one was a proof of concept inside the GreenLake Platform."
         }
       ]
     },
@@ -183,7 +183,7 @@ const work: Case = {
         "w": 3840,
         "h": 2522,
         "alt": "",
-        "caption": "This dashboard helps users understand how asset age and workload placement impacts their carbon footprint."
+        "caption": "A dashboard showing how asset age and workload placement affect carbon footprint."
       }
     },
     {
@@ -191,8 +191,8 @@ const work: Case = {
       "ordered": true,
       "items": [
         {
-          "lead": "Hybrid/Multi-Cloud Workload Orchestration",
-          "text": "Created an orchestration tool to help customers dynamically schedule workloads across hybrid and multi-cloud environments, optimizing for cost, performance, scale, and data sovereignty. This effort aligned with HPE’s ambition to become the leading hybrid cloud provider by enabling seamless, cost-effective workload management across on-prem and public cloud infrastructures."
+          "lead": "Move workloads across environments",
+          "text": "Compare cost, performance, and data location before scheduling a move."
         }
       ]
     },
@@ -203,52 +203,44 @@ const work: Case = {
         "w": 1920,
         "h": 1527,
         "alt": "",
-        "caption": "This is the final step in the user flow of migrating workloads across hybrid and multi-cloud environments."
+        "caption": "The last step in migrating workloads across hybrid and multi-cloud environments."
       }
     },
     {
       "kind": "h",
-      "text": "Results"
+      "text": "What the examples did"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Strategic Influence",
-          "text": "Several of these projects secured executive buy-in and moved into production, demonstrating design’s role in shaping future enterprise solutions."
+          "lead": "Concrete decisions",
+          "text": "The prototypes made the decision concrete: which workflow was useful, which constraints mattered, and what needed another test."
         },
         {
-          "lead": "Faster Decision-Making",
-          "text": "Early prototypes enabled stakeholders to assess feasibility and market fit before committing significant engineering resources."
-        },
-        {
-          "lead": "Cross-Functional Engagement",
-          "text": "Strengthened collaboration between design, engineering, and product strategy teams, fostering a culture of user-centered innovation."
-        },
-        {
-          "lead": "Recognition",
-          "text": "The UX Innovation Lab was highlighted as a best practice for integrating design into technical incubation efforts."
+          "lead": "An earlier look",
+          "text": "Stakeholders could assess feasibility and market fit from a prototype before committing significant engineering time."
         }
       ]
     },
     {
       "kind": "h",
-      "text": "Key Learnings"
+      "text": "What I learned"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Rapid Prototyping is Key",
-          "text": "Low- and high-fidelity prototypes accelerated alignment and decision-making."
+          "lead": "Prototype early",
+          "text": "Low- and high-fidelity prototypes sped up alignment and decisions."
         },
         {
-          "lead": "Design Can Uncover Unseen Opportunities",
-          "text": "By focusing on user needs early, we identified pain points that engineering-led innovation might have overlooked."
+          "lead": "Design finds what engineering misses",
+          "text": "Starting from user needs surfaced pain points that engineering-led innovation might have overlooked."
         },
         {
-          "lead": "Innovation Requires Advocacy",
-          "text": "Successful projects gained traction through storytelling and stakeholder engagement, reinforcing design’s value within the business."
+          "lead": "Innovation needs advocacy",
+          "text": "Projects gained traction through storytelling and stakeholder engagement."
         }
       ]
     }

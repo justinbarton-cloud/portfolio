@@ -15,13 +15,13 @@ export default function Work() {
     <main className="mx-auto max-w-[1240px] px-6 pt-16 sm:px-10 sm:pt-24">
       <p className="kicker">Work</p>
       <h1 className="display mt-4 max-w-[18ch] text-[44px] text-ink sm:text-[64px]">
-        {listedCases.length + locked.length} cases across twenty years of design.
+        Selected design work
       </h1>
       {locked.length ? (
         <p className="mt-6 flex max-w-[40em] items-start gap-3 text-[18px] leading-relaxed text-ink-soft">
           <Padlock className="mt-1 size-5 shrink-0 text-accent" />
           <span>
-            {locked.length === 1 ? 'One of them is' : `${locked.length} of them are`} Toast work that isn&rsquo;t public yet, behind a password.{' '}
+            Some Toast case studies require a password.{' '}
             <a href={pageHref('/private/')} className="text-ink underline decoration-accent underline-offset-4">
               Open the private work
             </a>

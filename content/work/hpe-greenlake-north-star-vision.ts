@@ -4,8 +4,8 @@ import type { Case } from '../types'
 // Edit freely: the importer won't overwrite this file without --force.
 const work: Case = {
   "id": "hpe-greenlake-north-star-vision",
-  "title": "HPE GreenLake North Star Vision",
-  "summary": "HPE’s GreenLake Platform (GLP) lacked a cohesive design strategy across its suite of applications and services, leading to fragmented user experiences.",
+  "title": "A workspace for customers using several GreenLake services",
+  "summary": "Customers wanted a dashboard they could customize, and search as their way to find things. I led a prototype that brought the dashboard, search, and onboarding into one workflow.",
   "chapter": "hpe",
   "company": "Hewlett Packard Enterprise",
   "role": "Head of Product Design, a director-scope role reporting to HPE GreenLake’s Senior Director of UX",
@@ -37,7 +37,7 @@ const work: Case = {
         "screen": { "src": "/work/hpe-greenlake-north-star-vision/67587d3490ce0f87525195c8_n-star-global-search.jpeg", "w": 1920, "h": 1080, "alt": "Global search answering a question about running instances, with an AI summary above the results" },
         "url": "greenlake.hpe.com/morpheus/dashboard",
         "title": "Search that answers",
-        "caption": "Search was the way customers said they preferred to navigate. Ask a question and it answers first, with an AI summary over the top hits.",
+        "caption": "Search was the way customers said they preferred to navigate. In the prototype, you ask a question and it answers first, with an AI summary over the top hits.",
         "hotspot": { "x": 24.4, "y": 8.6, "w": 31.8, "h": 6.6, "label": "See how a new customer gets started" }
       },
       {
@@ -57,68 +57,47 @@ const work: Case = {
   "body": [
     {
       "kind": "h",
-      "text": "Problem Statement"
+      "text": "The home page was built for launching applications"
     },
     {
       "kind": "p",
-      "text": "HPE’s GreenLake Platform (GLP) lacked a cohesive design strategy across its suite of applications and services, leading to fragmented user experiences. Product teams were siloed, and customer pain points were inconsistently addressed, undermining the platform's ability to deliver a seamless and scalable enterprise IT experience."
+      "text": "The home page was built for launching separate applications, and product teams worked in silos. We didn't have one design strategy across the suite. Our research pointed to a different starting point: a dashboard people could fully customize, and search as their preferred way to navigate."
     },
     {
       "kind": "h",
-      "text": "Solution"
+      "text": "A prototype to debate"
     },
     {
       "kind": "p",
-      "text": "I spearheaded the creation of a North Star vision for GLP product design, defining a unified design strategy that addressed customer needs holistically. This effort included building cross-functional alignment, prototyping end-to-end solutions, and presenting the vision to L1 and L2 leadership. The resulting framework now serves as a guide for product teams, ensuring alignment across feature development and setting the direction for GreenLake’s product design evolution."
-    },
-    {
-      "kind": "h",
-      "text": "Execution"
+      "text": "I led the North Star vision for GreenLake Platform product design. The prototype gave teams something specific to debate. I took it to engineering, product, and executive stakeholders so we could talk through what to build first."
     },
     {
       "kind": "list",
       "ordered": true,
       "items": [
         {
-          "lead": "Establishing a Vision",
-          "text": "Partnered with researchers, design system team members, and product designers to analyze customer pain points and develop a design strategy grounded in user needs."
+          "lead": "Start from customer pain points",
+          "text": "I worked with researchers, design system team members, and product designers on disjointed navigation, inconsistent workflows, and siloed application features."
         },
         {
-          "text": "Directed the creation of prototypes that demonstrated solutions to critical issues, such as disjointed navigation, inconsistent workflows, and siloed application features."
+          "lead": "Tie the features together",
+          "text": "The prototype joined global search, customizable dashboards, and a new navigation model in one workflow."
         },
         {
-          "lead": "Driving Cross-Functional Alignment",
-          "text": "Engaged with engineering, product, and executive stakeholders to build consensus around the vision."
+          "lead": "Widen the dashboard",
+          "text": "We expanded the widget library with features for storage and support, so people had more control over their workspace."
         },
         {
-          "text": "Conducted multiple North Star presentations to leadership, securing buy-in for the strategy."
+          "lead": "Move toward one navigation",
+          "text": "We progressed toward a single service navigation menu to reduce fragmentation across applications."
         },
         {
-          "lead": "Tackling Ambiguity",
-          "text": "Unified disparate feature sets, such as global search, customizable dashboards, and a new navigation paradigm, into a cohesive North Star vision."
+          "lead": "Show AI in search",
+          "text": "The prototype put AI-driven search and recommendations in front of leaders, and we explored where else AI could add value."
         },
         {
-          "text": "Created a proof-of-concept that tied these features together, offering a compelling and actionable design strategy for the GLP roadmap."
-        },
-        {
-          "lead": "Prioritizing User-Centric Features",
-          "text": "Personalization and Visibility: Expanded the widget library to include features critical to storage and support, offering users greater control over their workspace."
-        },
-        {
-          "lead": "Simplified Navigation",
-          "text": "Progressed toward a single service navigation menu, reducing fragmentation across applications and enabling a more unified user experience."
-        },
-        {
-          "lead": "AI-Enhanced Capabilities",
-          "text": "Introduced AI-powered features, including an AI-driven search and recommendation engine to surface relevant insights and optimize workflows."
-        },
-        {
-          "lead": "Strategic Pivot Toward AI",
-          "text": "Explored broader opportunities for AI to add value across the platform, aligning future features with this transformative technology."
-        },
-        {
-          "lead": "Impactful Storytelling",
-          "text": "Delivered a polished presentation at HPE Discover Las Vegas '24, highlighting the North Star vision’s alignment with GreenLake’s customer and business objectives."
+          "lead": "Present the vision",
+          "text": "I presented it to L1 and L2 leadership several times, and at HPE Discover Las Vegas '24."
         }
       ]
     },
@@ -129,31 +108,23 @@ const work: Case = {
         "w": 1920,
         "h": 1080,
         "alt": "",
-        "caption": "Personalization and improved navigation were key themes of the N. Star project. UX research validated that our users wanted a fully customizable dashboard and their preferred navigation pattern was search. An example is shown above."
+        "caption": "In the prototype, search puts a suggested answer above the results."
       }
     },
     {
       "kind": "h",
-      "text": "Outcomes"
+      "text": "What came of it"
     },
     {
       "kind": "list",
       "items": [
         {
-          "lead": "Adopted Strategy",
-          "text": "The North Star vision has been embraced as a foundational design framework, guiding product teams across GLP."
+          "lead": "Roadmap input",
+          "text": "The vision informed work on widget-based dashboards, a central navigation menu, and search."
         },
         {
-          "lead": "Enhanced User Experience",
-          "text": "Improved navigation and streamlined workflows are now core priorities, directly addressing key customer pain points."
-        },
-        {
-          "lead": "Roadmap Influence",
-          "text": "Features such as widget-based dashboards, a centralized navigation menu, and AI-driven search were directly shaped by the North Star strategy and incorporated into the product roadmap."
-        },
-        {
-          "lead": "Cross-Team Collaboration",
-          "text": "The process fostered greater collaboration among design, product, and engineering teams, setting a new standard for interdisciplinary partnership."
+          "lead": "Guided onboarding",
+          "text": "A concrete follow-on. We built it with teams that already ran tours in production."
         }
       ]
     },
@@ -164,30 +135,30 @@ const work: Case = {
         "w": 1920,
         "h": 1080,
         "alt": "",
-        "caption": "Guided onboarding was an effective mechanism for prompting personalization. This was a new feature influenced by the N. Star project, and realized by collaborating with teams who had mature solutions already in production."
+        "caption": "Guided onboarding: a welcome tour for a new private cloud beside a getting started checklist."
       }
     },
     {
       "kind": "h",
-      "text": "Key Learnings"
+      "text": "What I took from it"
     },
     {
       "kind": "list",
       "items": [
         {
-          "text": "Prototyping tangible solutions to customer problems accelerates stakeholder alignment and buy-in."
+          "text": "A prototype of the real workflow gave stakeholders something to react to, which moved alignment faster than a description did."
         },
         {
-          "text": "A well-articulated vision can break down silos and inspire collaboration across traditionally disconnected teams."
+          "text": "A clear vision gave siloed teams one reference point."
         },
         {
-          "text": "Persistent advocacy for design’s role in the product development lifecycle is crucial for long-term strategic impact."
+          "text": "Design's place in the product development lifecycle needs steady advocacy."
         }
       ]
     },
     {
       "kind": "p",
-      "text": "This case study demonstrates my ability to navigate ambiguity, align diverse teams, and define a transformative design strategy that impacts both product development and business outcomes."
+      "text": "The useful part of the vision was seeing the jobs together. We could discuss which part to build without losing the rest of the workflow."
     }
   ],
   "source": "https://justinbarton.webflow.io/projects/hpe-greenlake-north-star-vision"

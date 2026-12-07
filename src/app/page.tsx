@@ -55,11 +55,11 @@ export default function Home() {
         <div className="rounded-[var(--radius)] bg-raised px-6 py-12 sm:px-12 sm:py-14">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <h2 className="display text-[32px] text-ink sm:text-[40px]">This site runs on design tokens.</h2>
+              <h2 className="display text-[32px] text-ink sm:text-[40px]">Same components, different themes.</h2>
               <p className="mt-5 text-[18px] leading-relaxed text-ink-soft">
-                I built it the way I&rsquo;d build a product. Every page asks for its color, type, corners and motion by
-                name, and each look answers differently, in light and in dark. Three borrow from products whose design
-                I admire. Pick the one that feels like yours. The whole site follows.
+                Try another theme. The components and layout stay put. The colors, type, corner shapes and motion change
+                together, and every page uses the same shared design settings. Three themes borrow from products whose
+                design I admire.
               </p>
             </div>
             <div className="lg:col-span-7">
@@ -94,7 +94,7 @@ export default function Home() {
         <div className="flex items-baseline justify-between gap-6">
           <h2 className="display text-[32px] text-ink sm:text-[40px]">From people I&rsquo;ve led</h2>
           <Link href="/about/#testimonials" className="text-[16px] whitespace-nowrap text-ink-soft underline hover:text-ink">
-            All {about.testimonials.length}
+            Read all testimonials
           </Link>
         </div>
         <div className="mt-10 grid gap-12 md:grid-cols-2">
