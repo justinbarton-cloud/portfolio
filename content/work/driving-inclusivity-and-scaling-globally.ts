@@ -73,7 +73,7 @@ const work: Case = {
         "src": "/work/driving-inclusivity-and-scaling-globally/675b58431754c5bd83857647_figjam-pods-brainstorm.png",
         "w": 2289,
         "h": 1278,
-        "alt": "",
+        "alt": "A FigJam board where the team brainstormed how to structure design pods, with sticky notes grouped into columns.",
         "caption": "Our team used a FigJam board to brainstorm how we might structure our design pods."
       }
     },
@@ -112,7 +112,7 @@ const work: Case = {
         "src": "/work/driving-inclusivity-and-scaling-globally/675b52d9528547d160a6ee37_Screenshot-202024-12-12-20at-204.15.55-E2-80-AFPM.png",
         "w": 1722,
         "h": 968,
-        "alt": "",
+        "alt": "A survey chart, Design pods key results: growth and performance. Most of the team agreed or strongly agreed that pods helped their craft, their ability to lead or consult, their role as a subject matter expert and their OKRs.",
         "caption": "Team feedback after a full cycle of working in pods."
       }
     },
@@ -129,7 +129,7 @@ const work: Case = {
     },
     {
       "kind": "p",
-      "text": "At peak, 20 designers worked across eight time zones. Senior designers led the pods, and the rest of the team could contribute without waiting for an all-team meeting. In HPE’s annual survey, my team rated people leader effectiveness 94% favorable."
+      "text": "At peak, 20 designers worked across eight time zones. Senior designers led the pods, and the rest of the team could contribute without waiting for an all-team meeting. In HPE’s 2025 survey, my last before I left, my team rated people leader effectiveness 98% favorable, 11 points above HPE overall, and engagement 89%, 7 above."
     },
     {
       "kind": "figure",
@@ -137,8 +137,8 @@ const work: Case = {
         "src": "/work/driving-inclusivity-and-scaling-globally/675b59458ff6d824faa982b6_vow-highlights.png",
         "w": 1568,
         "h": 513,
-        "alt": "",
-        "caption": "Highlights from HPE’s annual People Leader Effectiveness survey."
+        "alt": "Two rings from HPE’s 2025 survey of my team: Employee Engagement Index 89% favorable against 82% for HPE, and People Leader Effectiveness Index 98% favorable against 87% for HPE.",
+        "caption": "My team’s results in HPE’s 2025 survey, against HPE overall."
       }
     }
   ],

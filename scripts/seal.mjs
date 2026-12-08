@@ -157,8 +157,14 @@ const sealer = (key, sub) => {
     return { ...b, src: `vault:${await seal(readFileSync(path))}:video/mp4`, poster: await pic(label, b.poster) }
   }
   const walk = async (label, w) => (w ? { ...w, steps: await Promise.all(w.steps.map(async (s) => ({ ...s, screen: await pic(label, s.screen) }))) } : w)
+  // A diagram's pictures (close crops, faces) seal like any other picture.
+  const diag = async (label, d) => {
+    if (d?.kind === 'crops') return { ...d, crops: await Promise.all(d.crops.map(async (c) => ({ ...c, picture: await pic(label, c.picture) }))) }
+    if (d?.kind === 'people') return { ...d, people: await Promise.all(d.people.map(async (p) => ({ ...p, photo: await pic(label, p.photo) }))) }
+    return d
+  }
   const json = (value) => seal(new TextEncoder().encode(JSON.stringify(value)))
-  return { pic, embed, film, walk, json }
+  return { pic, embed, film, walk, diag, json }
 }
 
 // ------------------------------------------------------------------ the vault
@@ -180,7 +186,7 @@ const sealVault = async () => {
     const sealed = { ...c, cover: await s.pic(label, c.cover), walkthrough: await s.walk(label, c.walkthrough) }
     if (c.body)
       sealed.body = await Promise.all(
-        c.body.map(async (b) => (b.kind === 'figure' ? { ...b, picture: await s.pic(label, b.picture) } : b.kind === 'embed' ? await s.embed(label, b) : b.kind === 'video' ? await s.film(label, b) : b.kind === 'logos' ? { ...b, items: await Promise.all(b.items.map(async (l) => (l.src ? { ...l, src: (await s.pic(label, { src: l.src, alt: l.name })).src } : l))) } : b)),
+        c.body.map(async (b) => (b.kind === 'figure' ? { ...b, picture: await s.pic(label, b.picture) } : b.kind === 'diagram' ? { ...b, diagram: await s.diag(label, b.diagram) } : b.kind === 'embed' ? await s.embed(label, b) : b.kind === 'video' ? await s.film(label, b) : b.kind === 'logos' ? { ...b, items: await Promise.all(b.items.map(async (l) => (l.src ? { ...l, src: (await s.pic(label, { src: l.src, alt: l.name })).src } : l))) } : b)),
       )
     const file = await s.json(sealed)
     manifest.cases.push({ id: c.id, title: c.title, summary: c.summary, company: c.company, timeframe: c.timeframe, cover: sealed.cover, file })
@@ -231,6 +237,9 @@ const sealTalk = async (reelId, pw) => {
     sealed.push({
       ...x,
       picture: await s.pic(label, x.picture),
+      diagram: await s.diag(label, x.diagram),
+      // The talk's override is only for Copy as code, which a sealed talk has no use for.
+      from: undefined,
       walkthrough: await s.walk(label, x.walkthrough),
       embed: x.embed ? await s.embed(label, x.embed) : x.embed,
       video: x.video ? await s.film(label, x.video) : x.video,

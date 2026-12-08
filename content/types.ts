@@ -35,6 +35,57 @@ export type Picture = { src: string; w: number; h: number; alt: string; caption?
 export type Link = { label: string; href: string }
 
 /**
+ * A small line icon, drawn in the theme's accent beside a point, so a list
+ * of three ideas reads as three things at a glance. The set is original and
+ * lives in src/components/Icon.tsx.
+ */
+export type IconName =
+  | 'layers'
+  | 'globe'
+  | 'people'
+  | 'store'
+  | 'map'
+  | 'check'
+  | 'clock'
+  | 'chat'
+  | 'growth'
+  | 'chart'
+  | 'receipt'
+  | 'language'
+  | 'currency'
+  | 'code'
+  | 'route'
+  | 'shield'
+  | 'server'
+  | 'support'
+  | 'flag'
+  | 'compass'
+
+/** One point in a list: a short lead, its words, and an icon if it has one. */
+export type Point = { lead?: string; text: string; icon?: IconName }
+
+/**
+ * A picture drawn in code rather than captured, so it takes the theme's own
+ * colors in every mode. Each kind is generic; the words come from the case
+ * or the talk that uses it.
+ *
+ *   - flow: steps left to right, each an icon and a label, joined by arrows.
+ *   - platform: one product frame holding the products it brings together,
+ *     with the settings they share as chips.
+ *   - people: faces and first names, with where each person works.
+ *   - crops: a few close crops of real screens side by side, each labelled,
+ *     so a detail reads from the back of a room.
+ */
+export type Diagram =
+  | { kind: 'flow'; steps: { icon?: IconName; label: string; note?: string }[]; caption?: string }
+  | { kind: 'platform'; title: string; products: string[]; chips: string[]; caption?: string }
+  | { kind: 'people'; people: { name: string; place?: string; photo?: Picture }[]; caption?: string }
+  | { kind: 'crops'; crops: { picture: Picture; label: string }[]; caption?: string }
+
+/** A quiet shape behind a slide's words, for place. Drawn from public domain map data. */
+export type Art = 'europe'
+
+/**
  * A piece of work you can click through, played in a device frame on the
  * case page. Each step is one real screen, what to notice on it, and the
  * spot to press to go on, so a reader moves through the work the way its
@@ -83,7 +134,7 @@ export type Logo = { name: string; src?: string; source: string; note?: string }
 export type Block =
   | { kind: 'h'; text: string }
   | { kind: 'p'; text: string }
-  | { kind: 'list'; ordered?: true; items: { lead?: string; text: string }[] }
+  | { kind: 'list'; ordered?: true; items: Point[] }
   | { kind: 'figure'; picture: Picture }
   | { kind: 'quote'; text: string; attribution: string }
   /**
@@ -106,6 +157,10 @@ export type Block =
    * customer a section is about.
    */
   | { kind: 'logos'; title: string; caption?: string; items: Logo[] }
+  /** A picture drawn in code (see Diagram), set like a figure. */
+  | { kind: 'diagram'; diagram: Diagram }
+  /** A quiet shape for place, set beside the section's words on the page and behind them on its slide. */
+  | { kind: 'art'; art: Art }
 
 export type Case = {
   id: string
@@ -156,14 +211,35 @@ export type Case = {
  */
 export type ReelSlide =
   | { kind: 'title'; headline: string; deck?: string; notes?: string; page?: false }
-  | { kind: 'context'; eyebrow?: string; headline: string; points?: string[]; notes?: string; page?: false }
   /*
    * A sealed talk also reads as a page, where a title or context slide shows
    * its headline, deck, points and notes. page: false keeps one off the page
    * (a closing "Questions?" belongs in the room, not in the reading).
+   *
+   * A context slide carries what a section can: a line under the headline,
+   * points (a bare string, or a lead and an icon), one picture or diagram
+   * beside them, big numbers, and art behind it all. Nothing on a slide
+   * should be only text.
    */
-  /** A slide from a case: `<case id>/<part>`, like `scaling-platform-ux/cover`. Notes here replace the case's own. */
-  | { kind: 'from'; key: string; notes?: string }
+  | ({ kind: 'context'; eyebrow?: string; headline: string; notes?: string; page?: false } & SlideParts)
+  /**
+   * A slide from a case: `<case id>/<part>`, like `scaling-platform-ux/cover`.
+   * Anything set here replaces the case's own for this talk only: notes,
+   * the headline, its points, its picture. null takes a part away, so a
+   * cover can trade its screen for a diagram. The case itself, and every
+   * other talk, keep theirs.
+   */
+  | ({ kind: 'from'; key: string; notes?: string; eyebrow?: string; headline?: string } & { [K in keyof SlideParts]?: SlideParts[K] | null })
+
+/** What a talk's own slide, or its override of a case's, can hold. */
+export type SlideParts = {
+  lede?: string
+  points?: (string | Point)[]
+  picture?: Picture
+  diagram?: Diagram
+  stats?: { value: string; label: string }[]
+  art?: Art
+}
 
 /** A talk: slides in running order. One file per reel in content/reels/. */
 export type Reel = {

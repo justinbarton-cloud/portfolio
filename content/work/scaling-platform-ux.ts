@@ -232,8 +232,8 @@ const work: Case = {
     {
       kind: 'stats',
       items: [
-        { value: '94%', label: 'Favorable on people leader effectiveness, from my team, in HPE’s last annual survey before I left' },
-        { value: '84%', label: 'Team engagement in the same survey' },
+        { value: '98%', label: 'Favorable on people leader effectiveness, from my team, in HPE’s 2025 survey, my last before I left' },
+        { value: '89%', label: 'Favorable on team engagement in the same survey' },
       ],
     },
     {
@@ -344,8 +344,8 @@ const work: Case = {
     },
     {
       kind: 'measured',
-      text: 'My team rated me 94% favorable on people leader effectiveness, with 84% team engagement.',
-      source: 'HPE annual People Leader Effectiveness survey, the last before I left',
+      text: 'My team rated me 98% favorable on people leader effectiveness, 11 points above HPE overall, with 89% favorable engagement.',
+      source: 'HPE annual survey, 2025, the last before I left',
     },
     {
       kind: 'qualitative',

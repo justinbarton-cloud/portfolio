@@ -1,7 +1,10 @@
 import { embedSrc } from '../../content/base'
 import type { Block } from '../../content/types'
+import { Art } from './reel/Art'
+import { Diagram } from './Diagram'
 import { Embed } from './Embed'
 import { FullSize } from './FullSize'
+import { Icon } from './Icon'
 import { Logos } from './Logos'
 import { Pic } from './Pic'
 
@@ -33,11 +36,11 @@ const sectionsOf = (blocks: Block[]) => {
   return out.filter((s) => s.h || s.blocks.length)
 }
 const isBrief = (s: Section) => !!s.h && s.blocks.length === 1 && s.blocks[0].kind === 'p'
-const isVisual = (b: Block) => b.kind === 'figure' || b.kind === 'embed' || b.kind === 'video' || (b.kind === 'logos' && b.items.length > 1)
+const isVisual = (b: Block) => b.kind === 'figure' || b.kind === 'diagram' || b.kind === 'art' || b.kind === 'embed' || b.kind === 'video' || (b.kind === 'logos' && b.items.length > 1)
 /** One picture, and some words to set beside it. */
 const isPaired = (s: Section) => {
   const vis = s.blocks.filter(isVisual)
-  return vis.length === 1 && vis[0].kind === 'figure' && s.blocks.some((b) => b.kind === 'p' || b.kind === 'list') && s.blocks.length <= 5
+  return vis.length === 1 && (vis[0].kind === 'figure' || vis[0].kind === 'diagram' || vis[0].kind === 'art') && s.blocks.some((b) => b.kind === 'p' || b.kind === 'list') && s.blocks.length <= 6
 }
 /** Cards run three to a row unless pairs fill every row, so none is left alone. */
 const inThrees = (n: number) => !(n % 2 === 0 && n % 3 !== 0)
@@ -94,6 +97,11 @@ function Text({ b, narrow }: { b: Block; narrow?: boolean }) {
           <ul className={`grid gap-4 ${narrow ? '' : inThrees(b.items.length) ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}>
             {b.items.map((it, j) => (
               <li key={j} className="rounded-[var(--radius)] bg-raised p-5 ring-1 ring-rule">
+                {it.icon ? (
+                  <span className="mb-4 grid size-10 place-items-center rounded-full bg-paper text-accent ring-1 ring-rule">
+                    <Icon name={it.icon} size={22} />
+                  </span>
+                ) : null}
                 <p className="text-[18px] font-semibold leading-snug text-ink">{it.lead}</p>
                 <p className="mt-2 text-[16px] leading-[1.6] text-ink-soft">{it.text}</p>
               </li>
@@ -103,8 +111,14 @@ function Text({ b, narrow }: { b: Block; narrow?: boolean }) {
       return (
         <ul className="space-y-3">
           {b.items.map((it, j) => (
-            <li key={j} className="grid grid-cols-[1.25rem_1fr] gap-2">
-              <span aria-hidden className="mt-[0.7em] size-2 rounded-full bg-accent" />
+            <li key={j} className={`grid gap-2 ${it.icon ? 'grid-cols-[2rem_1fr] gap-3' : 'grid-cols-[1.25rem_1fr]'}`}>
+              {it.icon ? (
+                <span className="mt-[0.2em] text-accent">
+                  <Icon name={it.icon} size={24} />
+                </span>
+              ) : (
+                <span aria-hidden className="mt-[0.7em] size-2 rounded-full bg-accent" />
+              )}
               <p className="text-[19px] leading-[1.65] text-ink-soft">
                 {it.lead ? <span className="font-semibold text-ink">{it.lead}. </span> : null}
                 {it.text}
@@ -154,6 +168,14 @@ function Visual({ b }: { b: Block }) {
           {b.picture.caption ? <figcaption className="mt-3 max-w-[40rem] text-[15px] leading-relaxed text-ink-faint">{b.picture.caption}</figcaption> : null}
         </figure>
       )
+    case 'diagram':
+      return (
+        <div className="max-w-[52rem] py-2">
+          <Diagram d={b.diagram} />
+        </div>
+      )
+    case 'art':
+      return <Art name={b.art} className="h-auto w-full max-w-[40rem]" />
     case 'video':
       return (
         <figure className="py-2">
@@ -229,7 +251,7 @@ export function CaseBody({ blocks }: { blocks: Block[] }) {
     }
     // One picture: the words on the left, the picture on the right, always.
     if (isPaired(s)) {
-      const fig = s.blocks.find(isVisual) as Extract<Block, { kind: 'figure' }>
+      const vis = s.blocks.find(isVisual) as Extract<Block, { kind: 'figure' | 'diagram' | 'art' }>
       const words = s.blocks.filter((b) => !isVisual(b))
       out.push(
         <section key={i} className="grid items-start gap-x-12 gap-y-6 pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
@@ -243,12 +265,20 @@ export function CaseBody({ blocks }: { blocks: Block[] }) {
               <Text key={j} b={b} narrow />
             ))}
           </div>
-          <figure className="lg:sticky lg:top-24">
-            <div className="overflow-hidden rounded-[var(--radius)] bg-raised ring-1 ring-rule">
-              <Pic p={fig.picture} sizes="(min-width: 1080px) 620px, 100vw" />
+          {vis.kind === 'diagram' ? (
+            <div className="lg:sticky lg:top-24">
+              <Diagram d={vis.diagram} />
             </div>
-            {fig.picture.caption ? <figcaption className="mt-3 text-[15px] leading-relaxed text-ink-faint">{fig.picture.caption}</figcaption> : null}
-          </figure>
+          ) : vis.kind === 'art' ? (
+            <Art name={vis.art} className="h-auto w-full" />
+          ) : (
+            <figure className="lg:sticky lg:top-24">
+              <div className="overflow-hidden rounded-[var(--radius)] bg-raised ring-1 ring-rule">
+                <Pic p={vis.picture} sizes="(min-width: 1080px) 620px, 100vw" />
+              </div>
+              {vis.picture.caption ? <figcaption className="mt-3 text-[15px] leading-relaxed text-ink-faint">{vis.picture.caption}</figcaption> : null}
+            </figure>
+          )}
         </section>,
       )
       continue

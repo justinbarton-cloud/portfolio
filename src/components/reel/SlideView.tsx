@@ -2,11 +2,15 @@
 
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { Slide } from '../../../content/slides'
+import type { IconName } from '../../../content/types'
 import { embedSrc } from '../../../content/base'
+import { Diagram } from '../Diagram'
 import { Embed } from '../Embed'
+import { Icon } from '../Icon'
 import { LogoTile } from '../Logos'
 import { Pic } from '../Pic'
 import { Stage } from '../Stage'
+import { Art } from './Art'
 
 /*
  * A slide, laid out once on a 1600 by 900 canvas and scaled to whatever holds
@@ -52,7 +56,8 @@ const Eyebrow = ({ children }: { children?: React.ReactNode }) =>
 export function SlideView({ s, still }: { s: Slide; still?: boolean }) {
   return (
     <div className={`relative h-full w-full overflow-hidden text-ink ${still ? 'bg-paper' : ''}`} style={{ padding: 96 }}>
-      {render(s, still)}
+      {s.art ? <Art name={s.art} className="absolute inset-y-0 right-0 h-full w-[62%]" /> : null}
+      <div className="relative h-full">{render(s, still)}</div>
     </div>
   )
 }
@@ -66,105 +71,37 @@ function render(s: Slide, still?: boolean) {
           {s.lede ? <p className="mt-10 max-w-[30ch] text-[40px] leading-snug text-ink-soft">{s.lede}</p> : null}
         </div>
       )
-    case 'cover':
+    case 'cover': {
+      const wide = s.picture && s.picture.w / s.picture.h > 1.1
       return (
-        <div className="grid h-full grid-cols-[1fr_auto] items-center gap-16">
+        <div className={`grid h-full items-center gap-16 ${s.diagram || wide ? 'grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]' : 'grid-cols-[1fr_auto]'}`}>
           <div>
             <Eyebrow>{s.eyebrow}</Eyebrow>
-            <h1 className="display mt-6 max-w-[16ch] text-[80px] leading-[1.04]">{s.headline}</h1>
-            {s.lede ? <p className="mt-8 max-w-[34ch] text-[32px] leading-snug text-ink-soft">{s.lede}</p> : null}
+            <h1 className={`display mt-6 max-w-[16ch] leading-[1.04] ${s.diagram || wide ? 'text-[68px]' : 'text-[80px]'}`}>{s.headline}</h1>
+            {s.lede ? <p className={`mt-8 max-w-[34ch] leading-snug text-ink-soft ${s.diagram || wide ? 'text-[28px]' : 'text-[32px]'}`}>{s.lede}</p> : null}
             {s.meta ? (
               <dl className="mt-12 flex gap-16">
                 {s.meta.map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-[22px] text-ink-faint">{k}</dt>
-                    <dd className="mt-1 max-w-[16ch] text-[26px] font-semibold">{v}</dd>
+                    <dd className="mt-1 max-w-[18ch] text-[26px] font-semibold">{v}</dd>
                   </div>
                 ))}
               </dl>
             ) : null}
           </div>
-          {s.picture ? (
-            <div className="relative h-[600px] w-[480px] overflow-hidden rounded-[var(--radius)] bg-raised">
-              <Pic p={s.picture} sizes={still ? '160px' : '480px'} className="absolute inset-0 h-full object-cover" />
-            </div>
+          {s.diagram ? (
+            <Diagram d={s.diagram} slide still={still} />
+          ) : s.picture ? (
+            <Framed s={s} still={still} max={wide ? 700 : 640} />
           ) : null}
         </div>
       )
-    case 'section': {
-      const pts = (s.points ?? []).slice(0, s.picture ? 4 : 6)
-      const Points = ({ size }: { size: number }) => (
-        <ol className={`mt-10 grid gap-x-12 gap-y-7 ${!s.picture && pts.length > 3 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-          {pts.map((p, i) => (
-            <li key={i} className="grid grid-cols-[auto_1fr] items-baseline gap-5">
-              {s.numbered || !s.picture ? (
-                <span className="display text-accent tabular-nums" style={{ fontSize: size * 1.5 }}>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-              ) : (
-                <span aria-hidden className="size-3.5 translate-y-[-0.2em] rounded-full bg-accent" />
-              )}
-              <p className="line-clamp-3 leading-snug text-ink-soft" style={{ fontSize: size }}>
-                {p.lead ? (
-                  <>
-                    <span className="font-semibold text-ink">{p.lead}</span>
-                    {p.text.split(/\s+/).length <= 12 ? <span>. {p.text}</span> : null}
-                  </>
-                ) : (
-                  p.text
-                )}
-              </p>
-            </li>
-          ))}
-        </ol>
-      )
-      if (s.picture)
-        return (
-          <div className="grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-16">
-            <div>
-              <Eyebrow>{s.eyebrow}</Eyebrow>
-              <h2 className="display mt-5 text-[60px] leading-[1.05]">{s.headline}</h2>
-              {pts.length ? <Points size={30} /> : s.lede ? <p className="mt-8 text-[30px] leading-snug text-ink-soft">{s.lede}</p> : null}
-            </div>
-            <div
-              className="relative mx-auto max-h-[700px] w-full overflow-hidden rounded-[var(--radius)] bg-raised ring-1 ring-rule"
-              style={{ aspectRatio: `${s.picture.w} / ${s.picture.h}`, maxWidth: `calc(700px * ${s.picture.w / s.picture.h})` }}
-            >
-              <Pic p={s.picture} sizes={still ? '320px' : '900px'} className="absolute inset-0 h-full object-cover" />
-            </div>
-          </div>
-        )
-      if (s.stats)
-        return (
-          <div className="flex h-full flex-col justify-center">
-            <Eyebrow>{s.eyebrow}</Eyebrow>
-            <h2 className="display mt-5 max-w-[22ch] text-[68px] leading-[1.05]">{s.headline}</h2>
-            <dl className={`mt-16 grid gap-x-14 gap-y-10 ${s.stats.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
-              {s.stats.map((st, i) => (
-                <div key={i} className="border-t-4 border-accent pt-6">
-                  <dd className="display text-[104px] leading-none">{st.value}</dd>
-                  <dt className="mt-4 text-[26px] leading-snug text-ink-soft">{st.label}</dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-        )
-      if (pts.length)
-        return (
-          <div className="flex h-full flex-col justify-center">
-            <Eyebrow>{s.eyebrow}</Eyebrow>
-            <h2 className="display mt-5 max-w-[24ch] text-[64px] leading-[1.05]">{s.headline}</h2>
-            <Points size={pts.length > 3 ? 24 : 28} />
-          </div>
-        )
-      return (
-        <div className="flex h-full flex-col justify-center">
-          <Eyebrow>{s.eyebrow}</Eyebrow>
-          <h2 className="display mt-6 max-w-[18ch] text-[96px] leading-[1.04]">{s.headline}</h2>
-          {s.lede ? <p className="mt-10 max-w-[36ch] text-[38px] leading-snug text-ink-soft">{s.lede}</p> : null}
-        </div>
-      )
     }
+    case 'section':
+    case 'context':
+    case 'list':
+      return <Content s={s} still={still} />
     case 'figure':
       return (
         <div className="absolute inset-[48px] flex flex-col">
@@ -174,27 +111,12 @@ function render(s: Slide, still?: boolean) {
           {s.lede ? <p className="mt-6 max-w-[60ch] text-[26px] leading-snug text-ink-soft">{s.lede}</p> : null}
         </div>
       )
-    case 'list':
-    case 'context':
-      return (
-        <div className="flex h-full flex-col justify-center">
-          <Eyebrow>{s.eyebrow}</Eyebrow>
-          <h2 className="display mt-4 max-w-[22ch] text-[64px] leading-[1.06]">{s.headline}</h2>
-          <ul className={`mt-12 grid gap-x-14 gap-y-8 ${s.points && s.points.length > 3 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-            {s.points?.map((p, i) => (
-              <li key={i} className="border-t-2 border-rule pt-5">
-                {p.lead ? <p className="text-[30px] leading-tight font-semibold">{p.lead}</p> : null}
-                <p className={`${p.lead ? 'mt-2 text-[22px] text-ink-soft' : 'text-[30px]'} leading-snug`}>{p.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )
     case 'logos':
       return (
         <div className="flex h-full flex-col justify-center">
           <Eyebrow>{s.eyebrow}</Eyebrow>
           <h2 className="display mt-4 max-w-[26ch] text-[56px] leading-[1.06]">{s.headline}</h2>
+          {s.lede ? <p className="mt-6 max-w-[48ch] text-[28px] leading-snug text-ink-soft">{s.lede}</p> : null}
           <ul className={`mt-12 grid gap-x-8 gap-y-8 ${(s.logos?.length ?? 0) > 10 ? 'grid-cols-6' : 'grid-cols-5'}`}>
             {s.logos?.map((l) => (
               <li key={l.name}>
@@ -220,8 +142,9 @@ function render(s: Slide, still?: boolean) {
         </div>
       )
     case 'embed':
+      // A live prototype is the slide, so it takes the whole canvas but a thin margin, past the padding words need.
       return (
-        <div className="absolute inset-[40px] flex items-center justify-center">
+        <div className="absolute -inset-[72px] flex items-center justify-center">
           {still || !s.embed ? (
             s.picture ? (
               <div className="relative h-full w-full overflow-hidden rounded-[var(--radius)] bg-raised">
@@ -294,4 +217,156 @@ function render(s: Slide, still?: boolean) {
         </div>
       )
   }
+}
+
+/**
+ * A picture at its own proportions, never cropped: the box takes the
+ * picture's shape and fits the room it's given.
+ */
+function Framed({ s, still, max = 700 }: { s: Slide; still?: boolean; max?: number }) {
+  if (!s.picture) return null
+  const r = s.picture.w / s.picture.h
+  return (
+    <div
+      className="relative mx-auto w-full overflow-hidden rounded-[var(--radius)] bg-raised ring-1 ring-rule"
+      style={{ aspectRatio: `${s.picture.w} / ${s.picture.h}`, maxHeight: max, maxWidth: `${Math.round(max * r)}px` }}
+    >
+      <Pic p={s.picture} sizes={still ? '320px' : '900px'} className="absolute inset-0 h-full object-contain" />
+    </div>
+  )
+}
+
+const words = (t: string) => t.split(/\s+/).length
+
+/** A point's marker: its icon, its step number, or a dot. */
+function Marker({ p, i, numbered, size }: { p: { icon?: IconName }; i: number; numbered: boolean; size: number }) {
+  if (p.icon)
+    return (
+      <span className="grid shrink-0 place-items-center rounded-full bg-raised text-accent ring-1 ring-rule" style={{ width: size * 1.9, height: size * 1.9 }}>
+        <Icon name={p.icon} size={Math.round(size * 1.1)} />
+      </span>
+    )
+  if (numbered)
+    return (
+      <span className="display text-accent tabular-nums" style={{ fontSize: size * 1.5 }}>
+        {String(i + 1).padStart(2, '0')}
+      </span>
+    )
+  return <span aria-hidden className="size-3.5 translate-y-[-0.2em] rounded-full bg-accent" />
+}
+
+/**
+ * A section, or a talk's own context slide: the same layout either way,
+ * picked from what it holds. A picture or a diagram puts the words on the
+ * left and it on the right. Numbers without one stand large. Points without
+ * one run as cards when every point has a lead, or as numbered steps.
+ */
+function Content({ s, still }: { s: Slide; still?: boolean }) {
+  const visual = s.diagram || s.picture
+  const pts = (s.points ?? []).slice(0, visual ? 4 : 6)
+  const cards = !visual && pts.length > 1 && pts.every((p) => p.lead)
+  const logo = s.logos?.length === 1 ? s.logos[0] : null
+  const head = (size: number, width = '22ch') => (
+    <>
+      <div className="flex items-center gap-6">
+        <Eyebrow>{s.eyebrow}</Eyebrow>
+        {logo ? (
+          <span className="w-[150px]">
+            <LogoTile l={logo} bare />
+          </span>
+        ) : null}
+      </div>
+      <h2 className="display mt-5 leading-[1.05]" style={{ fontSize: size, maxWidth: width }}>
+        {s.headline}
+      </h2>
+    </>
+  )
+  const Points = ({ size, numbered }: { size: number; numbered: boolean }) => (
+    <ol className={`mt-10 grid gap-x-12 gap-y-7 ${!visual && pts.length > 3 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+      {pts.map((p, i) => (
+        <li key={i} className={`grid grid-cols-[auto_1fr] gap-5 ${p.icon ? 'items-start' : 'items-baseline'}`}>
+          <Marker p={p} i={i} numbered={numbered} size={size} />
+          <p className="leading-snug text-ink-soft" style={{ fontSize: size }}>
+            {p.lead ? (
+              <>
+                <span className="font-semibold text-ink">{p.lead}</span>
+                {words(p.text) <= 18 ? <span className="block text-[0.82em]">{p.text}</span> : null}
+              </>
+            ) : (
+              p.text
+            )}
+          </p>
+        </li>
+      ))}
+    </ol>
+  )
+  const Stats = ({ big }: { big: boolean }) =>
+    s.stats ? (
+      <dl className={`grid gap-x-12 gap-y-8 ${big ? 'mt-16' : 'mt-10'} ${s.stats.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+        {s.stats.map((st, i) => (
+          <div key={i} className="border-t-4 border-accent pt-5">
+            <dd className={`display whitespace-nowrap leading-none ${big ? 'text-[104px]' : s.stats?.some((x) => x.value.length > 4) ? 'text-[46px]' : 'text-[64px]'}`}>{st.value}</dd>
+            <dt className={`mt-3 leading-snug text-ink-soft ${big ? 'text-[26px]' : 'text-[20px]'}`}>{st.label}</dt>
+          </div>
+        ))}
+      </dl>
+    ) : null
+  // A case's section shows its first sentence only when it has no points; a talk's own slide shows both.
+  const showLede = !pts.length || s.kind !== 'section' || !!s.ownLede
+  const lede = (size: number) => (s.lede ? <p className="mt-7 max-w-[40ch] leading-snug text-ink-soft" style={{ fontSize: size }}>{s.lede}</p> : null)
+
+  if (visual)
+    return (
+      <div className="grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-16">
+        <div>
+          {head(pts.length > 2 || s.stats ? 54 : 60)}
+          {showLede ? lede(pts.length || s.stats ? 26 : 30) : null}
+          {pts.length ? <Points size={pts.length > 3 ? 24 : 27} numbered={!!s.numbered} /> : null}
+          <Stats big={false} />
+        </div>
+        {s.diagram ? <Diagram d={s.diagram} slide still={still} /> : <Framed s={s} still={still} />}
+      </div>
+    )
+  if (s.stats)
+    return (
+      <div className="flex h-full flex-col justify-center">
+        {head(68)}
+        {lede(28)}
+        <Stats big />
+      </div>
+    )
+  if (cards)
+    return (
+      <div className="flex h-full flex-col justify-center">
+        {head(62)}
+        {showLede ? lede(28) : null}
+        <ul className={`mt-12 grid gap-x-10 gap-y-9 ${pts.length === 4 ? 'grid-cols-2' : pts.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+          {pts.map((p, i) => (
+            <li key={i} className="border-t-2 border-rule pt-6">
+              {p.icon ? (
+                <span className="mb-5 grid size-[60px] place-items-center rounded-full bg-raised text-accent ring-1 ring-rule">
+                  <Icon name={p.icon} size={32} />
+                </span>
+              ) : null}
+              <p className="text-[30px] leading-tight font-semibold">{p.lead}</p>
+              <p className="mt-2 text-[23px] leading-snug text-ink-soft">{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  if (pts.length)
+    return (
+      <div className="flex h-full flex-col justify-center">
+        {head(64, '24ch')}
+        {showLede ? lede(28) : null}
+        <Points size={pts.length > 3 ? 24 : 28} numbered={s.kind === 'section' || !!s.numbered} />
+      </div>
+    )
+  return (
+    <div className="flex h-full flex-col justify-center">
+      {head(96, '18ch')}
+      {s.lede ? <p className="mt-10 max-w-[36ch] text-[38px] leading-snug text-ink-soft">{s.lede}</p> : null}
+    </div>
+  )
 }

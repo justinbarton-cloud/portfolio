@@ -1,8 +1,9 @@
 'use client'
 
 import type { Slide } from '../../../content/slides'
-import type { Block } from '../../../content/types'
+import type { Block, Point } from '../../../content/types'
 import { CaseBody } from '../CaseBody'
+import { Diagram } from '../Diagram'
 import { Pic } from '../Pic'
 import { Stage } from '../Stage'
 
@@ -21,7 +22,6 @@ type Props = { title: string; slides: Slide[]; onPresent: () => void }
 const textCol = 'max-w-[40rem]'
 
 /** "A team of leads: a design lead close to..." becomes a card led by "A team of leads", when every point reads that way. */
-type Point = { lead?: string; text: string }
 const pointsOf = (points: Point[]): Point[] => {
   const split = points.map((p) => {
     if (p.lead) return p
@@ -33,6 +33,10 @@ const pointsOf = (points: Point[]): Point[] => {
 
 /** Every picture a slide shows, by address. */
 const picsOf = (s: Slide) => [s.picture?.src, ...(s.walkthrough?.steps.map((x) => x.screen.src) ?? [])].filter(Boolean) as string[]
+
+/** What a slide shows beside its words, as a block: its picture, else its diagram, else its art. */
+const visualOf = (s: Slide, pic: Slide['picture']): Block[] =>
+  pic ? [{ kind: 'figure', picture: pic }] : s.diagram ? [{ kind: 'diagram', diagram: s.diagram }] : s.art ? [{ kind: 'art', art: s.art }] : []
 
 /** A case's slide as the blocks its case page would show, leaving out pictures already shown. */
 function blocksOf(s: Slide, shown: Set<string>): Block[] {
@@ -46,7 +50,7 @@ function blocksOf(s: Slide, shown: Set<string>): Block[] {
         ...(s.prose ?? []).map((text) => ({ kind: 'p' as const, text })),
         ...(s.fromList && s.points?.length ? [{ kind: 'list' as const, ...(s.numbered ? { ordered: true as const } : {}), items: s.points }] : []),
         ...(s.stats?.length ? [{ kind: 'stats' as const, items: s.stats }] : []),
-        ...(pic ? [{ kind: 'figure' as const, picture: pic }] : []),
+        ...visualOf(s, pic),
       ]
     case 'figure':
       return pic ? [{ kind: 'figure', picture: pic }] : []
@@ -125,9 +129,14 @@ export function TalkPage({ title, slides, onPresent }: Props) {
               ))}
             </div>
           ) : null}
-          {pic ? (
-            <div className="relative mt-10 aspect-[21/9] overflow-hidden rounded-[var(--radius)] ring-1 ring-rule">
-              <Pic p={pic} sizes="100vw" className="absolute inset-0 h-full object-cover" />
+          {s.diagram ? (
+            <div className="mt-10 max-w-[44rem]">
+              <Diagram d={s.diagram} />
+            </div>
+          ) : pic ? (
+            // At its own proportions, never cropped, and never taller than the window.
+            <div className="mt-10 overflow-hidden rounded-[var(--radius)] bg-raised ring-1 ring-rule" style={{ maxWidth: `min(100%, calc(72vh * ${pic.w / pic.h}))` }}>
+              <Pic p={pic} sizes="(min-width: 1240px) 1160px, 100vw" />
             </div>
           ) : null}
         </header>,
@@ -147,14 +156,23 @@ export function TalkPage({ title, slides, onPresent }: Props) {
       )
     } else if (s.kind === 'context') {
       flush(s.key)
+      const pic = s.picture && !shown.has(s.picture.src) ? s.picture : undefined
+      if (pic) shown.add(pic.src)
+      // The lede, the notes and the points read beside the slide's picture, as a case section would.
+      const blocks: Block[] = [
+        ...(s.lede ? [{ kind: 'p' as const, text: s.lede }] : []),
+        ...(s.notes ? s.notes.split(/\n+/).filter(Boolean).map((text) => ({ kind: 'p' as const, text })) : []),
+        ...(s.points?.length ? [{ kind: 'list' as const, items: pointsOf(s.points) }] : []),
+        ...(s.stats?.length ? [{ kind: 'stats' as const, items: s.stats }] : []),
+        ...visualOf(s, pic),
+      ]
       out.push(
         <section key={s.key} className="space-y-6 pt-6">
           <div className={textCol}>
             {s.eyebrow ? <p className="kicker">{s.eyebrow}</p> : null}
             <h2 className="display mt-3 text-[28px] text-ink sm:text-[34px]">{s.headline}</h2>
           </div>
-          {s.notes ? <div className={`${textCol} space-y-5`}><Paras text={s.notes} /></div> : null}
-          {s.points?.length ? <CaseBody blocks={[{ kind: 'list', items: pointsOf(s.points) }]} /> : null}
+          <CaseBody blocks={blocks} />
         </section>,
       )
     } else if (s.kind === 'team' && s.team?.length) {

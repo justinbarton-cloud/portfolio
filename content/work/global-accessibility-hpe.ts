@@ -73,8 +73,17 @@ const work: Case = {
     },
     {
       kind: 'p',
-      text: 'The Act covers consumer services, and enterprise software usually sits outside it. GreenLake sat close to the line, because anyone could go to HPE’s website, create a personal account and start using it. A government customer also needed a full accessibility audit before it would sign. Accessibility was already affecting a sale.',
+      text: 'The Act covers consumer services, and enterprise software usually sits outside it. GreenLake was closer to the line than it looked, for three reasons.',
     },
+    {
+      kind: 'list',
+      items: [
+        { icon: 'store', lead: 'Consumer services ran on it', text: 'GreenLake is a cloud platform, and companies ran online stores and financial services on it. The law could reach us through them.' },
+        { icon: 'people', lead: 'Anyone could sign up', text: 'A person could create an account on HPE’s website and start using it, so it was mass market too.' },
+        { icon: 'receipt', lead: 'Contracts asked for it anyway', text: 'Any customer can write accessibility into a contract to limit its own liability. A government customer needed a full audit before it would sign.' },
+      ],
+    },
+    { kind: 'art', art: 'europe' },
 
     { kind: 'h', text: 'Henkel wanted every service in one workspace, and its data in Germany' },
     { kind: 'logos', title: 'Henkel', items: [{ name: 'Henkel', src: '/work/global-accessibility-hpe/logos/henkel.svg', source: 'https://www.henkel.com/', note: 'Düsseldorf, Germany' }] },
@@ -101,54 +110,44 @@ const work: Case = {
         { value: '5', label: 'Services in it, each in the region its data needed' },
       ],
     },
-    {
-      kind: 'list',
-      items: [
-        { lead: 'Aruba Central', text: 'Its existing regions' },
-        { lead: 'Compute Ops Management', text: 'EU Central' },
-        { lead: 'OpsRamp', text: 'Germany' },
-        { lead: 'Sustainability Insight Center', text: 'EU Central' },
-        { lead: 'GreenLake Flex', text: 'US West' },
-      ],
-    },
 
     { kind: 'h', text: 'What the workshop changed in the design' },
     {
-      kind: 'list',
-      items: [
-        { lead: 'Explain what choosing a region changes', text: 'Nothing told you why you’d pick one region over another.' },
-        { lead: 'Explain the wait', text: 'A new service sat empty for a day, with nothing saying it was still collecting data.' },
-        { lead: 'Tell people where to go', text: 'Their engineers lived in Aruba Central and their admins in OpsRamp. The question they kept coming back to was which tool to open, and when.' },
-      ],
+      kind: 'p',
+      text: 'A day on site with a customer shows you what a screen never explained. Henkel’s team kept running into the same thing: the product didn’t say why. Why pick one region over another. Why a new service sat empty for a day while it collected data. Which tool to open, when their engineers lived in Aruba Central and their admins in OpsRamp.',
     },
     {
       kind: 'p',
-      text: 'The workshop changed what I asked Product to prioritize. The North Star dashboard I’d shown our team the day before had to tell users which tool to open, why a service was still empty and where its data lived. A common workspace helped only when people knew what to do once they got there.',
+      text: 'So every screen had to explain itself, and that changed what I asked Product to prioritize. A common workspace helped only when people knew what to do once they got there.',
     },
+    // JUSTIN: swap this drawing for the HPE workshop artifacts when they're off the laptop.
     {
-      kind: 'figure',
-      picture: {
-        src: '/work/services-centric-ux-architecture/675c59557e121927424df91c_n-star-glp-dashboard.jpeg',
-        w: 1920,
-        h: 1080,
-        alt: 'The GreenLake North Star home for a Greater Europe IT Ops workspace: pinned services for Morpheus, OpsRamp and Aruba Central, a private cloud summary, VM charts from OpsRamp and quick actions that say which product each one opens.',
-        caption: 'The North Star home: one workspace, every product’s signal on one page, and each action labeled with the product it opens.',
+      kind: 'diagram',
+      diagram: {
+        kind: 'platform',
+        title: 'Henkel’s one workspace',
+        products: ['OpsRamp, in Germany', 'Compute Ops Management, in EU Central', 'Sustainability Insight Center, in EU Central', 'Aruba Central, in its existing regions', 'GreenLake Flex, in US West'],
+        chips: ['Why this region?', 'Still collecting data', 'Open this in OpsRamp'],
+        caption: 'A drawing of where Henkel landed: five services in one workspace, each in the region its data needed, and the three things every screen had to answer.',
       },
     },
 
-    { kind: 'h', text: 'Engineering wanted OpsRamp in front of customers fast. Europe needed it built right.' },
+    { kind: 'h', text: 'HPE wanted to sell OpsRamp under GreenLake fast. Europe needed the shared interface.' },
     {
       kind: 'p',
-      text: 'Engineering proposed sending customers from GreenLake into OpsRamp’s existing interface. That was the shortest route for the US launch. For Europe, it would leave each product team solving accessibility and localization on its own. I put those two costs side by side for Product and Engineering, and Product helped us weigh them. We kept the faster US path and made the shared interface, with its accessibility and localization work, the plan for Europe.',
+      text: 'HPE wanted OpsRamp in front of customers quickly, so it could sell it as part of GreenLake. Engineering had a way to do that without the shared interface. GreenLake’s identity and access management would work in the background through APIs, and customers would keep using OpsRamp’s own interface. It was the shortest route for the US launch. For Europe, it would leave every product team solving accessibility and localization alone. I put the two costs side by side for Product and Engineering, and we agreed to split the launch.',
     },
     {
       kind: 'list',
       ordered: true,
       items: [
-        { lead: 'We split the launch', text: 'US customers got OpsRamp fast, through the API, without the shell.' },
-        { lead: 'Europe waited', text: 'For the shell, and the full accessibility and localization work.' },
-        { lead: 'Where it stood', text: 'Under way when I left in January 2026, with Henkel waiting.' },
+        { lead: 'The US went first', text: 'Customers got OpsRamp fast, in its own interface, with GreenLake’s identity and access behind it.' },
+        { lead: 'Europe waited for the shell', text: 'With the accessibility and localization work done once, in the shared interface.' },
       ],
+    },
+    {
+      kind: 'p',
+      text: 'The Europe work was still under way when I left in January 2026, with Henkel waiting for it.',
     },
 
     { kind: 'h', text: 'What we built into the shared components' },
@@ -184,13 +183,22 @@ const work: Case = {
       },
     },
 
-    { kind: 'h', text: 'The people who carried it' },
+    { kind: 'h', text: 'Accessible before anyone builds it' },
+    {
+      kind: 'p',
+      text: 'Accessibility only stuck when Product, Design and Engineering all worked from it, from the start. Fixing it after the build is the most expensive way to do it. So we moved it to the front of the work, on all three sides.',
+    },
     {
       kind: 'list',
       items: [
-        { lead: 'Two accessibility consultants', text: 'They ran the audits customers needed for contracts. They also sat with product designers, so accessibility got fixed at design time, before a feature reached an auditor.' },
-        { lead: 'Lauren and Marina', text: 'Lauren, a senior UX researcher, and Marina, a senior product designer on the team I started in Galway, led the design team’s accessibility work. Marina is one of the strongest accessibility advocates I know. The two of them spoke about it at CSUN, the assistive technology conference.' },
+        { icon: 'check', lead: 'Product', text: 'Accessibility review became a required step. A feature wasn’t done until it met the criteria.' },
+        { icon: 'layers', lead: 'Design', text: 'Checklists in the Figma templates, so a designer checks the work while making it, with two accessibility consultants beside the team.' },
+        { icon: 'code', lead: 'Engineering', text: 'Built from designs that were already accessible, with audited components and automated checks that ran early.' },
       ],
+    },
+    {
+      kind: 'p',
+      text: 'Designers could find and fix problems before a feature reached production. We didn’t measure the time that saved. We expected fewer problems late in the build, when they cost the most to fix.',
     },
     {
       kind: 'figure',
@@ -203,25 +211,37 @@ const work: Case = {
       },
     },
 
-    { kind: 'h', text: 'How we tested language and formats in market' },
+    { kind: 'h', text: 'A European market needed more than translation' },
+    {
+      kind: 'p',
+      text: 'Selling a product in a new market takes more than its words in a new language. It has to keep data where the law wants it, meet the region’s standards, and be something HPE could support there.',
+    },
+    // JUSTIN: add the trade and supportability considerations, in your words, as cards like these.
     {
       kind: 'list',
       items: [
-        { lead: 'Translation', text: 'A mature translation team worked with in-country consultancies to get the language right.' },
-        { lead: 'Testing in market', text: 'Support staff, salespeople and consultants tested what we shipped from HPE’s hubs and offices around the world, and told us fast when it didn’t land.' },
-        { lead: 'Adopt first', text: 'When a region needed a language or a capability quickly, the fix was usually helping that product team adopt the design system and Global Preferences. Each team still had to adopt the pattern and check it with its own users.' },
+        { icon: 'language', lead: 'Language', text: 'Ten languages, translated with in-country consultancies.' },
+        { icon: 'globe', lead: 'Local formats', text: 'Dates, times, units, currency and temperature, set once in Global Preferences.' },
+        { icon: 'server', lead: 'Where data lives', text: 'Frankfurt, under the strictest reading of GDPR, for most European customers.' },
+        { icon: 'shield', lead: 'Regional standards', text: 'Components audited to WCAG 2.1 AA, and an EN 301 549 conformance report from HPE on request.' },
+        { icon: 'support', lead: 'Support in market', text: 'HPE’s support hubs and offices in dozens of countries.' },
+        { icon: 'check', lead: 'Tested in market', text: 'Support staff, salespeople and consultants tried what we shipped, and told us fast.' },
       ],
     },
-
-    { kind: 'h', text: 'The European markets GreenLake served' },
     {
       kind: 'p',
-      text: 'Henkel was the customer my team met. Here are five more that HPE named in public between 2024 and January 2026, when I left. Each one’s on GreenLake or HPE Aruba Networking.',
+      text: 'When a region needed a language or a capability quickly, the fix was usually helping that product team adopt the design system and Global Preferences. Each team still had to check it with its own users.',
+    },
+
+    { kind: 'h', text: 'A fix just for Henkel wouldn’t have sold to anyone else' },
+    {
+      kind: 'p',
+      text: 'Henkel was the customer my team met. We could have patched GreenLake to get Henkel out the door, and then patched it again for every customer after. Accessibility built into the platform was part of how HPE won more of Europe, including these five, named in public between 2024 and January 2026, when I left. That’s why we solved it once, in the shared interface, so the next customer got it too.',
     },
     {
       kind: 'logos',
       title: 'European customers HPE named in public announcements',
-      caption: 'Each logo links to where the customer was named. The announcements show HPE’s European reach. They say nothing about which accessibility features each customer used.',
+      caption: 'Each logo links to where HPE named the customer. Each one’s on GreenLake or HPE Aruba Networking.',
       items: [
         { name: 'Danfoss', src: '/work/global-accessibility-hpe/logos/danfoss.svg', note: 'Denmark, April 2024', source: 'https://e3mag.com/en/danfoss-chooses-hpe-greenlake-for-its-hybrid-cloud-journey/' },
         {
