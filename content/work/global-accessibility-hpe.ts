@@ -120,15 +120,14 @@ const work: Case = {
       kind: 'p',
       text: 'So every screen had to explain itself, and that changed what I asked Product to prioritize. A common workspace helped only when people knew what to do once they got there.',
     },
-    // JUSTIN: swap this drawing for the HPE workshop artifacts when they're off the laptop.
     {
-      kind: 'diagram',
-      diagram: {
-        kind: 'platform',
-        title: 'Henkel’s one workspace',
-        products: ['OpsRamp, in Germany', 'Compute Ops Management, in EU Central', 'Sustainability Insight Center, in EU Central', 'Aruba Central, in its existing regions', 'GreenLake Flex, in US West'],
-        chips: ['Why this region?', 'Still collecting data', 'Open this in OpsRamp'],
-        caption: 'A drawing of where Henkel landed: five services in one workspace, each in the region its data needed, and the three things every screen had to answer.',
+      kind: 'figure',
+      picture: {
+        src: '/work/global-accessibility-hpe/morpheus-onboarding.png',
+        w: 1920,
+        h: 1080,
+        alt: 'Morpheus inside GreenLake, in a workspace called Greater Europe IT Ops. A Welcome to Morpheus dialog offers a tour, and a getting started checklist sits beside the dashboard.',
+        caption: 'One example: Morpheus joining GreenLake, with a welcome tour and a getting started checklist, so the screen says what to do first.',
       },
     },
 
@@ -138,12 +137,32 @@ const work: Case = {
       text: 'HPE wanted OpsRamp in front of customers quickly, so it could sell it as part of GreenLake. Engineering had a way to do that without the shared interface. GreenLake’s identity and access management would work in the background through APIs, and customers would keep using OpsRamp’s own interface. It was the shortest route for the US launch. For Europe, it would leave every product team solving accessibility and localization alone. I put the two costs side by side for Product and Engineering, and we agreed to split the launch.',
     },
     {
+      kind: 'figure',
+      picture: {
+        src: '/work/global-accessibility-hpe/shell-structure.png',
+        w: 2000,
+        h: 1196,
+        alt: 'A diagram of the GreenLake shell: a global header across the top, service navigation on the left, the content region in the center and a contextual panel on the right.',
+        caption: 'The shell every product joins: a global header, service navigation on the left, the product in the center and a contextual panel on the right.',
+      },
+    },
+    {
       kind: 'list',
       ordered: true,
       items: [
         { lead: 'The US went first', text: 'Customers got OpsRamp fast, in its own interface, with GreenLake’s identity and access behind it.' },
         { lead: 'Europe waited for the shell', text: 'With the accessibility and localization work done once, in the shared interface.' },
       ],
+    },
+    {
+      kind: 'figure',
+      picture: {
+        src: '/work/global-accessibility-hpe/opsramp-own-interface.png',
+        w: 2000,
+        h: 1124,
+        alt: 'OpsRamp’s Network Performance Management page in its own interface, with OpsRamp’s header and tabs and no GreenLake shell around it.',
+        caption: 'OpsRamp in its own interface, without the shell. That’s what the US launch kept.',
+      },
     },
     {
       kind: 'p',
@@ -175,11 +194,11 @@ const work: Case = {
     {
       kind: 'figure',
       picture: {
-        src: '/work/global-accessibility-hpe/a11y-principles.png',
-        w: 1123,
-        h: 546,
-        alt: 'The four accessibility principles from the HPE Design System: perceivable, operable, understandable and robust',
-        caption: 'The design system’s four accessibility principles, the same four WCAG is built on.',
+        src: '/work/global-accessibility-hpe/design-system-templates.png',
+        w: 1591,
+        h: 1289,
+        alt: 'Cards from the HPE design system’s templates: filtering, selector, popover, wizard, navigation, global header, empty state, global notifications and code blocks, each with a small drawing.',
+        caption: 'Templates from the shared design system, from filtering and wizards to the global header and global notifications. A product that adopted them inherited their fixes.',
       },
     },
 

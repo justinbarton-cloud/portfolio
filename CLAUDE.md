@@ -32,22 +32,57 @@ that fails contrast fails `npm run check`.
 
 Every theme starts in dark mode. A dark page is never near-black, and no two
 themes share a palette: Studio is navy and cobalt, Showroom blue
-steel graphite, Field dark petrol, Paper charcoal, Fall walnut and Deck aubergine,
-with light modes just as distinct. A new theme needs its own hue, not
-another tint of one already here.
+steel graphite, Field dark petrol, Paper charcoal, Season (see below) and Deck
+aubergine, with light modes just as distinct. A new theme needs its own hue,
+not another tint of one already here.
 
 Each theme lights its page its own way (the `light` token, in its `glow`
 color, drawn in the lights section of `src/app/globals.css`): Studio a
 softbox, Showroom a 3D room of ceiling fixtures that scrolling walks you
 through (CSS scroll-driven animation, static where unsupported), Field a 16 step
-sequencer, Paper window light, Fall a low sun through leaves, Deck two stage
-beams. Light stays faint where the words are, dims in light mode, and stops
+sequencer, Paper window light, Season whatever the time of year gives it,
+Deck two stage beams. Light stays faint where the words are, dims in light mode, and stops
 moving under reduced motion. Paper's window is light and shade, never a
 glow, because e-paper doesn't glow. Light mode draws each room as it looks by
 day rather than dimming the night: a glow can't show on a lit page, only its
 blurred edge, which reads as a smudge. So Showroom by day is a white gallery
 with crisp fixture housings overhead and nothing behind the words, and Deck
 has the house lights up, its beams off and the cyc washed in its two colours.
+
+Season turns with the year. The browser picks it from today's date
+(`seasonOf` in themes.ts, northern dates: winter from Dec 21, spring Mar 20,
+summer Jun 21, fall Sep 22) and sets `data-season` on `<html>`; `?season=`
+overrides it, and the picker in Customize lasts until a reload. Each season
+has its own colours, light and motif (`SEASON_LOOKS`), and the contrast check
+covers all four in both modes:
+
+Each season draws its sky (the light) and something in the air (the
+motif's elements, and spring's sheet of rain in the motif's `::before`).
+Winter and summer by night also draw a ground, a short strip fixed along
+the bottom edge behind the page (the motif's `::after`).
+Keep each one strong enough to read at a glance; a portfolio that hides its
+own detail is a design problem. The ground is the exception: only soft
+drifts and a dark meadow, a shade off the page, earn their place. Spring's
+shoots and fall's fallen leaves were tried and taken out, in both modes,
+because anything standing at the bottom edge pulls the eye off the work.
+
+- Winter: bare birches at dusk. Muted grey with a cold violet cast and dried
+  bracken, and white kept for what should be sharp: thick snow, the main
+  button, and a moon in the right margin behind drifting cloud, over
+  moonlit drifts. By day, a heavy grey snow sky with big white flakes and
+  white drifts along the bottom.
+- Spring: just after rain. The ground still dark from winter by night and a
+  clean near white by day, with green kept small: the main button, the
+  labels. A sheet of fine rain at two depths in both; by night mist drifts
+  low down.
+- Summer: a hot day and a warm evening, fully saturated. By day, a warm
+  white page with the sun's glow in the top right, sea blue and a net of
+  light off a pool. By night, the dusk: indigo sky, the first stars, a hot
+  horizon, a dark meadow of grass against it and fireflies over it.
+- Fall: walnut, rust and moss in a low sun, with leaves coming down. By
+  day, the low sun only: dappled light smudges a lit page.
+
+A theme id of `fall` in an old link or in storage becomes `season`.
 
 Showroom (after Tesla), Field (after Teenage Engineering's OP-1 field) and
 Paper (after reMarkable) borrow a feeling from a product, never a logo or an

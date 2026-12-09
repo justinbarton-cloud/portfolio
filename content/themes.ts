@@ -71,10 +71,33 @@ export type Press = 'lift' | 'dim' | 'sink' | 'invert'
  *              floor, warm wall washers, and scrolling walks you in under them
  *   sequencer  a 16 step LED row, one step lit at a time, at 120 bpm
  *   window     daylight through a four pane window, moving with the sun. No glow
- *   low-sun    a low sun from the right, and light dappled through leaves
+ *   low-sun    a low sun from the right, and light dappled through leaves (Season, in fall)
+ *   moon       a white moon behind thin cloud at night; flat overcast and low fog by day (Season, in winter)
+ *   mist       mist low down after rain at night; clean sun through new leaves by day (Season, in spring)
+ *   dusk       an indigo sky over a hot horizon, the first stars out, at night; light off a pool by day (Season, in summer)
  *   beams      two stage beams in the theme's two colours, sweeping, in haze
  */
-export type Light = 'softbox' | 'strips' | 'sequencer' | 'window' | 'low-sun' | 'beams'
+export type Light = 'softbox' | 'strips' | 'sequencer' | 'window' | 'low-sun' | 'moon' | 'mist' | 'dusk' | 'beams'
+
+/** The four seasons, in the order the year runs. */
+export const SEASONS = ['winter', 'spring', 'summer', 'fall'] as const
+export type Season = (typeof SEASONS)[number]
+
+/**
+ * The season on a date, by the northern sky: winter from December 21, spring
+ * from March 20, summer from June 21, fall from September 22. The page asks
+ * this in the browser on every visit (see ThemeScript), so a static site
+ * still turns with the year.
+ */
+export const seasonOf = (d: Date): Season => {
+  const k = (d.getMonth() + 1) * 100 + d.getDate()
+  return k >= 1221 || k < 320 ? 'winter' : k < 621 ? 'spring' : k < 922 ? 'summer' : 'fall'
+}
+/** The same rule as plain JS, for the script that runs before first paint. Kept beside seasonOf so the two can't drift. */
+export const seasonJs = `function(d){var k=(d.getMonth()+1)*100+d.getDate();return k>=1221||k<320?'winter':k<621?'spring':k<922?'summer':'fall'}`
+
+/** What changes from one season to the next. Type, shape and press stay, so it's still one theme. */
+export type SeasonLook = { name: string; mood: string; color: Record<Mode, ColorTokens>; motif: Theme['motif']; light: Light }
 
 export type Theme = {
   id: string
@@ -88,7 +111,8 @@ export type Theme = {
    * (Justin, 2026-11-18); a visitor's own choice in the mode toggle or
    * Customize wins after that. A dark page is never near-black, and no two
    * themes share one: each dark surface is its own colour (navy, graphite,
-   * petrol, charcoal, walnut, aubergine), lit by the theme's own light.
+   * petrol, charcoal, aubergine, and Season's pine, wine, meadow and walnut),
+   * lit by the theme's own light.
    */
   defaultMode: Mode
   color: Record<Mode, ColorTokens>
@@ -107,8 +131,189 @@ export type Theme = {
   shape: { radius: string }
   press: Press
   /** The background decoration, drawn in src/app/globals.css from the tokens above. */
-  motif: 'none' | 'grain' | 'leaves' | 'stage' | 'floor' | 'panel'
+  motif: 'none' | 'grain' | 'leaves' | 'snow' | 'rain' | 'fireflies' | 'stage' | 'floor' | 'panel'
   light: Light
+  /**
+   * A theme that turns with the year carries a look for each season, and the
+   * page wears the one for today (html[data-season]). Its own color, motif
+   * and light are fall's, the look a browser without the script gets.
+   */
+  seasons?: Record<Season, SeasonLook>
+}
+
+/*
+ * Season: one theme that turns with the year. Each season keeps its own hue,
+ * one no other theme uses (birch grey, dark wet earth, dusk, walnut), and its own light and
+ * motion, in a dark mode by night and a light mode by day.
+ */
+const SEASON_LOOKS: Record<Season, SeasonLook> = {
+  winter: {
+    name: 'Winter',
+    mood: 'Bare birches at dusk: muted and still, with the snow and the moon sharp and white against it.',
+    color: {
+      light: {
+        surface: '#e6e5e9',
+        raised: '#f5f5f7',
+        ink: '#161419',
+        inkMuted: '#45414c',
+        inkSubtle: '#6c6774',
+        line: '#d1ced7',
+        accent: '#7a4a26',
+        accentAlt: '#4f6475',
+        onAccent: '#ffffff',
+        action: '#1b1920',
+        onAction: '#ffffff',
+        glow: '#ffffff',
+      },
+      dark: {
+        surface: '#1e1c22',
+        raised: '#27242c',
+        ink: '#f6f6f8',
+        inkMuted: '#c3bfca',
+        inkSubtle: '#8f8a98',
+        line: '#363240',
+        accent: '#d2a67e',
+        accentAlt: '#b4c4d4',
+        onAccent: '#1e1c22',
+        action: '#f4f5f7',
+        onAction: '#1e1c22',
+        glow: '#eef2f8',
+      },
+    },
+    motif: 'snow',
+    light: 'moon',
+  },
+  spring: {
+    name: 'Spring',
+    mood: 'Just after rain: the ground still dark from winter, a little new green coming through, clean light and a little mist.',
+    color: {
+      light: {
+        surface: '#f3f5f0',
+        raised: '#fcfdfa',
+        ink: '#1a1e18',
+        inkMuted: '#454b40',
+        inkSubtle: '#6b7263',
+        line: '#dde2d6',
+        accent: '#3c7a14',
+        accentAlt: '#3e7591',
+        onAccent: '#ffffff',
+        action: '#8fcc4a',
+        onAction: '#1a1e18',
+        glow: '#ffffff',
+      },
+      dark: {
+        surface: '#1d1f1b',
+        raised: '#262923',
+        ink: '#f2f5ef',
+        inkMuted: '#c6cbc0',
+        inkSubtle: '#91988a',
+        line: '#34382f',
+        accent: '#a9dc6c',
+        accentAlt: '#a9cfe0',
+        onAccent: '#1d1f1b',
+        action: '#a9dc6c',
+        onAction: '#1d1f1b',
+        glow: '#e9eee8',
+      },
+    },
+    motif: 'rain',
+    light: 'mist',
+  },
+  summer: {
+    name: 'Summer',
+    mood: 'Hot sun and the sea by day. By night a warm dusk, the first stars and fireflies.',
+    color: {
+      light: {
+        surface: '#fdf5e3',
+        raised: '#fffbf2',
+        ink: '#1f1405',
+        inkMuted: '#54401c',
+        inkSubtle: '#7a6236',
+        line: '#eedcb2',
+        accent: '#0057a6',
+        accentAlt: '#c2331a',
+        onAccent: '#ffffff',
+        action: '#0057a6',
+        onAction: '#ffffff',
+        glow: '#ffffff',
+      },
+      dark: {
+        surface: '#2c1223',
+        raised: '#38172d',
+        ink: '#fff3ef',
+        inkMuted: '#ecc6d0',
+        inkSubtle: '#bc8fa0',
+        line: '#4b2238',
+        accent: '#ffc94a',
+        accentAlt: '#7fd0ff',
+        onAccent: '#2c1223',
+        action: '#ffc94a',
+        onAction: '#2c1223',
+        glow: '#ffd96b',
+      },
+    },
+    motif: 'fireflies',
+    light: 'dusk',
+  },
+  fall: {
+    name: 'Fall',
+    mood: 'Rust, moss and walnut in a low sun, with a few leaves on their way down.',
+    color: {
+      light: {
+        surface: '#f1dec4',
+        raised: '#f9eedc',
+        ink: '#2a1a12',
+        inkMuted: '#583e2b',
+        inkSubtle: '#7a5c44',
+        line: '#dbc1a0',
+        accent: '#9b3311',
+        accentAlt: '#4e5c21',
+        onAccent: '#fff8ee',
+        action: '#9b3311',
+        onAction: '#fff8ee',
+        glow: '#ffb257',
+      },
+      dark: {
+        surface: '#2e1b15',
+        raised: '#3a251c',
+        ink: '#f6e7d5',
+        inkMuted: '#d7bda4',
+        inkSubtle: '#a98a72',
+        line: '#4f3528',
+        accent: '#f29c64',
+        accentAlt: '#b6c56f',
+        onAccent: '#2e1b15',
+        action: '#f29c64',
+        onAction: '#2e1b15',
+        glow: '#ff9a3c',
+      },
+    },
+    motif: 'leaves',
+    light: 'low-sun',
+  },
+}
+
+function seasonTheme(): Theme {
+  const fall = SEASON_LOOKS.fall
+  return {
+    id: 'season',
+    name: 'Season',
+    mood: 'Turns with the year: its own colours, light and motion for winter, spring, summer and fall.',
+    defaultMode: 'dark',
+    color: fall.color,
+    type: { display: 'atkinson', displayWeight: 650, displayTracking: '-0.025em', displayScale: 1, displayLeading: 1.04, label: 'atkinson', labelCaps: false },
+    shape: { radius: '20px' },
+    press: 'lift',
+    motif: fall.motif,
+    light: fall.light,
+    seasons: SEASON_LOOKS,
+  }
+}
+
+/** A theme as it looks in a season. Themes that don't turn with the year look the same in all four. */
+export const lookOf = (t: Theme, s: Season): Theme => {
+  const l = t.seasons?.[s]
+  return l ? { ...t, mood: l.mood, color: l.color, motif: l.motif, light: l.light } : t
 }
 
 export const themes: Theme[] = [
@@ -279,47 +484,7 @@ export const themes: Theme[] = [
     motif: 'grain',
     light: 'window',
   },
-  {
-    id: 'fall',
-    name: 'Fall',
-    mood: 'Rust, moss and walnut in a low sun, with a few leaves on their way down.',
-    defaultMode: 'dark',
-    color: {
-      light: {
-        surface: '#f1dec4',
-        raised: '#f9eedc',
-        ink: '#2a1a12',
-        inkMuted: '#583e2b',
-        inkSubtle: '#7a5c44',
-        line: '#dbc1a0',
-        accent: '#9b3311',
-        accentAlt: '#4e5c21',
-        onAccent: '#fff8ee',
-        action: '#9b3311',
-        onAction: '#fff8ee',
-        glow: '#ffb257',
-      },
-      dark: {
-        surface: '#2e1b15',
-        raised: '#3a251c',
-        ink: '#f6e7d5',
-        inkMuted: '#d7bda4',
-        inkSubtle: '#a98a72',
-        line: '#4f3528',
-        accent: '#f29c64',
-        accentAlt: '#b6c56f',
-        onAccent: '#2e1b15',
-        action: '#f29c64',
-        onAction: '#2e1b15',
-        glow: '#ff9a3c',
-      },
-    },
-    type: { display: 'atkinson', displayWeight: 650, displayTracking: '-0.025em', displayScale: 1, displayLeading: 1.04, label: 'atkinson', labelCaps: false },
-    shape: { radius: '20px' },
-    press: 'lift',
-    motif: 'leaves',
-    light: 'low-sun',
-  },
+  seasonTheme(),
   {
     id: 'deck',
     name: 'Deck',
@@ -425,14 +590,17 @@ export function themeCss() {
     return vars.join(';')
   }
   const studio = themeById[DEFAULT_THEME]
+  // A theme that turns with the year writes one block per season, keyed by html[data-season].
+  const looks = (t: Theme): [string, Theme][] =>
+    t.seasons ? [['', t], ...SEASONS.map((s) => [`[data-season="${s}"]`, lookOf(t, s)] as [string, Theme])] : [['', t]]
   return [
     `:root{${block(studio, studio.defaultMode)}}`,
     ...themes.flatMap((t) =>
-      (['light', 'dark'] as const).map((m) => `html[data-theme="${t.id}"][data-mode="${m}"]{${block(t, m)}}`),
+      looks(t).flatMap(([sel, l]) => (['light', 'dark'] as const).map((m) => `html[data-theme="${t.id}"]${sel}[data-mode="${m}"]{${block(l, m)}}`)),
     ),
     ...themes.map((t) => `html[data-theme="${t.id}"] .press:active{${pressCss[t.press]}}`),
-    ...themes.map((t) => `html[data-theme="${t.id}"] .band{${block(t, 'dark')}}`),
-    ...themes.map((t) => `html[data-theme="${t.id}"][data-mode="dark"] .band{--surface:${bandSurface(t)}}`),
+    ...themes.flatMap((t) => looks(t).map(([sel, l]) => `html[data-theme="${t.id}"]${sel} .band{${block(l, 'dark')}}`)),
+    ...themes.flatMap((t) => looks(t).map(([sel, l]) => `html[data-theme="${t.id}"]${sel}[data-mode="dark"] .band{--surface:${bandSurface(l)}}`)),
   ].join('\n')
 }
 
@@ -449,10 +617,11 @@ export const contrast = (a: string, b: string) => {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-/** Every readable pair, in every theme and mode. Returns the failures. */
+/** Every readable pair, in every theme, season and mode. Returns the failures. */
 export function contrastProblems() {
   const out: string[] = []
-  for (const t of themes)
+  const all = themes.flatMap((t) => (t.seasons ? SEASONS.map((s) => ({ ...lookOf(t, s), name: `${t.name} (${t.seasons![s].name})` })) : [t]))
+  for (const t of all)
     for (const m of ['light', 'dark'] as const) {
       const c = t.color[m]
       const need = (fg: keyof ColorTokens, bg: keyof ColorTokens, min: number) => {
@@ -470,7 +639,7 @@ export function contrastProblems() {
       need('onAction', 'action', 4.5)
     }
   // A band in dark mode is the dark palette on a deeper surface.
-  for (const t of themes) {
+  for (const t of all) {
     const c = t.color.dark
     const deep = bandSurface(t)
     for (const [fg, min] of [['ink', 7], ['inkMuted', 4.5], ['inkSubtle', 3], ['accent', 4.5]] as const) {

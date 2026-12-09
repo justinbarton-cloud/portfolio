@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { faces, type ColorTokens, type Mode } from '../../content/themes'
+import { faces, lookOf, SEASONS, seasonOf, type ColorTokens, type Mode, type Season } from '../../content/themes'
 import type { CustomizeTheme } from './customizeData'
 import { MODE_KEY, THEME_KEY } from './ThemeScript'
 
@@ -20,15 +20,18 @@ export type Pref = 'auto' | Mode
 const html = () => document.documentElement
 const subscribe = (cb: () => void) => {
   const o = new MutationObserver(cb)
-  o.observe(html(), { attributes: true, attributeFilter: ['data-theme', 'data-mode', 'data-mode-pref'] })
+  o.observe(html(), { attributes: true, attributeFilter: ['data-theme', 'data-mode', 'data-mode-pref', 'data-season'] })
   return () => o.disconnect()
 }
 export const useHtml = () =>
   useSyncExternalStore(
     subscribe,
-    () => `${html().dataset.theme}|${html().dataset.mode}|${html().dataset.modePref ?? 'auto'}`,
-    () => 'studio|light|auto',
-  ).split('|') as [string, Mode, Pref]
+    () => `${html().dataset.theme}|${html().dataset.mode}|${html().dataset.modePref ?? 'auto'}|${html().dataset.season ?? 'fall'}`,
+    () => 'studio|light|auto|fall',
+  ).split('|') as [string, Mode, Pref, Season]
+
+/** The season the page is wearing: today's, unless a link or Customize picked another. */
+const seasonNow = () => (html().dataset.season as Season | undefined) ?? seasonOf(new Date())
 
 const resolve = (t: CustomizeTheme, pref: Pref): Mode =>
   pref !== 'auto' ? pref : t.defaultMode === 'dark' || matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
@@ -46,21 +49,26 @@ export function apply(themes: CustomizeTheme[], themeId: string, pref: Pref, fro
     html().dataset.theme = t.id
     html().dataset.mode = resolve(t, pref)
     html().dataset.modePref = pref
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.color[resolve(t, pref)].surface)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', lookOf(t, seasonNow()).color[resolve(t, pref)].surface)
   }
   try {
     localStorage.setItem(THEME_KEY, t.id)
     localStorage.setItem(MODE_KEY, pref)
   } catch {}
   const url = new URL(location.href)
-  if (url.searchParams.has('theme') || url.searchParams.has('mode')) {
+  if (url.searchParams.has('theme') || url.searchParams.has('mode') || url.searchParams.has('season')) {
     url.searchParams.delete('theme')
     url.searchParams.delete('mode')
+    url.searchParams.delete('season')
     history.replaceState(null, '', url)
   }
 
-  // The new look grows as a circle from the control that asked for it. Where
-  // the browser can't, or the reader prefers less motion, the colours fade.
+  grow(run, from)
+}
+
+/* The new look grows as a circle from the control that asked for it. Where
+   the browser can't, or the reader prefers less motion, the colours fade. */
+function grow(run: () => void, from?: Origin) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!from || still || !document.startViewTransition) return run()
   const r = Math.hypot(Math.max(from.x, innerWidth - from.x), Math.max(from.y, innerHeight - from.y))
@@ -90,9 +98,24 @@ const COLOR_ROWS: [keyof ColorTokens, string][] = [
   ['glow', 'color.glow'],
 ]
 
+/**
+ * Try another season in Season. It lasts until the page reloads, which puts
+ * back today's, so the site always opens on the real one.
+ */
+export function pickSeason(t: CustomizeTheme, s: Season, from?: Origin) {
+  const run = () => {
+    html().dataset.season = s
+    const m = html().dataset.mode === 'light' ? 'light' : 'dark'
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', lookOf(t, s).color[m].surface)
+  }
+  grow(run, from)
+}
+
 export function Customize({ themes, open, onClose }: { themes: CustomizeTheme[]; open: boolean; onClose: () => void }) {
-  const [themeId, mode, pref] = useHtml()
-  const t = themes.find((x) => x.id === themeId) ?? themes[0]
+  const [themeId, mode, pref, season] = useHtml()
+  const base = themes.find((x) => x.id === themeId) ?? themes[0]
+  const t = lookOf(base, season)
+  const today = seasonOf(new Date())
   const c = t.color[mode]
   const closeRef = useRef<HTMLButtonElement>(null)
   const [copied, setCopied] = useState(false)
@@ -124,6 +147,7 @@ export function Customize({ themes, open, onClose }: { themes: CustomizeTheme[];
     const u = new URL(location.href)
     u.searchParams.set('theme', t.id)
     u.searchParams.set('mode', mode)
+    if (base.seasons) u.searchParams.set('season', season)
     await navigator.clipboard.writeText(u.toString())
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
@@ -172,7 +196,8 @@ export function Customize({ themes, open, onClose }: { themes: CustomizeTheme[];
 
           <div className="mt-8 text-[14px] font-semibold text-ink">Theme</div>
           <div role="radiogroup" aria-label="Theme" className="mt-3 grid grid-cols-2 gap-3">
-            {themes.map((x) => {
+            {themes.map((b) => {
+              const x = lookOf(b, season)
               const xc = x.color[pref === 'auto' ? (x.defaultMode === 'dark' ? 'dark' : mode) : pref]
               const on = x.id === t.id
               return (
@@ -210,6 +235,12 @@ export function Customize({ themes, open, onClose }: { themes: CustomizeTheme[];
                         After {x.inspiredBy}
                       </div>
                     ) : null}
+                    {x.seasons ? (
+                      <div className="text-[12px]" style={{ color: xc.inkMuted }}>
+                        {x.seasons[season].name}
+                        {season === today ? ', the season now' : ''}
+                      </div>
+                    ) : null}
                     <div className="mt-0.5 text-[12px] leading-snug" style={{ color: xc.inkMuted }}>
                       {x.mood}
                     </div>
@@ -219,10 +250,32 @@ export function Customize({ themes, open, onClose }: { themes: CustomizeTheme[];
             })}
           </div>
 
+          {t.seasons ? (
+            <>
+              <div className="mt-8 text-[14px] font-semibold text-ink">Season</div>
+              <p className="mt-1 text-[13px] leading-snug text-ink-soft">The same components in each season&rsquo;s colours, light and motion. A reload puts back today&rsquo;s.</p>
+              <div role="radiogroup" aria-label="Season" className="mt-3 grid grid-cols-4 rounded-full bg-raised p-1 ring-1 ring-rule">
+                {SEASONS.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    role="radio"
+                    aria-checked={season === s}
+                    onClick={(e) => pickSeason(base, s, originOf(e.currentTarget))}
+                    className={`rounded-full py-2 text-[13.5px] transition ${season === s ? 'bg-ink text-paper' : 'text-ink-soft hover:text-ink'}`}
+                  >
+                    {t.seasons![s].name}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : null}
+
           <div className="mt-8 flex items-baseline justify-between">
             <div className="text-[14px] font-semibold text-ink">Tokens</div>
             <div className="font-mono text-[11px] text-ink-faint">
-              {t.id} / {mode}
+              {t.id}
+              {t.seasons ? ` / ${season}` : ''} / {mode}
             </div>
           </div>
           <table className="mt-3 w-full border-t border-rule font-mono text-[12px]">
