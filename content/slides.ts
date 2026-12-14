@@ -31,6 +31,8 @@ export type Slide = {
   diagram?: Diagram
   /** A shape behind the words, for place. */
   art?: Art
+  /** A line under the picture or diagram, from a talk. */
+  caption?: string
   walkthrough?: Walkthrough
   /** A working prototype, live on stage. */
   embed?: { src: string; w: number; h: number; title: string }
@@ -231,6 +233,7 @@ const partsOf = (p: SlideParts) => ({
   diagram: p.diagram,
   stats: p.stats,
   art: p.art,
+  caption: p.caption,
 })
 
 /** A slide written in a reel file, as a slide. */
@@ -257,6 +260,7 @@ function overlay(found: Slide, o: Extract<ReelSlide, { kind: 'from' }>): Slide {
   set('diagram', o.diagram)
   set('stats', o.stats)
   set('art', o.art)
+  set('caption', o.caption)
   // New points are the talk's own, so they show whatever the case's paragraphs said.
   if (o.points) out.fromList = true
   // A slide's words changed, so the reading page reads them, not the case's paragraphs.

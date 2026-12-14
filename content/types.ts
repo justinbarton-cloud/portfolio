@@ -239,6 +239,8 @@ export type SlideParts = {
   diagram?: Diagram
   stats?: { value: string; label: string }[]
   art?: Art
+  /** A line under the picture or diagram, saying what it shows. */
+  caption?: string
 }
 
 /** A talk: slides in running order. One file per reel in content/reels/. */

@@ -324,7 +324,16 @@ function Content({ s, still }: { s: Slide; still?: boolean }) {
           {pts.length ? <Points size={pts.length > 3 ? 24 : 27} numbered={!!s.numbered} /> : null}
           <Stats big={false} />
         </div>
-        {s.diagram ? <Diagram d={s.diagram} slide still={still} /> : <Framed s={s} still={still} />}
+        {s.caption ? (
+          <figure className="min-w-0">
+            {s.diagram ? <Diagram d={s.diagram} slide still={still} /> : <Framed s={s} still={still} max={620} />}
+            <figcaption className="mt-5 max-w-[48ch] text-[21px] leading-snug text-ink-soft">{s.caption}</figcaption>
+          </figure>
+        ) : s.diagram ? (
+          <Diagram d={s.diagram} slide still={still} />
+        ) : (
+          <Framed s={s} still={still} />
+        )}
       </div>
     )
   if (s.stats)
