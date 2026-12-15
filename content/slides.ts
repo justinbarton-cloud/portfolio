@@ -261,6 +261,7 @@ function overlay(found: Slide, o: Extract<ReelSlide, { kind: 'from' }>): Slide {
   set('stats', o.stats)
   set('art', o.art)
   set('caption', o.caption)
+  set('walkthrough', o.walkthrough)
   // New points are the talk's own, so they show whatever the case's paragraphs said.
   if (o.points) out.fromList = true
   // A slide's words changed, so the reading page reads them, not the case's paragraphs.

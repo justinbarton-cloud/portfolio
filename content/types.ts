@@ -75,12 +75,28 @@ export type Point = { lead?: string; text: string; icon?: IconName }
  *   - people: faces and first names, with where each person works.
  *   - crops: a few close crops of real screens side by side, each labelled,
  *     so a detail reads from the back of a room.
+ *   - phases: a plan in steps, stepped through like the stage, with a
+ *     scorecard that changes at each one. Each scorecard says whether it was
+ *     measured or is a target, so a goal can't read as a result.
  */
 export type Diagram =
   | { kind: 'flow'; steps: { icon?: IconName; label: string; note?: string }[]; caption?: string }
   | { kind: 'platform'; title: string; products: string[]; chips: string[]; caption?: string }
   | { kind: 'people'; people: { name: string; place?: string; photo?: Picture }[]; caption?: string }
   | { kind: 'crops'; crops: { picture: Picture; label: string }[]; caption?: string }
+  | {
+      kind: 'phases'
+      /** What the scorecard rates, one row each, in the order of every phase's scores. */
+      criteria: string[]
+      phases: {
+        label: string
+        title: string
+        points: string[]
+        /** The scorecard at this phase. `target` marks a goal, not a measurement. */
+        card: { label: string; scores: number[]; grade: string; target?: boolean }
+      }[]
+      caption?: string
+    }
 
 /** A quiet shape behind a slide's words, for place. Drawn from public domain map data. */
 export type Art = 'europe'
@@ -227,9 +243,10 @@ export type ReelSlide =
    * Anything set here replaces the case's own for this talk only: notes,
    * the headline, its points, its picture. null takes a part away, so a
    * cover can trade its screen for a diagram. The case itself, and every
-   * other talk, keep theirs.
+   * other talk, keep theirs. A walkthrough set here replaces the case's for
+   * this talk, so a talk can step through its own screens.
    */
-  | ({ kind: 'from'; key: string; notes?: string; eyebrow?: string; headline?: string } & { [K in keyof SlideParts]?: SlideParts[K] | null })
+  | ({ kind: 'from'; key: string; notes?: string; eyebrow?: string; headline?: string; walkthrough?: Walkthrough } & { [K in keyof SlideParts]?: SlideParts[K] | null })
 
 /** What a talk's own slide, or its override of a case's, can hold. */
 export type SlideParts = {

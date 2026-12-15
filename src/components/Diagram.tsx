@@ -1,13 +1,14 @@
 import type { Diagram as D } from '../../content/types'
 import { Icon } from './Icon'
+import { Phases } from './Phases'
 import { Pic } from './Pic'
 
 /*
  * A picture drawn in code: a flow of steps, a platform and what it holds,
- * the people on a team, or close crops of real screens. Everything comes from
- * the theme's tokens, so it sits in the theme's own colors in every mode, and
- * one drawing serves a slide (at canvas size, where `u` is 1.6) and a page
- * (where it's 1).
+ * the people on a team, close crops of real screens, or a plan in phases.
+ * Everything comes from the theme's tokens, so it sits in the theme's own
+ * colors in every mode, and one drawing serves a slide (at canvas size, where
+ * `u` is 1.6) and a page (where it's 1).
  */
 export function Diagram({ d, slide, still }: { d: D; slide?: boolean; still?: boolean }) {
   const u = slide ? 1.6 : 1
@@ -133,6 +134,8 @@ export function Diagram({ d, slide, still }: { d: D; slide?: boolean; still?: bo
           {d.caption ? <Caption text={d.caption} slide={slide} /> : null}
         </figure>
       )
+    case 'phases':
+      return <Phases d={d} slide={slide} still={still} />
   }
 }
 

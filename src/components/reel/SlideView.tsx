@@ -137,7 +137,7 @@ function render(s: Slide, still?: boolean) {
       return (
         <div className="absolute inset-[40px] flex flex-col justify-center">
           <div className={`mx-auto w-[980px] ${still ? 'pointer-events-none' : ''}`}>
-            {s.walkthrough ? <Stage w={s.walkthrough} label={s.headline ?? 'Walkthrough'} /> : null}
+            {s.walkthrough ? <Stage w={s.walkthrough} label={s.headline ?? 'Walkthrough'} live={!still} /> : null}
           </div>
         </div>
       )
@@ -315,6 +315,17 @@ function Content({ s, still }: { s: Slide; still?: boolean }) {
   const showLede = !pts.length || s.kind !== 'section' || !!s.ownLede
   const lede = (size: number) => (s.lede ? <p className="mt-7 max-w-[40ch] leading-snug text-ink-soft" style={{ fontSize: size }}>{s.lede}</p> : null)
 
+  // A plan in phases needs the width, so it runs under the headline instead of beside it.
+  if (s.diagram?.kind === 'phases')
+    return (
+      <div className="flex h-full flex-col justify-center">
+        {head(52, '32ch')}
+        {s.lede ? lede(24) : null}
+        <div className="mt-8">
+          <Diagram d={s.diagram} slide still={still} />
+        </div>
+      </div>
+    )
   if (visual)
     return (
       <div className="grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-16">

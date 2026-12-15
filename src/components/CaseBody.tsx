@@ -40,7 +40,8 @@ const isVisual = (b: Block) => b.kind === 'figure' || b.kind === 'diagram' || b.
 /** One picture, and some words to set beside it. */
 const isPaired = (s: Section) => {
   const vis = s.blocks.filter(isVisual)
-  return vis.length === 1 && (vis[0].kind === 'figure' || vis[0].kind === 'diagram' || vis[0].kind === 'art') && s.blocks.some((b) => b.kind === 'p' || b.kind === 'list') && s.blocks.length <= 6
+  const wide = vis[0]?.kind === 'diagram' && vis[0].diagram.kind === 'phases'
+  return vis.length === 1 && !wide && (vis[0].kind === 'figure' || vis[0].kind === 'diagram' || vis[0].kind === 'art') && s.blocks.some((b) => b.kind === 'p' || b.kind === 'list') && s.blocks.length <= 6
 }
 /** Cards run three to a row unless pairs fill every row, so none is left alone. */
 const inThrees = (n: number) => !(n % 2 === 0 && n % 3 !== 0)

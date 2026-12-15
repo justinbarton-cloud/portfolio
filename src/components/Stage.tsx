@@ -3,22 +3,27 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Walkthrough } from '../../content/types'
 import { Pic } from './Pic'
+import { useTakeKeys } from './takeKeys'
 
 /*
  * The stage: a piece of work you can click through. A device frame drawn
  * only from the theme's tokens, so it changes with the look; the real
  * screens inside it; and one ring on each screen marking where its user
  * would press next. Press the ring, use the arrows, or the arrow keys.
+ * On a slide (`live`) it takes the keys as soon as it shows, so a clicker
+ * steps through the screens and the press after the last one moves on.
  *
  * Every screen is in the page from the start and the current one fades in,
  * so stepping never waits on a network request.
  */
-export function Stage({ w, label }: { w: Walkthrough; label: string }) {
+export function Stage({ w, label, live }: { w: Walkthrough; label: string; live?: boolean }) {
   const [i, setI] = useState(0)
   const last = w.steps.length - 1
   const step = w.steps[i]
   const root = useRef<HTMLDivElement>(null)
   const go = useCallback((n: number) => setI(Math.max(0, Math.min(last, n))), [last])
+
+  useTakeKeys(root, live)
 
   useEffect(() => {
     const el = root.current
@@ -26,7 +31,9 @@ export function Stage({ w, label }: { w: Walkthrough; label: string }) {
     // The arrows step the walkthrough while it has somewhere to go, and
     // stop there, so inside a reel the next press moves to the next slide.
     const k = (e: KeyboardEvent) => {
-      const to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null
+      const fwd = e.key === 'ArrowRight' || (live && (e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)))
+      const back = e.key === 'ArrowLeft' || (live && (e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)))
+      const to = fwd ? i + 1 : back ? i - 1 : null
       if (to === null || to < 0 || to > last) return
       e.preventDefault()
       e.stopPropagation()
@@ -34,10 +41,10 @@ export function Stage({ w, label }: { w: Walkthrough; label: string }) {
     }
     el.addEventListener('keydown', k)
     return () => el.removeEventListener('keydown', k)
-  }, [i, go, last])
+  }, [i, go, last, live])
 
   return (
-    <div ref={root} role="region" aria-roledescription="walkthrough" aria-label={label} className="stage">
+    <div ref={root} tabIndex={live ? -1 : undefined} role="region" aria-roledescription="walkthrough" aria-label={label} className="stage" style={live ? { outline: 'none' } : undefined}>
       <div className="overflow-hidden rounded-[var(--radius)] bg-raised ring-1 ring-rule">
         {/* The browser's chrome, in the theme's own colours. */}
         <div className="flex items-center gap-3 border-b border-rule px-4 py-2.5">
@@ -63,7 +70,8 @@ export function Stage({ w, label }: { w: Walkthrough; label: string }) {
                 p={s.screen}
                 sizes="(min-width: 1240px) 1160px, 100vw"
                 priority={n === 0}
-                className="absolute inset-0 h-full object-cover object-top"
+                // A screen much wider than the frame fits whole, so its edges (a product's own logo) aren't cut.
+                className={`absolute inset-0 h-full ${s.screen.w / s.screen.h > 1.95 ? 'object-contain' : 'object-cover object-top'}`}
               />
             </div>
           ))}
