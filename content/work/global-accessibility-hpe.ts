@@ -114,7 +114,7 @@ const work: Case = {
     { kind: 'h', text: 'What the workshop changed in the design' },
     {
       kind: 'p',
-      text: 'A day on site with a customer shows you what a screen never explained. Henkel’s team kept running into the same thing: the product didn’t say why. Why pick one region over another. Why a new service sat empty for a day while it collected data. Which tool to open, when their engineers lived in Aruba Central and their admins in OpsRamp.',
+      text: 'A day on site with a customer shows you what a screen never explained. Henkel’s team kept running into the same thing: the product didn’t say why. Why pick one region over another. How to set up each product, when their network engineers lived in Aruba Central and their admins in OpsRamp.',
     },
     {
       kind: 'p',

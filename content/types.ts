@@ -226,7 +226,7 @@ export type Case = {
  * here, for the parts of a talk no case covers.
  */
 export type ReelSlide =
-  | { kind: 'title'; headline: string; deck?: string; notes?: string; page?: false }
+  | { kind: 'title'; eyebrow?: string; headline: string; deck?: string; notes?: string; page?: false }
   /*
    * A sealed talk also reads as a page, where a title or context slide shows
    * its headline, deck, points and notes. page: false keeps one off the page

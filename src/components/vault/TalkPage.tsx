@@ -73,6 +73,12 @@ function blocksOf(s: Slide, shown: Set<string>): Block[] {
   }
 }
 
+/** A title slide's notes, unless they open the way its deck does, so the page doesn't say the same line twice. */
+const notesBeyond = (notes?: string, deck?: string) => {
+  const first = deck?.split(/(?<=[.?!])\s/)[0]?.trim()
+  return notes && !(first && notes.trim().startsWith(first)) ? notes : undefined
+}
+
 const Paras = ({ text }: { text?: string }) =>
   text
     ? text
@@ -144,14 +150,22 @@ export function TalkPage({ title, slides, onPresent }: Props) {
     } else if (s.kind === 'stage' && s.walkthrough) {
       flush(s.key)
       s.walkthrough.steps.forEach((x) => shown.add(x.screen.src))
-      out.push(<Stage key={s.key} w={s.walkthrough} label={s.headline ?? title} />)
+      // Never taller than the window, so a screen and its caption read without scrolling.
+      out.push(
+        <div key={s.key} style={{ maxWidth: 'min(100%, calc((100vh - 280px) * 16 / 9))' }}>
+          <Stage w={s.walkthrough} label={s.headline ?? title} />
+        </div>,
+      )
     } else if (s.kind === 'title') {
       flush(s.key)
       out.push(
+        // A chapter opens the way its slide does: the warm bar, its kicker, then the headline.
         <section key={s.key} className="border-t border-rule pt-14">
-          <h2 className="display max-w-[22ch] text-[36px] text-ink sm:text-[48px]">{s.headline}</h2>
-          {s.lede ? <p className="mt-5 max-w-[38em] text-[20px] leading-relaxed text-ink-soft">{s.lede}</p> : null}
-          {s.notes ? <div className="mt-8 max-w-[40rem] space-y-5"><Paras text={s.notes} /></div> : null}
+          <span aria-hidden className="block h-1.5 w-16 rounded-full bg-accent-2" />
+          {s.eyebrow ? <p className="kicker mt-6">{s.eyebrow}</p> : null}
+          <h2 className={`display max-w-[22ch] text-[36px] text-ink sm:text-[48px] ${s.eyebrow ? 'mt-3' : 'mt-6'}`}>{s.headline}</h2>
+          {s.lede ? <p className="mt-5 max-w-[38em] text-[20px] leading-relaxed text-pretty text-ink-soft">{s.lede}</p> : null}
+          {notesBeyond(s.notes, s.lede) ? <div className="mt-8 max-w-[40rem] space-y-5"><Paras text={notesBeyond(s.notes, s.lede)} /></div> : null}
         </section>,
       )
     } else if (s.kind === 'context') {

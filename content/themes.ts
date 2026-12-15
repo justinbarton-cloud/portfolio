@@ -37,7 +37,7 @@ export type ColorTokens = {
   line: string
   /** Kickers, links and focus rings. 4.5:1 on surface, since kickers are small. */
   accent: string
-  /** A second colour, for gradients and motifs. 3:1 on surface. */
+  /** A second colour, for gradients, motifs and big numbers set large (a talk's figures, a grade). 3:1 on surface, enough for large type only. */
   accentAlt: string
   /** Text set on the accent. 4.5:1 on accent. */
   onAccent: string

@@ -12,11 +12,13 @@ import { useTakeKeys } from './takeKeys'
  * would press next. Press the ring, use the arrows, or the arrow keys.
  * On a slide (`live`) it takes the keys as soon as it shows, so a clicker
  * steps through the screens and the press after the last one moves on.
+ * On a slide (`slide`) its words are set to read across a room, and its
+ * buttons step back so the screen stays the brightest thing in view.
  *
  * Every screen is in the page from the start and the current one fades in,
  * so stepping never waits on a network request.
  */
-export function Stage({ w, label, live }: { w: Walkthrough; label: string; live?: boolean }) {
+export function Stage({ w, label, live, slide }: { w: Walkthrough; label: string; live?: boolean; slide?: boolean }) {
   const [i, setI] = useState(0)
   const last = w.steps.length - 1
   const step = w.steps[i]
@@ -94,16 +96,16 @@ export function Stage({ w, label, live }: { w: Walkthrough; label: string; live?
         </div>
       </div>
 
-      <div className="mt-6 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-start">
+      <div className={`grid gap-6 sm:grid-cols-[1fr_auto] sm:items-start ${slide ? 'mt-7' : 'mt-6'}`}>
         <div aria-live="polite" className="min-w-0">
-          <p className="kicker">
+          <p className="kicker" style={slide ? { fontSize: 'calc(var(--label-size, 15px) * 1.45)' } : undefined}>
             Step {i + 1} of {w.steps.length}
           </p>
-          <h3 className="display mt-2 text-[24px] text-ink sm:text-[28px]">{step.title}</h3>
-          <p className="mt-2 max-w-[40em] text-[17px] leading-relaxed text-ink-soft">{step.caption}</p>
+          <h3 className={`display mt-2 text-ink ${slide ? 'text-[38px] leading-tight' : 'text-[24px] sm:text-[28px]'}`}>{step.title}</h3>
+          <p className={`mt-2 text-pretty text-ink-soft ${slide ? 'max-w-[52ch] text-[23px] leading-snug' : 'max-w-[40em] text-[17px] leading-relaxed'}`}>{step.caption}</p>
         </div>
         <div className="flex items-center gap-3">
-          <div aria-hidden className="mr-2 flex gap-1.5">
+          <div aria-hidden className={`mr-2 flex gap-1.5 ${slide ? 'scale-125' : ''}`}>
             {w.steps.map((_, n) => (
               <span key={n} className={`h-1.5 rounded-full transition-all ${n === i ? 'w-6 bg-accent' : 'w-1.5 bg-rule'}`} />
             ))}
@@ -113,7 +115,7 @@ export function Stage({ w, label, live }: { w: Walkthrough; label: string; live?
             onClick={() => go(i - 1)}
             disabled={i === 0}
             aria-label="Previous step"
-            className="press grid size-11 place-items-center rounded-full text-ink ring-1 ring-rule transition hover:ring-ink disabled:opacity-35"
+            className={`press grid place-items-center rounded-full text-ink ring-1 ring-rule transition hover:ring-ink disabled:opacity-30 ${slide ? 'size-14 text-[22px]' : 'size-11'}`}
           >
             <span aria-hidden>←</span>
           </button>
@@ -122,7 +124,7 @@ export function Stage({ w, label, live }: { w: Walkthrough; label: string; live?
               type="button"
               onClick={() => go(i + 1)}
               aria-label="Next step"
-              className="press grid size-11 place-items-center rounded-full bg-action text-on-action"
+              className={`press grid place-items-center rounded-full ${slide ? 'size-14 text-[22px] text-accent ring-2 ring-accent' : 'size-11 bg-action text-on-action'}`}
             >
               <span aria-hidden>→</span>
             </button>
@@ -130,7 +132,7 @@ export function Stage({ w, label, live }: { w: Walkthrough; label: string; live?
             <button
               type="button"
               onClick={() => go(0)}
-              className="press rounded-full bg-action px-5 py-2.5 text-[15px] font-semibold text-on-action"
+              className={`press rounded-full font-semibold ${slide ? 'px-6 py-3.5 text-[20px] text-accent ring-2 ring-accent' : 'bg-action px-5 py-2.5 text-[15px] text-on-action'}`}
             >
               Start over
             </button>

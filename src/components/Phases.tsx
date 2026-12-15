@@ -9,8 +9,9 @@ type Plan = Extract<Diagram, { kind: 'phases' }>
 /*
  * A plan in phases, stepped through like the stage: the phases down the
  * left, the open one showing what happens in it, and a scorecard on the right
- * that changes with each phase. Every scorecard carries its own label, so a
- * target never reads as a measured score.
+ * that changes with each phase. The grade leads the scorecard, because the
+ * grade is the point. A measured grade is set solid and a target is set in
+ * outline, with its label saying which, so a goal never reads as a result.
  *
  * Press a phase, use the arrows under it, or the arrow keys. On a slide it
  * takes the keys as soon as it shows, so a clicker walks the phases and the
@@ -45,7 +46,13 @@ export function Phases({ d, slide, still }: { d: Plan; slide?: boolean; still?: 
   }, [i, go, last, still])
 
   const phase = d.phases[i]
-  const label = slide ? { fontSize: 'calc(var(--label-size, 15px) * 1.45)' } : undefined
+  const card = phase.card
+  // "20%, F" reads as a letter with its score beside it; any other grade stands as written.
+  const m = /^(\d+%)\s*,\s*(\S+)$/.exec(card.grade)
+  const letter = m ? m[2] : card.grade
+  const score = m ? m[1] : null
+  const kicker = slide ? { fontSize: 'calc(var(--label-size, 15px) * 1.45)' } : undefined
+  const round = 'grid place-items-center rounded-full transition disabled:opacity-30'
 
   return (
     <figure>
@@ -55,35 +62,35 @@ export function Phases({ d, slide, still }: { d: Plan; slide?: boolean; still?: 
         role="region"
         aria-roledescription="stepper"
         aria-label={`${phase.label} of ${d.phases.length}: ${phase.title}`}
-        className={`grid items-start outline-none ${slide ? 'grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]' : 'md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]'}`}
+        className={`grid items-start ${slide ? 'grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]' : 'md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]'}`}
         // The open phase shows where you are, so the region itself draws no focus ring.
-        style={{ gap: px(28), outline: 'none' }}
+        style={{ gap: px(slide ? 40 : 28), outline: 'none' }}
       >
-        <div>
-          <ol className="flex flex-col" style={{ gap: px(10) }}>
+        <div className="flex flex-col">
+          <ol className="flex flex-col" style={{ gap: px(6) }}>
             {d.phases.map((p, n) => {
               const on = n === i
               return (
-                <li key={n} className={`rounded-[var(--radius)] ring-1 transition ${on ? 'bg-raised ring-accent' : 'ring-rule'}`}>
+                <li key={n} className={`border-l-[3px] transition-colors ${on ? 'border-accent' : 'border-rule'}`} style={{ paddingLeft: px(18) }}>
                   <button
                     type="button"
                     onClick={() => go(n)}
                     disabled={still}
                     aria-current={on ? 'step' : undefined}
                     className="press flex w-full items-baseline text-left"
-                    style={{ gap: px(12), padding: `${px(12)} ${px(16)}` }}
+                    style={{ gap: px(12), padding: `${px(8)} 0` }}
                   >
-                    <span className="shrink-0 text-ink-faint tabular-nums" style={{ fontSize: px(13) }}>
+                    <span className="kicker shrink-0 tabular-nums" style={{ fontSize: px(13), color: on ? undefined : 'var(--ink-subtle)' }}>
                       {p.label}
                     </span>
-                    <span className={`font-semibold leading-snug ${on ? 'text-ink' : 'text-ink-soft'}`} style={{ fontSize: px(18) }}>
+                    <span className={`font-semibold leading-snug text-balance ${on ? 'text-ink' : 'text-ink-soft'}`} style={{ fontSize: px(on ? 21 : 18) }}>
                       {p.title}
                     </span>
                   </button>
                   {on ? (
-                    <ul className="flex flex-col" style={{ gap: px(6), padding: `0 ${px(16)} ${px(14)}` }}>
+                    <ul className="flex flex-col" style={{ gap: px(8), padding: `${px(4)} 0 ${px(10)}` }}>
                       {p.points.map((t) => (
-                        <li key={t} className="flex items-baseline leading-snug text-ink-soft" style={{ gap: px(10), fontSize: px(15) }}>
+                        <li key={t} className="flex items-baseline leading-snug text-pretty text-ink-soft" style={{ gap: px(10), fontSize: px(15) }}>
                           <span aria-hidden className="shrink-0 text-accent">
                             →
                           </span>
@@ -97,23 +104,14 @@ export function Phases({ d, slide, still }: { d: Plan; slide?: boolean; still?: 
             })}
           </ol>
           {still ? null : (
-            <div className="flex items-center" style={{ gap: px(10), marginTop: px(16) }}>
-              <div aria-hidden className="flex" style={{ gap: px(5), marginRight: px(6) }}>
-                {d.phases.map((_, n) => (
-                  <span
-                    key={n}
-                    className={`rounded-full transition-all ${n === i ? 'bg-accent' : 'bg-rule'}`}
-                    style={{ height: px(6), width: n === i ? px(24) : px(6) }}
-                  />
-                ))}
-              </div>
+            <div className="flex items-center" style={{ gap: px(10), paddingTop: px(20) }}>
               <button
                 type="button"
                 onClick={() => go(i - 1)}
                 disabled={i === 0}
                 aria-label="Previous phase"
-                className="press grid place-items-center rounded-full text-ink ring-1 ring-rule transition hover:ring-ink disabled:opacity-35"
-                style={{ width: px(40), height: px(40), fontSize: px(15) }}
+                className={`press ${round} text-ink ring-1 ring-rule hover:ring-ink`}
+                style={{ width: px(38), height: px(38), fontSize: px(15) }}
               >
                 <span aria-hidden>←</span>
               </button>
@@ -122,76 +120,75 @@ export function Phases({ d, slide, still }: { d: Plan; slide?: boolean; still?: 
                 onClick={() => go(i + 1)}
                 disabled={i === last}
                 aria-label="Next phase"
-                className="press grid place-items-center rounded-full bg-action text-on-action disabled:opacity-35"
-                style={{ width: px(40), height: px(40), fontSize: px(15) }}
+                className={`press ${round} text-accent ring-2 ring-accent`}
+                style={{ width: px(38), height: px(38), fontSize: px(15) }}
               >
                 <span aria-hidden>→</span>
               </button>
+              <div aria-hidden className="flex" style={{ gap: px(5), marginLeft: px(8) }}>
+                {d.phases.map((_, n) => (
+                  <span
+                    key={n}
+                    className={`rounded-full transition-all ${n === i ? 'bg-accent' : 'bg-rule'}`}
+                    style={{ height: px(6), width: n === i ? px(24) : px(6) }}
+                  />
+                ))}
+              </div>
             </div>
           )}
         </div>
 
-        <div aria-live="polite">
-          <p className="kicker" style={label}>
-            {phase.card.label}
-          </p>
-          <table className="w-full overflow-hidden rounded-[var(--radius)] bg-raised ring-1 ring-rule" style={{ marginTop: px(10) }}>
-            <tbody>
+        <div aria-live="polite" className="rounded-[var(--radius)] bg-raised ring-1 ring-rule" style={{ padding: `${px(16)} ${px(20)} ${px(12)}` }}>
+          <div className="flex items-start justify-between" style={{ gap: px(16) }}>
+            <p className="kicker min-w-0 text-balance" style={kicker}>
+              {card.label}
+            </p>
+            <span
+              className={`shrink-0 rounded-full font-semibold ${card.target ? 'text-accent ring-1 ring-accent' : 'bg-paper text-ink-soft'}`}
+              style={{ fontSize: px(13), padding: `${px(3)} ${px(12)}` }}
+            >
+              {card.target ? 'Target' : 'Measured'}
+            </span>
+          </div>
+          {/* The grade stands in its own column beside the parts that make it up. */}
+          <div className="grid items-center" style={{ gridTemplateColumns: `${px(92)} minmax(0,1fr)`, gap: px(16), marginTop: px(10) }}>
+            <p className="flex flex-col items-start" style={{ gap: px(6) }}>
+              <span
+                className="display leading-[0.9] text-accent-2"
+                // A target is drawn in outline, the shape of a grade not yet earned.
+                style={{ fontSize: px(96), ...(card.target ? { color: 'transparent', WebkitTextStroke: `${Math.max(1.5, 1.4 * u)}px var(--accent-alt)` } : {}) }}
+              >
+                {letter}
+              </span>
+              {score ? (
+                <span className="display leading-none text-ink tabular-nums" style={{ fontSize: px(26) }}>
+                  {score}
+                </span>
+              ) : null}
+            </p>
+            <ul>
               {d.criteria.map((c, r) => {
                 const v = phase.card.scores[r] ?? 0
                 return (
-                  <tr key={c} className="border-b border-rule">
-                    <th scope="row" className="text-left font-normal text-ink" style={{ fontSize: px(15), padding: `${px(8)} ${px(14)}` }}>
+                  <li key={c} className="grid items-center border-b border-rule last:border-b-0" style={{ gridTemplateColumns: `minmax(0,1fr) ${px(80)} ${px(32)}`, gap: px(12), padding: `${px(5)} 0` }}>
+                    <span className="text-ink" style={{ fontSize: px(14) }}>
                       {c}
-                    </th>
-                    <td className="text-right text-ink tabular-nums" style={{ fontSize: px(15), padding: `${px(8)} 0` }}>
+                    </span>
+                    {/* A bar for how far along each part is: the track is the whole, the fill the score. */}
+                    <span aria-hidden className="block overflow-hidden rounded-full bg-rule" style={{ height: px(6) }}>
+                      <span className="block h-full rounded-full bg-accent transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${Math.round(v * 100)}%` }} />
+                    </span>
+                    <span className="text-right text-ink-soft tabular-nums" style={{ fontSize: px(13) }}>
                       {v === 0 ? '0.0' : v === 1 ? '1.0' : String(v)}
-                    </td>
-                    <td style={{ padding: `${px(8)} ${px(14)}`, width: px(52) }}>
-                      <Pie v={v} size={Math.round(22 * u)} />
-                    </td>
-                  </tr>
+                    </span>
+                  </li>
                 )
               })}
-              <tr>
-                <th scope="row" className="text-left font-semibold text-ink" style={{ fontSize: px(15), padding: `${px(10)} ${px(14)}` }}>
-                  Overall
-                </th>
-                <td colSpan={2} className="text-right" style={{ padding: `${px(10)} ${px(14)}` }}>
-                  <span
-                    className={`inline-block rounded-full font-semibold tabular-nums ${phase.card.target ? 'bg-action text-on-action' : 'bg-paper text-ink ring-1 ring-rule'}`}
-                    style={{ fontSize: px(15), padding: `${px(4)} ${px(12)}` }}
-                  >
-                    {phase.card.grade}
-                  </span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+            </ul>
+          </div>
         </div>
       </div>
-      {d.caption ? <figcaption className={`mt-4 leading-relaxed text-ink-faint ${slide ? 'text-[22px]' : 'text-[15px]'}`}>{d.caption}</figcaption> : null}
+      {d.caption ? <figcaption className={`mt-4 leading-relaxed text-pretty text-ink-faint ${slide ? 'text-[22px]' : 'text-[15px]'}`}>{d.caption}</figcaption> : null}
     </figure>
-  )
-}
-
-/** A score from 0 to 1 as a filled share of a circle, easing to its new size when the phase changes. */
-function Pie({ v, size }: { v: number; size: number }) {
-  const c = 2 * Math.PI * 7.5
-  return (
-    <svg aria-hidden viewBox="0 0 32 32" width={size} height={size} className="block">
-      <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-rule" />
-      <circle
-        cx="16"
-        cy="16"
-        r="7.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="15"
-        strokeDasharray={`${(v * c).toFixed(2)} ${c.toFixed(2)}`}
-        transform="rotate(-90 16 16)"
-        className="text-accent transition-[stroke-dasharray] duration-500 motion-reduce:transition-none"
-      />
-    </svg>
   )
 }

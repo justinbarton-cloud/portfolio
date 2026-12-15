@@ -136,7 +136,7 @@ function Text({ b, narrow }: { b: Block; narrow?: boolean }) {
             <div key={j} className="border-t-2 border-accent pt-3">
               <dt className="sr-only">{it.label}</dt>
               <dd>
-                <span className={`display block leading-none text-ink ${narrow ? 'text-[34px] sm:text-[40px]' : 'text-[44px] sm:text-[52px]'}`}>{it.value}</span>
+                <span className={`display block leading-none text-accent-2 ${narrow ? 'text-[34px] sm:text-[40px]' : 'text-[44px] sm:text-[52px]'}`}>{it.value}</span>
                 <span className="mt-2 block text-[15px] leading-snug text-ink-soft">{it.label}</span>
               </dd>
             </div>

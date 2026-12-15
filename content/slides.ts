@@ -239,7 +239,7 @@ const partsOf = (p: SlideParts) => ({
 /** A slide written in a reel file, as a slide. */
 const customSlide = (reelId: string, s: ReelSlide, i: number): Slide | null =>
   s.kind === 'title'
-    ? { key: `reel:${reelId}/${i}`, kind: 'title', label: s.headline, headline: s.headline, lede: s.deck, notes: s.notes ?? '', custom: s }
+    ? { key: `reel:${reelId}/${i}`, kind: 'title', label: s.headline, eyebrow: s.eyebrow, headline: s.headline, lede: s.deck, notes: s.notes ?? '', custom: s }
     : s.kind === 'context'
       ? { key: `reel:${reelId}/${i}`, kind: 'context', label: s.headline, eyebrow: s.eyebrow, headline: s.headline, ...partsOf(s), notes: s.notes ?? '', custom: s }
       : null
